@@ -1,0 +1,21 @@
+{
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "platform_mode": "win32"
+    }
+  },
+  "AutoLiveControllerSettings": {
+    "attach": {
+      "platform_mode": "win32",
+      "input_mode": "keyboard",
+      "keymap": "S,D,F,J,K,L",
+      "profile_id": "holodori_pc_default"
+    }
+  },
+  "CalibrateFastSlowEntry": {
+    "custom_action_param": {
+      "platform_mode": "win32",
+      "profile_id": "holodori_pc_default"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "OurNotesStoryEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "StoryLoopMain"
+    ]
+  },
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "game": "ournotes",
+      "ocr_node": "OcrFullScreen"
+    }
+  }
+}

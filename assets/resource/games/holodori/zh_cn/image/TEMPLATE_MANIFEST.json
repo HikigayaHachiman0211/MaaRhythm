@@ -1,0 +1,12 @@
+{
+  "game": "holodori",
+  "locale": "zh_cn",
+  "baseline_resolution": "1280x720",
+  "slots": [
+    {"slot": "skip_btn", "expected_roi": [1120, 18, 140, 68], "description": "hololive Dreams 剧情跳过按钮", "status": "pending_capture"},
+    {"slot": "fast_forward_btn", "expected_roi": [1000, 18, 115, 68], "description": "hololive Dreams 快进/AUTO按钮", "status": "pending_capture"},
+    {"slot": "gift_box_btn", "expected_roi": [960, 125, 115, 90], "description": "主界面礼物箱图标", "status": "pending_capture"},
+    {"slot": "mission_btn", "expected_roi": [960, 225, 115, 90], "description": "主界面任务图标", "status": "pending_capture"},
+    {"slot": "live_start_btn", "expected_roi": [950, 575, 270, 105], "description": "演出开始按钮", "status": "pending_capture"}
+  ]
+}

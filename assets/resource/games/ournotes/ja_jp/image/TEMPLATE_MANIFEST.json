@@ -1,0 +1,12 @@
+{
+  "game": "ournotes",
+  "locale": "ja_jp",
+  "baseline_resolution": "1280x720",
+  "slots": [
+    {"slot": "skip_btn", "expected_roi": [1130, 15, 135, 65], "description": "Our Notes スキップボタン", "status": "pending_capture"},
+    {"slot": "fast_forward_btn", "expected_roi": [1010, 15, 115, 65], "description": "早送り/AUTOボタン", "status": "pending_capture"},
+    {"slot": "gift_box_btn", "expected_roi": [970, 130, 110, 90], "description": "プレゼントアイコン", "status": "pending_capture"},
+    {"slot": "mission_btn", "expected_roi": [970, 230, 110, 90], "description": "ミッションアイコン", "status": "pending_capture"},
+    {"slot": "live_start_btn", "expected_roi": [950, 575, 270, 105], "description": "LIVE 開始ボタン", "status": "pending_capture"}
+  ]
+}

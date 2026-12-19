@@ -1,0 +1,58 @@
+{
+  "AutoDailyEntry": {
+    "custom_action_param": {
+      "game": "ournotes"
+    }
+  },
+  "OurNotesDailyLogin": {
+    "recognition": "OCR",
+    "roi": [200, 120, 880, 520],
+    "expected": ["登录奖励", "ログインボーナス", "领取", "受取"],
+    "action": "Click",
+    "post_delay": 600
+  },
+  "OurNotesDailyGiftBox": {
+    "recognition": "OCR",
+    "roi": [920, 120, 340, 220],
+    "expected": ["礼物", "プレゼント"],
+    "action": "Click",
+    "post_delay": 600,
+    "next": ["OurNotesDailyGiftClaimAll"]
+  },
+  "OurNotesDailyGiftClaimAll": {
+    "recognition": "OCR",
+    "roi": [780, 560, 420, 120],
+    "expected": ["全部领取", "一括受取"],
+    "action": "Click",
+    "post_delay": 500
+  },
+  "OurNotesDailyFreeGacha": {
+    "recognition": "OCR",
+    "roi": [180, 540, 920, 160],
+    "expected": ["免费", "無料"],
+    "action": "Click",
+    "next": ["[JumpBack]SafetyPaidGuardCheck"],
+    "post_delay": 800
+  },
+  "OurNotesDailyMission": {
+    "recognition": "OCR",
+    "roi": [900, 220, 360, 200],
+    "expected": ["任务", "ミッション"],
+    "action": "Click",
+    "post_delay": 600
+  },
+  "OurNotesDailyUnreadStories": {
+    "recognition": "OCR",
+    "roi": [120, 120, 1040, 520],
+    "expected": ["未读剧情", "未読ストーリー", "未读", "未読"],
+    "action": "Click",
+    "next": ["[JumpBack]SafetyPaidGuardCheck", "StoryLoopMain"]
+  },
+  "OurNotesDailyStaminaLive": {
+    "recognition": "OCR",
+    "roi": [860, 540, 380, 160],
+    "expected": ["自由演出", "フリーライブ", "LIVE"],
+    "action": "Click",
+    "post_delay": 600
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "game": "ournotes",
+  "locale": "zh_cn",
+  "baseline_resolution": "1280x720",
+  "slots": [
+    {"slot": "skip_btn", "expected_roi": [1130, 15, 135, 65], "description": "Our Notes 剧情跳过按钮", "status": "pending_capture"},
+    {"slot": "fast_forward_btn", "expected_roi": [1010, 15, 115, 65], "description": "Our Notes 快进/AUTO按钮", "status": "pending_capture"},
+    {"slot": "gift_box_btn", "expected_roi": [970, 130, 110, 90], "description": "主界面礼物箱图标", "status": "pending_capture"},
+    {"slot": "mission_btn", "expected_roi": [970, 230, 110, 90], "description": "主界面任务图标", "status": "pending_capture"},
+    {"slot": "live_start_btn", "expected_roi": [950, 575, 270, 105], "description": "LIVE 开始确认按钮", "status": "pending_capture"}
+  ]
+}

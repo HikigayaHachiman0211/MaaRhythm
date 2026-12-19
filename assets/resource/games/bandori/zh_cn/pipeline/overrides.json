@@ -1,0 +1,21 @@
+{
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "game": "bandori",
+      "locale": "zh_cn",
+      "ocr_node": "OcrFullScreen"
+    }
+  },
+  "AutoDailyEntry": {
+    "custom_action_param": {
+      "game": "bandori",
+      "locale": "zh_cn"
+    }
+  },
+  "StorySkipDetect": {
+    "expected": ["跳过", "SKIP"]
+  },
+  "StoryFastForwardDetect": {
+    "expected": ["快进", "AUTO"]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "AutoStoryEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "SafetyPaidGuardCheck",
+      "StoryLoopMain"
+    ]
+  },
+  "AutoDailyEntry": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_daily_dispatch",
+    "custom_action_param": {
+      "enable_login_bonus": true,
+      "enable_gift_box": true,
+      "enable_free_gacha": true,
+      "enable_mission_claim": true,
+      "enable_unread_stories": true,
+      "enable_stamina_live": true
+    },
+    "on_error": [
+      "SafetyPaidGuardPause"
+    ]
+  },
+  "AutoLiveEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "AutoLivePlay"
+    ]
+  },
+  "AutoLivePlay": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_rhythm_autoplay",
+    "custom_action_param": {
+      "sync_mode": "visual",
+      "verify_result": true
+    }
+  },
+  "AutoLiveBatchEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "AutoLiveBatchPlay"
+    ]
+  },
+  "AutoLiveBatchPlay": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_rhythm_batch_ap",
+    "custom_action_param": {
+      "sync_mode": "visual",
+      "verify_result": true
+    }
+  },
+  "CalibrateDeviceEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "CalibrateDevicePlay"
+    ]
+  },
+  "CalibrateDevicePlay": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_rhythm_autoplay",
+    "custom_action_param": {
+      "sync_mode": "visual",
+      "verify_result": true,
+      "play_mode": "strict_ap",
+      "auto_calibrate": true,
+      "calibration_only": true,
+      "calibration_require_ap": true,
+      "auto_retry_not_ap": true,
+      "max_retries": 6
+    }
+  },
+  "IdentifyLiveSongEntry": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_identify_song"
+  },
+  "HolodoriMiniGamesEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": ["HolodoriMiniGamesLaunch"]
+  },
+  "HolodoriMiniGamesLaunch": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_launch_holodori_auto"
+  },
+  "AutoLiveGame": {
+    "attach": {}
+  },
+  "AutoLiveControllerSettings": {
+    "attach": {}
+  },
+  "AutoLiveModeSettings": {
+    "attach": {"play_mode": "strict_ap"}
+  },
+  "AutoLiveDifficultySettings": {
+    "attach": {"difficulty": "expert"}
+  },
+  "AutoLiveSongSettings": {
+    "attach": {"song_id": ""}
+  },
+  "AutoLiveSongSelection": {
+    "attach": {"selected_game": "", "selected_song_id": "", "selected_difficulty": ""}
+  },
+  "AutoLiveKeymapSettings": {
+    "attach": {}
+  },
+  "AutoLiveCalibrationSettings": {
+    "attach": {"auto_calibrate": true}
+  },
+  "AutoLiveOffsetSettings": {
+    "attach": {"manual_offset_ms": ""}
+  },
+  "AutoLiveUsbSettings": {
+    "attach": {"usb_mode": "standard"}
+  },
+  "AutoLiveBatchDifficultySettings": {
+    "attach": {}
+  },
+  "AutoLiveBatchFilterSettings": {
+    "attach": {
+      "batch_pool": "catalog",
+      "batch_min_level": "1",
+      "batch_max_level": "35",
+      "batch_max_songs": "0",
+      "batch_song_ids": "",
+      "batch_skip_locked": true,
+      "batch_skip_failed_ap": false,
+      "batch_max_retries_per_song": 5
+    }
+  },
+  "AutoLiveChartSyncSettings": {
+    "attach": {
+      "sync_mode": "auto_online",
+      "sync_source_path": "",
+      "sync_source_url": "",
+      "sync_overwrite": false
+    }
+  },
+  "AutoLiveAutoSyncMissingSettings": {
+    "attach": {
+      "auto_sync_missing_chart": true,
+      "auto_sync_before_batch": false
+    }
+  },
+  "SyncChartsEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "SyncChartsExecute"
+    ]
+  },
+  "SyncChartsExecute": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_sync_charts",
+    "custom_action_param": {}
+  },
+  "CalibrateFastSlowEntry": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_fast_slow_calibrate",
+    "custom_action_param": {
+      "ocr_node": "OcrResultFastSlow"
+    }
+  },
+  "OcrFullScreen": {
+    "recognition": "OCR",
+    "roi": [0, 0, 0, 0]
+  },
+  "OcrResultFastSlow": {
+    "recognition": "OCR",
+    "roi": [0, 0, 0, 0]
+  }
+}

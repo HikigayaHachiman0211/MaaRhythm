@@ -1,0 +1,709 @@
+diff --git a/MFAAvalonia.Android/AndroidNativeControllerProvider.cs b/MFAAvalonia.Android/AndroidNativeControllerProvider.cs
+index ef17ed0..964a77b 100644
+--- a/MFAAvalonia.Android/AndroidNativeControllerProvider.cs
++++ b/MFAAvalonia.Android/AndroidNativeControllerProvider.cs
+@@ -34,6 +34,12 @@ internal sealed class AndroidNativeControllerProvider
+         if (controllerType == MaaControllerTypes.None)
+             return null;
+ 
++        if (MobileRunConfiguration.Mode == MobileRunMode.Accessibility)
++            return CreateAccessibilityController();
++        AndroidAccessibilityInterop.StopInput();
++        AndroidAccessibilityInterop.StopCapture(_activity);
++        AndroidAccessibilityInterop.UsePrivilegedInput();
++
+         if (!_shizuku.IsServiceAvailable || !_shizuku.HasPermission)
+         {
+             _authorizationPrompt.ShowIfNeeded();
+@@ -142,4 +148,24 @@ internal sealed class AndroidNativeControllerProvider
+ 
+         return new MaaAndroidNativeController(config);
+     }
++
++    private MaaController CreateAccessibilityController()
++    {
++        if (!AndroidAccessibilityInterop.Enabled || !AndroidAccessibilityInterop.Capturing)
++            throw new InvalidOperationException("请点“准备无障碍/录屏权限”完成授权。" + AndroidAccessibilityInterop.Status);
++        var width = AndroidAccessibilityInterop.Width;
++        var height = AndroidAccessibilityInterop.Height;
++        if (width <= height || height <= 0 || !AndroidAccessibilityInterop.Arm())
++            throw new InvalidOperationException("无障碍控制尚未就绪，请保持横屏并稍后重试。" + AndroidAccessibilityInterop.Status);
++        MobileRunConfiguration.ActiveDisplayId = 0;
++        MobileRunConfiguration.MfaDisplayId = 0;
++        var config = JsonSerializer.Serialize(new
++        {
++            library_path = "libmfabridge.so",
++            screen_resolution = new { width, height },
++            display_id = 0,
++            force_stop = false,
++        });
++        return new MaaAndroidNativeController(config);
++    }
+ }
+diff --git a/MFAAvalonia.Android/MainActivity.cs b/MFAAvalonia.Android/MainActivity.cs
+index f4c0cfa..0851d61 100644
+--- a/MFAAvalonia.Android/MainActivity.cs
++++ b/MFAAvalonia.Android/MainActivity.cs
+@@ -83,11 +83,25 @@ public class MainActivity : AvaloniaMainActivity<App>
+                 global::Android.App.Application.Context, snapshot);
+             PlatformRunProgress.Stop = instanceId => AndroidRunForegroundService.Finish(
+                 global::Android.App.Application.Context, instanceId);
+-            PlatformRunProgress.RequestStop = () => Dispatcher.UIThread.Post(() =>
+-                Instances.InstanceTabBarViewModel.ActiveTab?.TaskQueueViewModel?.StopTask());
++            PlatformRunProgress.RequestStop = () =>
++            {
++                AndroidAccessibilityInterop.StopInput();
++                Dispatcher.UIThread.Post(() => Instances.InstanceTabBarViewModel.ActiveTab?.TaskQueueViewModel?.StopTask());
++            };
+             PlatformRunProgress.Log = AndroidCurrentScreenOverlay.AppendLog;
+             PlatformRunProgress.ClearLogs = AndroidCurrentScreenOverlay.ClearLogs;
+             MobileRunConfiguration.RequestCurrentScreenOverlayPermission = RequestOverlayPermission;
++            MobileRunConfiguration.PrepareAccessibility = () => AndroidAccessibilityInterop.Prepare(this);
++            MobileRunConfiguration.StopAccessibilityCapture = () =>
++            {
++                AndroidAccessibilityInterop.StopCapture(this);
++                PlatformRunProgress.RequestStop?.Invoke();
++            };
++            MobileRunConfiguration.AccessibilityStatus = () => AndroidAccessibilityInterop.Status;
++            MobileRunConfiguration.BeginAccessibilityRun = AndroidAccessibilityInterop.CanBeginRun;
++            MobileRunConfiguration.WaitForAccessibilityCapture = AndroidAccessibilityInterop.WaitForCaptureAsync;
++            MobileRunConfiguration.WaitForAccessibilityGame = AndroidAccessibilityInterop.WaitForGameAsync;
++            MobileRunConfiguration.StopAccessibilityInput = AndroidAccessibilityInterop.StopInput;
+             MobileRunConfiguration.ResolveFocusedDisplay = ResolveFocusedDisplay;
+             MobileRunConfiguration.StopBackgroundGameKeepAlive = () =>
+                 _shizuku?.SetGameProcessKeepAlive(-1, false);
+@@ -145,8 +159,11 @@ public class MainActivity : AvaloniaMainActivity<App>
+                 return;
+             }
+             AndroidCrashDiagnostics.SetPhase("shizuku-install-prompt");
+-            _shizukuInstallationPrompt?.ShowIfNotInstalled();
+-            _shizukuAuthorizationPrompt?.ShowIfNeeded();
++            if (MobileRunConfiguration.Mode != MobileRunMode.Accessibility)
++            {
++                _shizukuInstallationPrompt?.ShowIfNotInstalled();
++                _shizukuAuthorizationPrompt?.ShowIfNeeded();
++            }
+             AndroidCrashDiagnostics.SetPhase("activity-running");
+         }
+         catch (Exception ex)
+@@ -191,6 +208,8 @@ public class MainActivity : AvaloniaMainActivity<App>
+ 
+     private MobileDisplayTarget ResolveFocusedDisplay()
+     {
++        if (MobileRunConfiguration.Mode == MobileRunMode.Accessibility)
++            return new MobileDisplayTarget(0, AndroidAccessibilityInterop.ForegroundPackage);
+         var fallbackDisplayId = MobileRunConfiguration.ActiveDisplayId >= 0
+             ? MobileRunConfiguration.ActiveDisplayId
+             : MobileRunConfiguration.MfaDisplayId;
+@@ -204,6 +223,13 @@ public class MainActivity : AvaloniaMainActivity<App>
+     }
+ 
+ #pragma warning disable CS0672
++    protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
++    {
++        base.OnActivityResult(requestCode, resultCode, data);
++        if (requestCode == AndroidAccessibilityInterop.CaptureRequestCode)
++            AndroidAccessibilityInterop.PermissionResult(this, resultCode, data);
++    }
++
+     public override void OnBackPressed()
+     {
+         // Finishing the Activity tears down the privileged display connection and
+@@ -462,6 +488,14 @@ public class MainActivity : AvaloniaMainActivity<App>
+         PlatformTimerScheduler.RescheduleAll = null;
+         PlatformTimerScheduler.Trigger = null;
+         MobileRunConfiguration.RequestCurrentScreenOverlayPermission = null;
++        MobileRunConfiguration.PrepareAccessibility = null;
++        MobileRunConfiguration.StopAccessibilityCapture = null;
++        MobileRunConfiguration.AccessibilityStatus = null;
++        MobileRunConfiguration.BeginAccessibilityRun = null;
++        MobileRunConfiguration.WaitForAccessibilityCapture = null;
++        MobileRunConfiguration.WaitForAccessibilityGame = null;
++        MobileRunConfiguration.StopAccessibilityInput = null;
++        AndroidAccessibilityInterop.StopCapture(this);
+         MobileRunConfiguration.ResolveFocusedDisplay = null;
+         MobileRunConfiguration.StopBackgroundGameKeepAlive = null;
+         AndroidCurrentScreenOverlay.Hide();
+diff --git a/MFAAvalonia.Android/Native/mfabridge.cpp b/MFAAvalonia.Android/Native/mfabridge.cpp
+index 8ff197c..9d57899 100644
+--- a/MFAAvalonia.Android/Native/mfabridge.cpp
++++ b/MFAAvalonia.Android/Native/mfabridge.cpp
+@@ -10,6 +10,7 @@
+ #include <signal.h>
+ #include <thread>
+ #include <mutex>
++#include <jni.h>
+ 
+ #include "frame_store.h"
+ 
+@@ -37,6 +38,37 @@ struct MethodParam { int display_id; int method; ArgUnion args; };
+ std::atomic<std::uint16_t> g_input_port { 0 };
+ std::mutex g_input_mutex;
+ int g_input_socket = -1;
++std::atomic<bool> g_accessibility_input{false};
++JavaVM* g_java_vm = nullptr;
++jclass g_accessibility_class = nullptr;
++jmethodID g_accessibility_method = nullptr;
++
++int accessibility_input(int method, int x, int y, int key, const char* text) {
++    if (!g_java_vm || !g_accessibility_class || !g_accessibility_method) return -20;
++    JNIEnv* env = nullptr;
++    bool attached = false;
++    if (g_java_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) == JNI_EDETACHED) {
++        if (g_java_vm->AttachCurrentThread(&env, nullptr) != JNI_OK) return -21;
++        attached = true;
++    }
++    if (!env) return -21;
++    jbyteArray bytes = nullptr;
++    if (text) {
++        const auto length = static_cast<jsize>(std::strlen(text));
++        bytes = env->NewByteArray(length);
++        if (bytes) env->SetByteArrayRegion(bytes, 0, length, reinterpret_cast<const jbyte*>(text));
++    }
++    const int result = env->CallStaticIntMethod(g_accessibility_class, g_accessibility_method,
++                                               method, x, y, key, bytes);
++    const bool failed = env->ExceptionCheck();
++    if (failed) {
++        env->ExceptionDescribe();
++        env->ExceptionClear();
++    }
++    if (bytes) env->DeleteLocalRef(bytes);
++    if (attached) g_java_vm->DetachCurrentThread();
++    return failed ? -22 : result;
++}
+ 
+ using MaaAgentClientConnectFunction = std::uint8_t (*)(void*);
+ 
+@@ -111,6 +143,8 @@ int connect_input_socket() {
+ }
+ 
+ int send_input(const MethodParam& param, int x, int y, int key, const char* text) {
++    if (g_accessibility_input.load(std::memory_order_acquire))
++        return accessibility_input(param.method, x, y, key, text);
+     std::lock_guard<std::mutex> lock(g_input_mutex);
+     const int socket_fd = connect_input_socket();
+     if (socket_fd < 0) return socket_fd;
+@@ -231,6 +265,8 @@ MFA_EXPORT int MfaBridgeUpdateFrame(const std::uint8_t* data, std::uint32_t widt
+ }
+ 
+ MFA_EXPORT FrameInfo GetLockedPixels() {
++    if (g_accessibility_input.load(std::memory_order_acquire)
++        && accessibility_input(0, 0, 0, 0, nullptr) != 0) return {};
+     return LockCurrentFrame();
+ }
+ 
+@@ -267,3 +303,22 @@ MFA_EXPORT int DispatchInputMessage(MethodParam param) {
+         default: return -2;
+     }
+ }
++
++extern "C" JNIEXPORT jint JNICALL
++Java_com_fox_MFAAvalonia_MfaNativeBridge_configureFrameStore(JNIEnv*, jclass, jint width, jint height) {
++    return width > 0 && height > 0 ? ConfigureFrameStore(width, height) : -1;
++}
++
++extern "C" JNIEXPORT void JNICALL
++Java_com_fox_MFAAvalonia_MfaNativeBridge_setAccessibilityInput(JNIEnv* env, jclass, jboolean enabled) {
++    if (enabled && !g_accessibility_class) {
++        env->GetJavaVM(&g_java_vm);
++        const auto local = env->FindClass("com/fox/MFAAvalonia/MfaAccessibilityService");
++        if (!local) return;
++        g_accessibility_class = static_cast<jclass>(env->NewGlobalRef(local));
++        env->DeleteLocalRef(local);
++        g_accessibility_method = env->GetStaticMethodID(g_accessibility_class, "input", "(IIII[B)I");
++        if (!g_accessibility_method) return;
++    }
++    g_accessibility_input.store(enabled == JNI_TRUE, std::memory_order_release);
++}
+diff --git a/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaNativeBridge.java b/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaNativeBridge.java
+index 12ea21b..1d742f7 100644
+--- a/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaNativeBridge.java
++++ b/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaNativeBridge.java
+@@ -17,4 +17,8 @@ public final class MfaNativeBridge {
+     public static native void setPreviewSurface(Surface surface);
+ 
+     public static native long getFrameCount();
++
++    public static native int configureFrameStore(int width, int height);
++
++    public static native void setAccessibilityInput(boolean enabled);
+ }
+diff --git a/MFAAvalonia.Android/Properties/AndroidManifest.xml b/MFAAvalonia.Android/Properties/AndroidManifest.xml
+index 48189e3..0c9453f 100644
+--- a/MFAAvalonia.Android/Properties/AndroidManifest.xml
++++ b/MFAAvalonia.Android/Properties/AndroidManifest.xml
+@@ -3,6 +3,7 @@
+   <uses-permission android:name="android.permission.INTERNET" />
+   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+@@ -12,8 +13,22 @@
+   <!-- Android 11+ package visibility: required to distinguish an installed Shizuku Manager from a missing one. -->
+   <queries>
+     <package android:name="moe.shizuku.privileged.api" />
++    <intent>
++      <action android:name="android.intent.action.MAIN" />
++      <category android:name="android.intent.category.LAUNCHER" />
++    </intent>
+   </queries>
+-  <application android:label="${applicationLabel}" android:icon="@drawable/Icon">
++  <application android:label="${applicationLabel}" android:icon="@drawable/Icon" android:allowBackup="false">
++    <service android:name="com.fox.MFAAvalonia.MfaAccessibilityService"
++             android:label="@string/maarhythm_accessibility_label" android:exported="true"
++             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
++      <intent-filter>
++        <action android:name="android.accessibilityservice.AccessibilityService" />
++      </intent-filter>
++      <meta-data android:name="android.accessibilityservice" android:resource="@xml/maarhythm_accessibility" />
++    </service>
++    <service android:name="com.fox.MFAAvalonia.MfaScreenCaptureService" android:exported="false"
++             android:foregroundServiceType="mediaProjection" />
+     <service android:name="com.fox.mfa.AndroidRunForegroundService" android:exported="false" android:foregroundServiceType="specialUse">
+       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="MaaFramework task execution" />
+     </service>
+diff --git a/MFAAvalonia.Android/MFAAvalonia.Android.csproj b/MFAAvalonia.Android/MFAAvalonia.Android.csproj
+index af8b12e..6fb1242 100644
+--- a/MFAAvalonia.Android/MFAAvalonia.Android.csproj
++++ b/MFAAvalonia.Android/MFAAvalonia.Android.csproj
+@@ -43,6 +43,11 @@
+         <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaShellServiceProvider.java" />
+         <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaNativeBridge.java" />
+         <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaOverlaySurface.java" />
++        <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaTouchStream.java" />
++        <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaCaptureGeometry.java" />
++        <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaGameHandoff.java" />
++        <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaAccessibilityService.java" />
++        <AndroidJavaSource Include="Java\com\fox\MFAAvalonia\MfaScreenCaptureService.java" />
+     </ItemGroup>
+     <Target Name="ValidateAndroidLauncherIcon" BeforeTargets="PrepareForBuild">
+         <Error Condition="!Exists('$(AndroidLauncherIcon)')" Text="Android Launcher icon does not exist: $(AndroidLauncherIcon)" />
+@@ -165,4 +170,4 @@
+     <ItemGroup>
+         <ProjectReference Include="..\MFAAvalonia\MFAAvalonia.csproj" GlobalPropertiesToRemove="RuntimeIdentifier;RuntimeIdentifiers" />
+     </ItemGroup>
+-</Project>
+\ No newline at end of file
++</Project>
+diff --git a/MFAAvalonia.Android/AndroidRunForegroundService.cs b/MFAAvalonia.Android/AndroidRunForegroundService.cs
+index 660a49e..f218ec4 100644
+--- a/MFAAvalonia.Android/AndroidRunForegroundService.cs
++++ b/MFAAvalonia.Android/AndroidRunForegroundService.cs
+@@ -24,6 +24,8 @@ public sealed class AndroidRunForegroundService : Service
+     private const string CurrentScreenExtra = "mfa.current_screen";
+     private static readonly object SnapshotLock = new();
+     private static readonly Dictionary<string, RunProgressSnapshot> Snapshots = new();
++    private static AndroidRunForegroundService? _instance;
++    private static bool _startRequested;
+     private Timer? _updateTimer;
+     private Timer? _overlayTimer;
+     private Handler? _mainHandler;
+@@ -33,11 +35,33 @@ public sealed class AndroidRunForegroundService : Service
+ 
+     public static void Publish(Context context, RunProgressSnapshot snapshot)
+     {
++        AndroidRunForegroundService? active;
+         lock (SnapshotLock)
++        {
+             Snapshots[snapshot.InstanceId] = snapshot;
++            active = _instance;
++            if (active == null)
++            {
++                if (_startRequested) return;
++                _startRequested = true;
++            }
++        }
++        if (active != null)
++        {
++            active._mainHandler?.Post(() =>
++            {
++                if (!active._destroyed) active.ScheduleThrottledUpdate();
++            });
++            return;
++        }
+         var intent = new Intent(context, typeof(AndroidRunForegroundService));
+         intent.PutExtra(CurrentScreenExtra, MobileRunConfiguration.Mode == MobileRunMode.CurrentScreen);
+-        ContextCompat.StartForegroundService(context, intent);
++        try { ContextCompat.StartForegroundService(context, intent); }
++        catch
++        {
++            lock (SnapshotLock) _startRequested = false;
++            throw;
++        }
+     }
+ 
+     public static void Finish(Context context, string instanceId)
+@@ -47,8 +71,11 @@ public sealed class AndroidRunForegroundService : Service
+             Snapshots.Remove(instanceId);
+             if (Snapshots.Count > 0)
+                 return;
++            _instance = null;
++            _startRequested = false;
++            context.StopService(new Intent(context, typeof(AndroidRunForegroundService)));
+         }
+-        context.StopService(new Intent(context, typeof(AndroidRunForegroundService)));
++        AndroidAccessibilityInterop.StopInput();
+         if (MobileRunConfiguration.Mode == MobileRunMode.VirtualDisplay)
+             MobileRunConfiguration.StopBackgroundGameKeepAlive?.Invoke();
+         AndroidCurrentScreenOverlay.Hide();
+@@ -63,13 +90,22 @@ public sealed class AndroidRunForegroundService : Service
+         StartForegroundCompat(BuildNotification(snapshot));
+         _lastUpdateTicks = System.Environment.TickCount64;
+         _mainHandler = new Handler(Looper.MainLooper!);
++        lock (SnapshotLock) { _instance = this; _startRequested = false; }
+     }
+ 
+     public override StartCommandResult OnStartCommand(Intent? intent, StartCommandFlags flags, int startId)
+     {
++        lock (SnapshotLock)
++        {
++            if (Snapshots.Count == 0)
++            {
++                StopSelf();
++                return StartCommandResult.NotSticky;
++            }
++        }
+         var snapshot = GetSnapshot();
+         StartForegroundCompat(BuildNotification(snapshot));
+-        var currentScreen = intent?.GetBooleanExtra(CurrentScreenExtra, false) == true;
++        var currentScreen = MobileRunConfiguration.Mode == MobileRunMode.CurrentScreen;
+         global::Android.Util.Log.Info("MfaCurrentScreenOverlay",
+             $"Foreground service update: currentScreen={currentScreen}, overlayPermission=" +
+             Settings.CanDrawOverlays(this));
+@@ -93,6 +129,10 @@ public sealed class AndroidRunForegroundService : Service
+     public override void OnDestroy()
+     {
+         _destroyed = true;
++        lock (SnapshotLock)
++        {
++            if (ReferenceEquals(_instance, this)) { _instance = null; _startRequested = false; }
++        }
+         _updateTimer?.Dispose();
+         _updateTimer = null;
+         _overlayTimer?.Dispose();
+@@ -221,6 +261,10 @@ public sealed class AndroidRunForegroundService : Service
+             .SetOnlyAlertOnce(true)
+             .SetCategory(NotificationCompat.CategoryProgress)
+             .SetRequestPromotedOngoing(CanPostPromotedNotifications());
++        var stopIntent = PendingIntent.GetBroadcast(this, 1002,
++            new Intent(this, typeof(AndroidAccessibilityStopReceiver)),
++            PendingIntentFlags.Immutable | PendingIntentFlags.UpdateCurrent);
++        notification.AddAction(global::Android.Resource.Drawable.IcMediaPause, "停止任务", stopIntent);
+         if (!string.IsNullOrWhiteSpace(progressText))
+             notification.SetShortCriticalText(progressText);
+         return notification.Build();
+diff --git a/MFAAvalonia/Helper/MobileRunConfiguration.cs b/MFAAvalonia/Helper/MobileRunConfiguration.cs
+index 7ae2a55..da920a8 100644
+--- a/MFAAvalonia/Helper/MobileRunConfiguration.cs
++++ b/MFAAvalonia/Helper/MobileRunConfiguration.cs
+@@ -1,12 +1,14 @@
+ using System;
+ using System.Threading;
++using System.Threading.Tasks;
+ 
+ namespace MFAAvalonia.Helper;
+ 
+ public enum MobileRunMode
+ {
+     VirtualDisplay,
+-    CurrentScreen
++    CurrentScreen,
++    Accessibility
+ }
+ 
+ public enum MobileRunResolution
+@@ -37,4 +39,11 @@ public static class MobileRunConfiguration
+     public static Func<MobileDisplayTarget>? ResolveFocusedDisplay { get; set; }
+     public static Action? StopBackgroundGameKeepAlive { get; set; }
+     public static Action? RequestCurrentScreenOverlayPermission { get; set; }
++    public static Action? PrepareAccessibility { get; set; }
++    public static Action? StopAccessibilityCapture { get; set; }
++    public static Func<string>? AccessibilityStatus { get; set; }
++    public static Func<bool>? BeginAccessibilityRun { get; set; }
++    public static Func<CancellationToken, Task>? WaitForAccessibilityCapture { get; set; }
++    public static Func<string?, CancellationToken, Task>? WaitForAccessibilityGame { get; set; }
++    public static Action? StopAccessibilityInput { get; set; }
+ }
+diff --git a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
+index fa1dd14..cc876dc 100644
+--- a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
++++ b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
+@@ -126,7 +126,10 @@
+             </Style.Animations>
+         </Style>
+     </UserControl.Styles>
+-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="12,12,12,10">
++    <Grid RowDefinitions="*,Auto" Margin="12,12,12,10">
++      <ScrollViewer x:Name="TaskPageScroller" VerticalScrollBarVisibility="Auto"
++                    HorizontalScrollBarVisibility="Disabled">
++       <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+         <Border x:Name="PreviewHost" Height="230" CornerRadius="8" ClipToBounds="True"
+                 SizeChanged="OnPreviewHostSizeChanged"
+                 Background="#12000000" BorderBrush="{DynamicResource SukiControlBorderBrush}" BorderThickness="1">
+@@ -175,16 +178,26 @@
+             </Grid>
+         </Border>
+ 
+-        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="2,8,2,2">
++        <StackPanel Grid.Row="1" Spacing="5" Margin="2,8,2,2">
++          <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+             <ComboBox x:Name="AndroidRunModeSelector" SelectionChanged="OnAndroidRunModeChanged">
+                 <ComboBoxItem x:Name="VirtualDisplayModeItem" Tag="VirtualDisplay" />
+                 <ComboBoxItem x:Name="CurrentScreenModeItem" Tag="CurrentScreen" />
++                <ComboBoxItem x:Name="AccessibilityModeItem" Tag="Accessibility" />
+             </ComboBox>
+             <ComboBox x:Name="AndroidResolutionSelector" Grid.Column="1" SelectionChanged="OnAndroidResolutionChanged">
+                 <ComboBoxItem Content="720P" Tag="P720" />
+                 <ComboBoxItem Content="1080P" Tag="P1080" />
+             </ComboBox>
+-        </Grid>
++          </Grid>
++          <StackPanel x:Name="AccessibilityControls" IsVisible="False" Spacing="4">
++            <StackPanel Orientation="Horizontal" Spacing="8">
++              <Button x:Name="PrepareAccessibilityButton" Content="准备无障碍/录屏权限" Click="PrepareAccessibility" />
++              <Button Content="停止录屏" Click="StopAccessibilityCapture" />
++            </StackPanel>
++            <TextBlock x:Name="AccessibilityStatusText" TextWrapping="Wrap" FontSize="11" />
++          </StackPanel>
++        </StackPanel>
+ 
+         <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="2,4,2,2">
+             <TextBlock Text="{markup:I18n {x:Static helper:LangKeys.ResourceOption}}"
+@@ -243,6 +256,7 @@
+                 </Button>
+             </Grid>
+             <ListBox x:Name="TaskList" Grid.Row="1" Classes="Fluent" ItemsSource="{Binding TaskItemViewModels}"
++                     MinHeight="160" MaxHeight="480"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                 <ListBox.ItemTemplate>
+                     <DataTemplate x:DataType="valueType:DragItemViewModel">
+@@ -328,7 +342,7 @@
+                 </ListBox.ItemTemplate>
+             </ListBox>
+ 
+-            <Grid x:Name="OptionHost" Grid.Row="1" RowDefinitions="Auto,*" IsVisible="False">
++            <Grid x:Name="OptionHost" Grid.Row="1" RowDefinitions="Auto,*" MinHeight="160" IsVisible="False">
+                 <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
+                     <Button Width="40" Height="40" Padding="0" Click="ShowTasks">
+                         <fluent:FluentIcon Icon="ArrowLeft" IconSize="Size20" />
+@@ -375,7 +389,7 @@
+         </Grid>
+ 
+         <Grid x:Name="LogHost" Grid.Row="4" RowDefinitions="Auto,*"
+-              Margin="2,14,2,0" IsVisible="False">
++              Margin="2,14,2,0" MaxHeight="480" IsVisible="False">
+             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,0,0,10">
+                 <TextBlock x:Name="UserLogsTitle" Text="User logs" FontSize="18" FontWeight="SemiBold"
+                            VerticalAlignment="Center" />
+@@ -413,7 +427,9 @@
+             </Border>
+         </Grid>
+ 
+-        <Button x:Name="TaskToggleButton" Grid.Row="5" Height="52" Margin="0,10,0,0" Command="{Binding ToggleCommand}"
++       </Grid>
++      </ScrollViewer>
++        <Button x:Name="TaskToggleButton" Grid.Row="1" Height="52" Margin="0,10,0,0" Command="{Binding ToggleCommand}"
+                 IsEnabled="{Binding ToggleEnable}" Background="{DynamicResource SukiPrimaryColor}"
+                 Foreground="White">
+             <Grid>
+diff --git a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
+index 291940c..52efe07 100644
+--- a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
++++ b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml.cs
+@@ -50,6 +50,8 @@ public partial class MobileTaskQueueView : UserControl
+             Interval = TimeSpan.FromMilliseconds(500)
+         };
+         _previewStatsTimer.Tick += OnPreviewStatsTick;
++        _accessibilityStatusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
++        _accessibilityStatusTimer.Tick += (_, _) => UpdateAccessibilityStatus();
+         NativePreviewHost.Content = MobileVirtualDisplay.PreviewControlFactory?.Invoke();
+         SetLogTab(false);
+         UpdateInstance();
+@@ -60,10 +62,12 @@ public partial class MobileTaskQueueView : UserControl
+         AttachedToVisualTree += (_, _) =>
+         {
+             AttachVirtualDisplayPreview();
++            _accessibilityStatusTimer.Start();
+         };
+         DetachedFromVisualTree += (_, _) =>
+         {
+             StopPreviewStats();
++            _accessibilityStatusTimer.Stop();
+             StopControllerPreview();
+             DetachVirtualDisplayPreview();
+             LanguageHelper.LanguageChanged -= OnLanguageChanged;
+@@ -96,13 +100,13 @@ public partial class MobileTaskQueueView : UserControl
+             return;
+         Dispatcher.UIThread.Post(() =>
+         {
+-            if (MobileRunConfiguration.Mode == MobileRunMode.CurrentScreen && ViewModel?.IsRunning == true)
++            if (MobileRunConfiguration.Mode != MobileRunMode.VirtualDisplay && ViewModel?.IsRunning == true)
+             {
+                 _previewCancellation ??= new CancellationTokenSource();
+                 _ = RefreshControllerPreviewAsync(ViewModel.Processor, _previewCancellation.Token);
+                 StartPreviewStats();
+             }
+-            else if (MobileRunConfiguration.Mode == MobileRunMode.CurrentScreen)
++            else if (MobileRunConfiguration.Mode != MobileRunMode.VirtualDisplay)
+             {
+                 StopControllerPreview();
+             }
+@@ -125,7 +129,7 @@ public partial class MobileTaskQueueView : UserControl
+         MobileRunConfiguration.Mode = mode;
+         MobileRunConfiguration.Resolution = resolution;
+         _loadingRunSettings = true;
+-        AndroidRunModeSelector.SelectedIndex = mode == MobileRunMode.VirtualDisplay ? 0 : 1;
++        AndroidRunModeSelector.SelectedIndex = (int)mode;
+         AndroidResolutionSelector.SelectedIndex = resolution == MobileRunResolution.P720 ? 0 : 1;
+         _loadingRunSettings = false;
+         UpdateAndroidRunSettingsEnabled();
+@@ -151,6 +155,8 @@ public partial class MobileTaskQueueView : UserControl
+             StopControllerPreview();
+             if (_displayBackend?.IsRunning == true)
+                 await _displayBackend.StopAsync();
++            if (previousMode == MobileRunMode.Accessibility)
++                MobileRunConfiguration.StopAccessibilityCapture?.Invoke();
+ 
+             MobileRunConfiguration.Mode = mode;
+             ViewModel?.Processor.InstanceConfiguration.SetValue(
+@@ -165,7 +171,7 @@ public partial class MobileTaskQueueView : UserControl
+         {
+             MobileRunConfiguration.Mode = previousMode;
+             _loadingRunSettings = true;
+-            AndroidRunModeSelector.SelectedIndex = previousMode == MobileRunMode.VirtualDisplay ? 0 : 1;
++            AndroidRunModeSelector.SelectedIndex = (int)previousMode;
+             _loadingRunSettings = false;
+             LoggerHelper.Error($"切换 Android 运行模式失败：{ex.Message}");
+             VirtualDisplayStatus.Text = MobileLocalization.Format("VirtualOperationFailed", ex.Message);
+@@ -196,6 +202,20 @@ public partial class MobileTaskQueueView : UserControl
+         AndroidRunModeSelector.IsEnabled = idle;
+         AndroidResolutionSelector.IsEnabled = idle
+                                               && MobileRunConfiguration.Mode == MobileRunMode.VirtualDisplay;
++        PrepareAccessibilityButton.IsEnabled = idle;
++        AccessibilityControls.IsVisible = MobileRunConfiguration.Mode == MobileRunMode.Accessibility;
++        UpdateAccessibilityStatus();
++    }
++
++    private readonly DispatcherTimer _accessibilityStatusTimer;
++
++    private void PrepareAccessibility(object? sender, RoutedEventArgs e) => MobileRunConfiguration.PrepareAccessibility?.Invoke();
++    private void StopAccessibilityCapture(object? sender, RoutedEventArgs e) => MobileRunConfiguration.StopAccessibilityCapture?.Invoke();
++    private void UpdateAccessibilityStatus()
++    {
++        if (AccessibilityControls.IsVisible)
++            AccessibilityStatusText.Text = (MobileRunConfiguration.AccessibilityStatus?.Invoke() ?? "仅支持 Android")
++                + "。点开始后会准备控制器并切回所选游戏，无需保持助手界面在前台；可在任务通知中停止。";
+     }
+ 
+     private void UpdatePreviewState()
+@@ -236,6 +256,7 @@ public partial class MobileTaskQueueView : UserControl
+         VirtualDisplayTitle.Text = MobileLocalization.Get("VirtualDisplay");
+         VirtualDisplayModeItem.Content = MobileLocalization.Get("AndroidVirtualDisplayMode");
+         CurrentScreenModeItem.Content = MobileLocalization.Get("AndroidCurrentScreenMode");
++        AccessibilityModeItem.Content = "当前屏 · 无障碍（实验）";
+         if (_previewCancellation == null)
+             VirtualDisplayStatus.Text = MobileLocalization.Get("VirtualStopped");
+         TaskQueueTitle.Text = MobileLocalization.Get("TaskQueue");
+@@ -276,6 +297,7 @@ public partial class MobileTaskQueueView : UserControl
+             generator.GeneratePanelContent(MobileOptionPanel, item);
+ 
+         _activeOptionItem = item;
++        TaskPageScroller.Offset = default;
+         UpdateOptionIntroduction(item);
+         OptionTitle.Text = item.Name;
+         PreviewHost.IsVisible = false;
+@@ -288,6 +310,7 @@ public partial class MobileTaskQueueView : UserControl
+ 
+     private void ShowTaskList()
+     {
++        TaskPageScroller.Offset = default;
+         MobileOptionPanel.Children.Clear();
+         _activeOptionItem = null;
+         OptionIntroduction.Markdown = string.Empty;
+diff --git a/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs b/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
+index 9e878f1..57bdd1a 100644
+--- a/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
++++ b/MFAAvalonia/Extensions/MaaFW/MaaProcessor.cs
+@@ -3617,6 +3617,33 @@ public class MaaProcessor
+         if (Interlocked.CompareExchange(ref _isTaskRunActive, 1, 0) != 0)
+             return false;
+ 
++        if (OperatingSystem.IsAndroid() && MobileRunConfiguration.Mode == MobileRunMode.Accessibility
++            && MobileRunConfiguration.BeginAccessibilityRun?.Invoke() != true)
++        {
++            Interlocked.Exchange(ref _isTaskRunActive, 0);
++            var reason = MobileRunConfiguration.AccessibilityStatus?.Invoke() ?? "无障碍未就绪";
++            LoggerHelper.Warning(reason);
++            ToastHelper.Warn(LangKeys.CannotStart.ToLocalization(), reason);
++            return false;
++        }
++
++        if (OperatingSystem.IsAndroid() && MobileRunConfiguration.Mode == MobileRunMode.Accessibility)
++        {
++            try
++            {
++                PlatformRunProgress.Update?.Invoke(new RunProgressSnapshot(
++                    InstanceId, Interface?.Name ?? "MaaRhythm", "正在准备游戏控制", "准备完成后将切回游戏", 0, 0, true));
++            }
++            catch (Exception error)
++            {
++                Interlocked.Exchange(ref _isTaskRunActive, 0);
++                PlatformRunProgress.Stop?.Invoke(InstanceId);
++                LoggerHelper.Error($"无法准备后台任务服务：{error.Message}");
++                ToastHelper.Warn(LangKeys.CannotStart.ToLocalization(), error.Message);
++                return false;
++            }
++        }
++
+         DispatcherHelper.PostOnMainThread(() =>
+         {
+             if (ViewModel != null)
+@@ -3628,6 +3655,7 @@ public class MaaProcessor
+     private void EndTaskRun()
+     {
+         Interlocked.Exchange(ref _isTaskRunActive, 0);
++        if (OperatingSystem.IsAndroid()) PlatformRunProgress.Stop?.Invoke(InstanceId);
+         DispatcherHelper.PostOnMainThread(() =>
+         {
+             if (ViewModel != null)
+@@ -4031,6 +4059,14 @@ public class MaaProcessor
+ 
+     private void InitializeConnectionTasksAsync(CancellationToken token)
+     {
++        if (OperatingSystem.IsAndroid() && MobileRunConfiguration.Mode == MobileRunMode.Accessibility)
++            TaskQueue.Enqueue(CreateMFATask("准备录屏画面", async () =>
++            {
++                if (MobileRunConfiguration.WaitForAccessibilityCapture is not { } prepare)
++                    throw new InvalidOperationException("无障碍运行通道未初始化，请重新打开 APK。");
++                await prepare(token);
++            }));
++
+         TaskQueue.Enqueue(CreateMFATask(LangKeys.Prescript.ToLocalization(), async () =>
+         {
+             await TaskManager.RunTaskAsync(async () => await RunScript(), token: token, name: "启动附加开始脚本");
+@@ -4046,6 +4082,15 @@ public class MaaProcessor
+         {
+             await MeasureScreencapPerformanceAsync(token);
+         }));
++
++        if (OperatingSystem.IsAndroid() && MobileRunConfiguration.Mode == MobileRunMode.Accessibility)
++            TaskQueue.Enqueue(CreateMFATask("切换并等待游戏画面", async () =>
++            {
++                AddLog("控制器已准备，正在切回所选游戏；无需保持助手界面在前台。", (IBrush?)null);
++                if (MobileRunConfiguration.WaitForAccessibilityGame is not { } wait)
++                    throw new InvalidOperationException("无障碍游戏切换通道未初始化，请重新打开 APK。");
++                await wait(ViewModel?.CurrentResource, token);
++            }));
+     }
+ 
+     public async Task MeasureScreencapPerformanceAsync(CancellationToken token)
+@@ -4534,6 +4579,7 @@ public class MaaProcessor
+     public void Stop(MFATask.MFATaskStatus status, bool finished = false, bool onlyStart = false,
+         Action? action = null, bool queueCompleted = false)
+     {
++        MobileRunConfiguration.StopAccessibilityInput?.Invoke();
+         EnqueueCommand(() => StopInternal(status, finished, onlyStart, queueCompleted, action));
+     }
+ 

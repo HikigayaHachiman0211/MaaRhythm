@@ -1,0 +1,59 @@
+{
+  "StoryLoopMain": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "[JumpBack]SafetyPaidGuardCheck",
+      "StorySkipDetect",
+      "StoryFastForwardDetect",
+      "StoryStepCustom"
+    ]
+  },
+  "StorySkipDetect": {
+    "recognition": "OCR",
+    "roi": [1100, 10, 170, 80],
+    "expected": [
+      "SKIP",
+      "跳过",
+      "スキップ"
+    ],
+    "action": "Click",
+    "post_delay": 400,
+    "next": [
+      "StoryLoopMain"
+    ]
+  },
+  "StoryFastForwardDetect": {
+    "recognition": "OCR",
+    "roi": [980, 10, 130, 80],
+    "expected": [
+      "AUTO",
+      "快进",
+      "早送り"
+    ],
+    "action": "Click",
+    "post_delay": 400,
+    "next": [
+      "StoryLoopMain"
+    ]
+  },
+  "StoryStepCustom": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maarhythm_story_step",
+    "custom_action_param": {
+      "ocr_node": "OcrFullScreen"
+    },
+    "post_delay": 350,
+    "next": [
+      "StoryLoopMain"
+    ],
+    "on_error": [
+      "SafetyPaidGuardPause"
+    ]
+  },
+  "StoryExitDone": {
+    "recognition": "DirectHit",
+    "action": "DoNothing"
+  }
+}

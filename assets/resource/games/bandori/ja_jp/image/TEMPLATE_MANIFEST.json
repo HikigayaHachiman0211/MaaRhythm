@@ -1,0 +1,12 @@
+{
+  "game": "bandori",
+  "locale": "ja_jp",
+  "baseline_resolution": "1280x720",
+  "slots": [
+    {"slot": "skip_btn", "expected_roi": [1130, 15, 135, 65], "description": "ストーリー画面右上スキップボタン", "status": "pending_capture"},
+    {"slot": "fast_forward_btn", "expected_roi": [1020, 15, 105, 65], "description": "早送り/AUTOボタン", "status": "pending_capture"},
+    {"slot": "gift_box_btn", "expected_roi": [980, 140, 110, 90], "description": "ホーム画面プレゼントアイコン", "status": "pending_capture"},
+    {"slot": "mission_btn", "expected_roi": [980, 240, 110, 90], "description": "ホーム画面ミッションアイコン", "status": "pending_capture"},
+    {"slot": "live_start_btn", "expected_roi": [960, 580, 260, 100], "description": "ライブ開始ボタン", "status": "pending_capture"}
+  ]
+}

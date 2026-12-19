@@ -1,0 +1,4 @@
+# Android standalone APK Python Agent dependencies (MFAAvalonia + python-for-android).
+# Keep strictly minimal so p4a builds reliably with zero Rust/C++ desktop bloat.
+# Dependency closure on Android: python3, maafw==5.16.1, numpy, strenum
+maafw==5.16.1

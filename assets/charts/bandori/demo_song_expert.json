@@ -1,0 +1,13 @@
+[
+  {"type": "BPM", "beat": 0.0, "bpm": 120.0},
+  {"type": "Single", "beat": 1.0, "lane": 3},
+  {"type": "Single", "beat": 2.0, "lane": 1, "flick": true},
+  {"type": "Directional", "beat": 3.0, "lane": 5, "direction": "Left", "width": 2},
+  {"type": "BPM", "beat": 4.0, "bpm": 180.0},
+  {"type": "Long", "connections": [{"beat": 4.0, "lane": 2}, {"beat": 6.0, "lane": 2}]},
+  {"type": "Slide", "connections": [
+    {"beat": 7.0, "lane": 0},
+    {"beat": 8.0, "lane": 3},
+    {"beat": 9.0, "lane": 6, "flick": true}
+  ]}
+]

@@ -1,0 +1,15 @@
+{
+  "HolodoriStoryEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "StoryLoopMain"
+    ]
+  },
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "game": "holodori",
+      "ocr_node": "OcrFullScreen"
+    }
+  }
+}

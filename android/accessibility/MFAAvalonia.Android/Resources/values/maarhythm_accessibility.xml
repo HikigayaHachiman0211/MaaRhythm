@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="maarhythm_accessibility_label">MaaRhythm 游戏操作</string>
+    <string name="maarhythm_accessibility_description">由你启动任务后，模拟点击、长按、多指滑动与返回操作；读取当前窗口用于文本输入。游戏画面另需系统录屏授权。可随时在任务页或录屏通知中停止。</string>
+</resources>

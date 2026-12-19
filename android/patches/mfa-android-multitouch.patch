@@ -1,0 +1,403 @@
+diff --git a/MFAAvalonia.Android/Native/mfabridge.cpp b/MFAAvalonia.Android/Native/mfabridge.cpp
+--- a/MFAAvalonia.Android/Native/mfabridge.cpp
++++ b/MFAAvalonia.Android/Native/mfabridge.cpp
+@@ -22,7 +22,8 @@
+ struct StartGameArgs { const char* package_name; int force_stop; };
+ struct StopGameArgs { const char* client_type; };
+ struct InputArgs { const char* text; };
+-struct TouchArgs { Position p; };
++// Keep this layout aligned with MaaFramework's AndroidExternalLib.h.
++struct TouchArgs { Position p; int contact; };
+ struct KeyArgs { int key_code; };
+ union ArgUnion {
+     StartGameArgs start_game;
+@@ -259,7 +260,8 @@
+         case 4: return send_input(param, 0, 0, 0, param.args.input.text);
+         case 6:
+         case 7:
+-        case 8: return send_input(param, param.args.touch.p.x, param.args.touch.p.y, 0, nullptr);
++        case 8: return send_input(param, param.args.touch.p.x, param.args.touch.p.y,
++                                  param.args.touch.contact, nullptr);
+         case 9:
+         case 10: return send_input(param, 0, 0, param.args.key.key_code, nullptr);
+         default: return -2;
+diff --git a/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaShizukuUserService.java b/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaShizukuUserService.java
+--- a/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaShizukuUserService.java
++++ b/MFAAvalonia.Android/Java/com/fox/MFAAvalonia/MfaShizukuUserService.java
+@@ -42,6 +42,7 @@
+ import java.nio.charset.StandardCharsets;
+ import java.lang.reflect.Constructor;
+ import java.lang.reflect.Method;
++import java.util.ArrayList;
+ import java.util.List;
+ import java.util.regex.Matcher;
+ import java.util.regex.Pattern;
+@@ -766,6 +767,7 @@
+     }
+ 
+     private synchronized void releaseVirtualDisplay() {
++        inputServer.setCurrentScreenCapture(false);
+         activeDisplayOwnsFocus = false;
+         inputServer.stopAppWatchdog();
+         stopUserActivityKeepAlive();
+@@ -788,7 +790,6 @@
+             virtualDisplaySurface = null;
+         }
+         primaryCaptureDisplayId = -1;
+-        inputServer.setCurrentScreenCapture(false);
+     }
+ 
+     private synchronized boolean rebindPrimaryCapture(int displayId) {
+@@ -939,6 +940,9 @@
+         private volatile String lastControlledPackage;
+         private volatile TaskPlacement backgroundForegroundTask;
+         private volatile IBinder overlayInputStateCallback;
++        private Integer shellTouchDisplay;
++        private int shellTouchX;
++        private int shellTouchY;
+         private Thread appWatchdogThread;
+         private long appWatchdogMissingSince;
+         private long appWatchdogLastRecovery;
+@@ -961,15 +965,14 @@
+             return lastControlledPackage;
+         }
+ 
+-        void setCurrentScreenCapture(boolean enabled) {
++        synchronized void setCurrentScreenCapture(boolean enabled) {
++            cancelTouches();
+             currentScreenCapture = enabled;
+             // A route belongs to one controller/capture lifetime. Carrying it from a
+             // stopped background controller into current-screen mode (or vice versa)
+             // sends input to the previous Display and can pin the game and MFA into the
+             // same MuMu tab.
+             redirectedDisplayId = -1;
+-            if (!enabled)
+-                setOverlayInputPassthrough(false);
+         }
+ 
+         void setOverlayInputStateCallback(IBinder callback) {
+@@ -1030,6 +1033,7 @@
+             } catch (IOException exception) {
+                 Log.w(TAG, "Input server close failed", exception);
+             }
++            cancelTouches();
+         }
+ 
+         synchronized void startAppWatchdog(int displayId) {
+@@ -1201,10 +1205,7 @@
+                         Log.w(TAG, "Input server error", exception);
+                     }
+                 } finally {
+-                    // A disconnected controller may leave a DOWN without UP. Never leave
+-                    // the user-facing ball non-touchable after that controller is gone.
+-                    if (currentScreenCapture)
+-                        setOverlayInputPassthrough(false);
++                    cancelTouches();
+                 }
+             }
+         }
+@@ -1224,51 +1225,9 @@
+                     // Android shell route for now and report its real exit status.
+                     return runShell("input " + display + "text " + shell(text)).exitCode;
+                 case 6:
+-                    boolean foregroundGesture = currentScreenCapture;
+-                    if (foregroundGesture && !setOverlayInputPassthrough(true)) {
+-                        setOverlayInputPassthrough(false);
+-                        return -5;
+-                    }
+-                    if (inputController.down(x, y, effectiveDisplayId)) {
+-                        if (!currentScreenCapture && requiresHostFocusRecovery())
+-                            restoreFocusedTask(backgroundForegroundTask, effectiveDisplayId);
+-                        return 0;
+-                    }
+-                    Log.w(TAG, "Direct DOWN injection failed: display=" + effectiveDisplayId
+-                            + ", currentScreen=" + currentScreenCapture);
+-                    if (!currentScreenCapture)
+-                        return -5;
+-                    int downResult = runShell("input " + display + "motionevent DOWN " + x + " " + y).exitCode;
+-                    if (downResult != 0 && foregroundGesture)
+-                        setOverlayInputPassthrough(false);
+-                    return downResult;
+                 case 7:
+-                    if (inputController.hasActiveGesture())
+-                        return inputController.move(x, y, effectiveDisplayId) ? 0 : -4;
+-                    if (!currentScreenCapture) {
+-                        Log.w(TAG, "Ignoring shell MOVE fallback in background mode: display="
+-                                + effectiveDisplayId);
+-                        return -5;
+-                    }
+-                    return runShell("input " + display + "motionevent MOVE " + x + " " + y).exitCode;
+                 case 8:
+-                    try {
+-                        boolean released;
+-                        if (inputController.hasActiveGesture())
+-                            released = inputController.up(x, y, effectiveDisplayId);
+-                        else if (!currentScreenCapture) {
+-                            Log.w(TAG, "Ignoring shell UP fallback in background mode: display="
+-                                    + effectiveDisplayId);
+-                            released = false;
+-                        } else
+-                            released = runShell("input " + display + "motionevent UP " + x + " " + y).exitCode == 0;
+-                        if (released && !currentScreenCapture && requiresHostFocusRecovery())
+-                            restoreFocusedTask(backgroundForegroundTask, effectiveDisplayId);
+-                        return released ? 0 : -4;
+-                    } finally {
+-                        if (currentScreenCapture)
+-                            setOverlayInputPassthrough(false);
+-                    }
++                    return touch(method, key, x, y, effectiveDisplayId);
+                 case 9:
+                     boolean keyDown = inputController.key(key, KeyEvent.ACTION_DOWN, effectiveDisplayId);
+                     return keyDown ? 0 : -4;
+@@ -1278,6 +1237,76 @@
+                 default:
+                     return -2;
+             }
++        }
++
++        private synchronized int touch(int method, int contact, int x, int y, int displayId) {
++            if (contact < 0 || contact >= 16 || server.isClosed())
++                return -5;
++            if (shellTouchDisplay != null) {
++                if (contact != 0 || displayId != shellTouchDisplay || method == 6) {
++                    cancelTouches();
++                    return -5;
++                }
++                int result = shellTouch(method == 7 ? "MOVE" : "UP", x, y, displayId);
++                if (method == 8 && result == 0) {
++                    shellTouchDisplay = null;
++                    setOverlayInputPassthrough(false);
++                } else if (result != 0) {
++                    cancelTouches();
++                } else {
++                    shellTouchX = x;
++                    shellTouchY = y;
++                }
++                return result;
++            }
++
++            boolean firstDown = method == 6 && !inputController.hasActiveGesture();
++            if (firstDown && currentScreenCapture && !setOverlayInputPassthrough(true)) {
++                setOverlayInputPassthrough(false);
++                return -5;
++            }
++            boolean accepted;
++            switch (method) {
++                case 6:
++                    accepted = inputController.down(contact, x, y, displayId);
++                    break;
++                case 7:
++                    accepted = inputController.move(contact, x, y, displayId);
++                    break;
++                default:
++                    accepted = inputController.up(contact, displayId);
++                    break;
++            }
++            if (!accepted && firstDown && currentScreenCapture && contact == 0) {
++                accepted = shellTouch("DOWN", x, y, displayId) == 0;
++                if (accepted) {
++                    shellTouchDisplay = displayId;
++                    shellTouchX = x;
++                    shellTouchY = y;
++                }
++            }
++            // Keep the overlay pass-through until the last finger is lifted.
++            boolean finished = !inputController.hasActiveGesture() && shellTouchDisplay == null;
++            if (finished && currentScreenCapture)
++                setOverlayInputPassthrough(false);
++            if (accepted && (firstDown || finished) && !currentScreenCapture && requiresHostFocusRecovery())
++                restoreFocusedTask(backgroundForegroundTask, displayId);
++            return accepted ? 0 : -5;
++        }
++
++        private int shellTouch(String action, int x, int y, int displayId) {
++            String display = displayId >= 0 ? "-d " + displayId + " " : "";
++            return runShell("input " + display + "motionevent " + action + " " + x + " " + y).exitCode;
++        }
++
++        private synchronized void cancelTouches() {
++            inputController.cancel();
++            if (shellTouchDisplay != null) {
++                shellTouch("UP", shellTouchX, shellTouchY, shellTouchDisplay);
++                shellTouchDisplay = null;
++            }
++            if (currentScreenCapture)
++                setOverlayInputPassthrough(false);
+         }
+ 
+         private int startApp(int displayId, String target, boolean forceStop) {
+@@ -1751,6 +1780,8 @@
+             private final Object manager;
+             private Method injectInputEvent;
+             private Method setDisplayId;
++            private final List<MotionEvent.PointerProperties> pointers = new ArrayList<>();
++            private final List<MotionEvent.PointerCoords> coordinates = new ArrayList<>();
+             private long currentDownTime;
+             private int currentDisplayId = -1;
+ 
+@@ -1758,49 +1789,87 @@
+                 manager = context.getSystemService(Context.INPUT_SERVICE);
+             }
+ 
+-            synchronized boolean down(int x, int y, int displayId) {
+-                if (currentDownTime != 0) {
+-                    MotionEvent cancel = obtainMotionEvent(
+-                            currentDownTime, SystemClock.uptimeMillis(),
+-                            MotionEvent.ACTION_CANCEL, x, y, 0f);
+-                    inject(cancel, currentDisplayId, INJECT_ASYNC);
+-                }
+-                currentDownTime = SystemClock.uptimeMillis();
+-                currentDisplayId = displayId;
+-                MotionEvent event = obtainMotionEvent(
+-                        currentDownTime, currentDownTime,
+-                        MotionEvent.ACTION_DOWN, x, y, 1f);
+-                boolean result = inject(event, displayId, INJECT_WAIT_FOR_FINISH);
+-                if (!result) {
+-                    currentDownTime = 0;
++            synchronized boolean down(int contact, int x, int y, int displayId) {
++                boolean first = pointers.isEmpty();
++                if ((!first && currentDisplayId != displayId) || pointerIndex(contact) >= 0)
++                    return false;
++
++                long now = SystemClock.uptimeMillis();
++                if (first) {
++                    currentDownTime = now;
++                    currentDisplayId = displayId;
++                }
++                MotionEvent.PointerProperties properties = new MotionEvent.PointerProperties();
++                properties.id = contact;
++                properties.toolType = MotionEvent.TOOL_TYPE_FINGER;
++                MotionEvent.PointerCoords position = new MotionEvent.PointerCoords();
++                setPosition(position, x, y);
++                int index = pointers.size();
++                pointers.add(properties);
++                coordinates.add(position);
++
++                int action = first ? MotionEvent.ACTION_DOWN
++                        : MotionEvent.ACTION_POINTER_DOWN | (index << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
++                if (inject(obtainMotionEvent(now, action), displayId, first ? INJECT_WAIT_FOR_FINISH : INJECT_ASYNC))
++                    return true;
++                if (!first) {
++                    pointers.remove(index);
++                    coordinates.remove(index);
++                }
++                cancel();
++                return false;
++            }
++
++            synchronized boolean move(int contact, int x, int y, int displayId) {
++                int index = pointerIndex(contact);
++                if (index < 0 || currentDisplayId != displayId)
++                    return false;
++                setPosition(coordinates.get(index), x, y);
++                if (inject(obtainMotionEvent(SystemClock.uptimeMillis(), MotionEvent.ACTION_MOVE), displayId, INJECT_ASYNC))
++                    return true;
++                cancel();
++                return false;
++            }
++
++            synchronized boolean hasActiveGesture() {
++                return !pointers.isEmpty();
++            }
++
++            synchronized boolean up(int contact, int displayId) {
++                int index = pointerIndex(contact);
++                if (index < 0 || currentDisplayId != displayId)
++                    return false;
++                int action = pointers.size() == 1 ? MotionEvent.ACTION_UP
++                        : MotionEvent.ACTION_POINTER_UP | (index << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
++                MotionEvent.PointerCoords lifted = coordinates.get(index);
++                lifted.pressure = 0f;
++                if (!inject(obtainMotionEvent(SystemClock.uptimeMillis(), action), displayId, INJECT_ASYNC)) {
++                    cancel();
++                    return false;
++                }
++                pointers.remove(index);
++                coordinates.remove(index);
++                if (pointers.isEmpty())
+                     currentDisplayId = -1;
+-                }
+-                return result;
+-            }
+-
+-            synchronized boolean move(int x, int y, int displayId) {
+-                if (currentDownTime == 0 || currentDisplayId != displayId)
+-                    return false;
+-                MotionEvent event = obtainMotionEvent(
+-                        currentDownTime, SystemClock.uptimeMillis(),
+-                        MotionEvent.ACTION_MOVE, x, y, 1f);
+-                return inject(event, displayId, INJECT_ASYNC);
+-            }
+-
+-            synchronized boolean hasActiveGesture() {
+-                return currentDownTime != 0;
+-            }
+-
+-            synchronized boolean up(int x, int y, int displayId) {
+-                if (currentDownTime == 0 || currentDisplayId != displayId)
+-                    return false;
+-                MotionEvent event = obtainMotionEvent(
+-                        currentDownTime, SystemClock.uptimeMillis(),
+-                        MotionEvent.ACTION_UP, x, y, 0f);
+-                boolean result = inject(event, displayId, INJECT_ASYNC);
+-                currentDownTime = 0;
++                return true;
++            }
++
++            synchronized void cancel() {
++                if (!pointers.isEmpty()) {
++                    inject(obtainMotionEvent(SystemClock.uptimeMillis(), MotionEvent.ACTION_CANCEL),
++                            currentDisplayId, INJECT_ASYNC);
++                    pointers.clear();
++                    coordinates.clear();
++                }
+                 currentDisplayId = -1;
+-                return result;
++            }
++
++            private int pointerIndex(int contact) {
++                for (int index = 0; index < pointers.size(); index++) {
++                    if (pointers.get(index).id == contact)
++                        return index;
++                }
++                return -1;
+             }
+ 
+             boolean key(int keyCode, int action, int displayId) {
+@@ -1813,24 +1882,19 @@
+                                 : INJECT_ASYNC);
+             }
+ 
+-            private MotionEvent obtainMotionEvent(
+-                    long downTime, long eventTime, int action,
+-                    float x, float y, float pressure) {
+-                MotionEvent.PointerProperties properties = new MotionEvent.PointerProperties();
+-                properties.id = 0;
+-                properties.toolType = MotionEvent.TOOL_TYPE_FINGER;
+-                MotionEvent.PointerCoords coordinates = new MotionEvent.PointerCoords();
+-                coordinates.x = Math.max(0, x);
+-                coordinates.y = Math.max(0, y);
+-                coordinates.pressure = pressure;
+-                coordinates.size = 1f;
++            private void setPosition(MotionEvent.PointerCoords position, int x, int y) {
++                position.x = Math.max(0, x);
++                position.y = Math.max(0, y);
++                position.pressure = 1f;
++                position.size = 1f;
++            }
++
++            private MotionEvent obtainMotionEvent(long eventTime, int action) {
+                 return MotionEvent.obtain(
+-                        downTime, eventTime, action,
+-                        1,
+-                        new MotionEvent.PointerProperties[] { properties },
+-                        new MotionEvent.PointerCoords[] { coordinates },
+-                        0, 0, 1f, 1f,
+-                        DEVICE_ID, 0, SOURCE, 0);
++                        currentDownTime, eventTime, action, pointers.size(),
++                        pointers.toArray(new MotionEvent.PointerProperties[0]),
++                        coordinates.toArray(new MotionEvent.PointerCoords[0]),
++                        0, 0, 1f, 1f, DEVICE_ID, 0, SOURCE, 0);
+             }
+ 
+             private boolean inject(InputEvent event, int displayId, int mode) {

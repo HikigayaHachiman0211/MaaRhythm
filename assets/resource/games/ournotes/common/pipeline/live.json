@@ -1,0 +1,18 @@
+{
+  "AutoLivePlay": {
+  },
+  "AutoLiveGame": {
+    "attach": {
+      "game": "ournotes",
+      "song_id": "demo_song",
+      "difficulty": "expert",
+      "play_mode": "humanized_fc"
+    }
+  },
+  "CalibrateFastSlowEntry": {
+    "custom_action_param": {
+      "game": "ournotes",
+      "ocr_node": "OcrResultFastSlow"
+    }
+  }
+}

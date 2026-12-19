@@ -1,0 +1,48 @@
+{
+  "SafetyPaidGuardCheck": {
+    "recognition": "Custom",
+    "custom_recognition": "maarhythm_safety_guard",
+    "custom_recognition_param": {
+      "ocr_node": "OcrFullScreen",
+      "policy": {
+        "auto_confirm_download": true,
+        "auto_unlock_fragment_story": true,
+        "pause_on_paid_or_gacha": true
+      }
+    },
+    "action": "DoNothing",
+    "next": [
+      "SafetyPaidGuardPause"
+    ]
+  },
+  "SafetyPaidGuardPause": {
+    "recognition": "DirectHit",
+    "action": "StopTask",
+    "focus": "Safety guard paused execution due to paid currency or gacha prompt."
+  },
+  "ConfirmDownloadPopup": {
+    "recognition": "OCR",
+    "roi": [300, 200, 680, 340],
+    "expected": [
+      "下载",
+      "確定",
+      "确认",
+      "データダウンロード",
+      "OK"
+    ],
+    "action": "Click",
+    "post_delay": 800
+  },
+  "ConfirmFragmentUnlock": {
+    "recognition": "OCR",
+    "roi": [300, 200, 680, 340],
+    "expected": [
+      "解锁",
+      "解放",
+      "确认",
+      "はい"
+    ],
+    "action": "Click",
+    "post_delay": 800
+  }
+}

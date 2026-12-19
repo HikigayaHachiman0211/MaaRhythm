@@ -1,0 +1,18 @@
+{
+  "AutoLivePlay": {
+  },
+  "AutoLiveGame": {
+    "attach": {
+      "game": "holodori",
+      "song_id": "demo_song",
+      "difficulty": "expert",
+      "play_mode": "strict_ap"
+    }
+  },
+  "CalibrateFastSlowEntry": {
+    "custom_action_param": {
+      "game": "holodori",
+      "ocr_node": "OcrResultFastSlow"
+    }
+  }
+}

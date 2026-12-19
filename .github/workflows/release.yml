@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify resources and tests before packaging
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -m tools.validate_assets
+          pytest -v
+
+      - name: Stage MaaRhythm resource bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "dist/MaaRhythm" | Out-Null
+          Copy-Item -Recurse -Force "assets/*" "dist/MaaRhythm/"
+          Copy-Item -Recurse -Force "agent" "dist/MaaRhythm/agent"
+          Copy-Item -Force "README.md" "dist/MaaRhythm/"
+          Copy-Item -Force "THIRD_PARTY_NOTICES.md" "dist/MaaRhythm/"
+          choco install 7zip.install --no-progress --yes
+          $archive = Join-Path $env:RUNNER_TEMP "Holodori-Auto-v1.3.1-windows.7z"
+          $source = Join-Path $env:RUNNER_TEMP "Holodori-Auto-source-v1.3.1.zip"
+          Invoke-WebRequest "https://github.com/harrykuang-dev/Holodori-Auto/releases/download/v1.3.1/Holodori-Auto-v1.3.1-windows.7z" -OutFile $archive
+          Invoke-WebRequest "https://codeload.github.com/harrykuang-dev/Holodori-Auto/zip/v1.3.1" -OutFile $source
+          python -m tools.package_holodori_auto $archive "dist/MaaRhythm/Holodori-Auto" --source-archive $source
+          Compress-Archive -Path "dist/MaaRhythm/*" -DestinationPath "dist/MaaRhythm-windows-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaaRhythm-bundle
+          path: dist/MaaRhythm-windows-x64.zip

@@ -1,0 +1,562 @@
+name: Android Standalone APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      architectures:
+        description: Target Android ABIs (arm64 for real phones, all for arm64 + x86_64 emulators)
+        required: true
+        default: arm64
+        type: choice
+        options:
+          - arm64
+          - all
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  PROJECT_NAME: MaaRhythm
+  APPLICATION_ID: io.github.maarhythm.app
+  LAUNCHER_LABEL: MaaRhythm
+  LAUNCHER_ICON: android/icon.png
+  RESOURCE_ROOT: .
+  MFA_REPOSITORY: MaaXYZ/MFAAvalonia
+  MFA_REF: 8646e0c34fa1fc52cd32505bc2020bae7da9d76a
+  P4A_ENTRYPOINT: agent/main.py
+  P4A_REF: v2026.05.09
+  P4A_NDK_VERSION: 28.2.13676358
+  AVALONIA_VERSION: 11.3.13
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android APK (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{
+            fromJSON(
+              (github.event_name == 'push' || inputs.architectures == 'all')
+              && '[{"rid":"android-arm64","abi":"arm64-v8a","arch":"arm64"},{"rid":"android-x64","abi":"x86_64","arch":"x64"}]'
+              || '[{"rid":"android-arm64","abi":"arm64-v8a","arch":"arm64"}]'
+            )
+          }}
+
+    steps:
+      - name: Checkout MaaRhythm
+        uses: actions/checkout@v5
+        with:
+          path: resource-source
+          submodules: recursive
+
+      - name: Checkout MFAAvalonia Android shell
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.MFA_REPOSITORY }}
+          ref: ${{ env.MFA_REF }}
+          path: mfa-source
+
+      - name: Setup workflow Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pre-flight validate assets and Android Python runtime isolation
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip packaging jsonschema numpy
+          PYTHONPATH="resource-source:resource-source/agent" python -m tools.validate_assets
+          PYTHONPATH="resource-source:resource-source/agent" python -m tools.build_android_bundle \
+            --output-dir "$RUNNER_TEMP/preflight-payload-${{ matrix.arch }}" \
+            --verify-android-runtime
+
+      - name: Resolve Android Python requirements
+        id: python_requirements
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import os
+          import re
+          import urllib.request
+          from packaging.requirements import InvalidRequirement, Requirement
+          from packaging.utils import canonicalize_name
+
+          root = Path("resource-source") / os.environ.get("RESOURCE_ROOT", ".")
+          path = next(
+              (candidate for candidate in
+               (root / "requirements-android.txt", root / "requirements.txt")
+               if candidate.is_file()),
+              None,
+          )
+          requirements = []
+          if path:
+              for line_number, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                  line = raw.strip()
+                  if not line or line.startswith("#"):
+                      continue
+                  if line.startswith(("-r", "--requirement", "-c", "--constraint")):
+                      raise SystemExit(f"Nested requirements are not supported: {path}:{line_number}")
+                  if line.startswith("-"):
+                      raise SystemExit(f"Unsupported requirements option: {path}:{line_number}: {line}")
+                  requirements.append(re.sub(r"\s+#.*$", "", line).strip())
+
+          if not any(re.match(r"^python\d*(?:[<>=!~].*)?$", item, re.I) for item in requirements):
+              requirements.insert(0, "python3")
+
+          maafw_version = ""
+          for requirement in requirements:
+              match = re.match(r"^maafw\s*==\s*([^;\s]+)", requirement, re.I)
+              if match:
+                  maafw_version = match.group(1)
+                  break
+          if not maafw_version:
+              raise SystemExit("MaaRhythm Android build requires an exact maafw==VERSION requirement")
+          maafw_ref = f"v{maafw_version}"
+
+          excluded_distributions = {"maaagentbinary"}
+          resolved = []
+          seen = set()
+
+          def parse_requirement(requirement: str) -> Requirement:
+              try:
+                  return Requirement(requirement)
+              except InvalidRequirement as exc:
+                  raise SystemExit(f"Invalid Python requirement {requirement!r}: {exc}")
+
+          def normalized_requirement(parsed: Requirement) -> str:
+              extras = f"[{','.join(sorted(parsed.extras))}]" if parsed.extras else ""
+              return f"{parsed.name}{extras}{parsed.specifier}"
+
+          def add_requirement(requirement: str) -> None:
+              parsed = parse_requirement(requirement)
+              if parsed.marker and not parsed.marker.evaluate():
+                  return
+              name = canonicalize_name(parsed.name)
+              if not name or name in {"python3", "python"} or name in excluded_distributions or name in seen:
+                  return
+              seen.add(name)
+              # maafw pure-Python binding is copied from MaaFramework source into python/maa;
+              # still traverse its requires_dist so numpy/strenum are compiled by p4a.
+              if name != "maafw":
+                  resolved.append(normalized_requirement(parsed))
+              pinned = next(
+                  (specifier.version for specifier in parsed.specifier if specifier.operator == "==" and "*" not in specifier.version),
+                  None,
+              )
+              url = (
+                  f"https://pypi.org/pypi/{name}/{pinned}/json"
+                  if pinned
+                  else f"https://pypi.org/pypi/{name}/json"
+              )
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  metadata = json.load(response).get("info", {})
+              for dependency in metadata.get("requires_dist") or []:
+                  add_requirement(dependency)
+
+          for requirement in requirements:
+              if not re.match(r"^python\d*(?:[<>=!~].*)?$", requirement, re.I):
+                  add_requirement(requirement)
+          android_requirements = ["python3"] + resolved
+
+          with Path("requirements.env").open("a", encoding="utf-8") as output:
+              output.write(f"requirements={','.join(android_requirements)}\n")
+              output.write(f"maafw_version={maafw_version}\n")
+              output.write(f"maafw_ref={maafw_ref}\n")
+          print(f"python-for-android requirements: {','.join(android_requirements)}")
+          PY
+          cat requirements.env >> "$GITHUB_OUTPUT"
+
+      - name: Checkout matching MaaFramework Python binding
+        uses: actions/checkout@v5
+        with:
+          repository: MaaXYZ/MaaFramework
+          ref: ${{ steps.python_requirements.outputs.maafw_ref }}
+          path: maafw-python-source
+          sparse-checkout: source/binding/Python/maa
+
+      - name: Align and verify MFAAvalonia Android dependencies
+        id: mfa_source
+        shell: bash
+        env:
+          MAAFW_VERSION: ${{ steps.python_requirements.outputs.maafw_version }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import xml.etree.ElementTree as ET
+
+          avalonia_version = os.environ["AVALONIA_VERSION"]
+          avalonia_package_names = {
+              "Avalonia",
+              "Avalonia.Android",
+              "Avalonia.Controls.ColorPicker",
+              "Avalonia.Controls.DataGrid",
+              "Avalonia.Diagnostics",
+              "Avalonia.Fonts.Inter",
+              "Avalonia.Themes.Fluent",
+              "Avalonia.Themes.Simple",
+          }
+          maafw_runtime_package_names = {
+              "Maa.Framework.Runtimes",
+              "Maa.Framework.Runtime.android-arm64",
+              "Maa.Framework.Runtime.android-x64",
+          }
+          maafw_version = os.environ["MAAFW_VERSION"]
+          project_paths = [
+              Path("mfa-source/MFAAvalonia/MFAAvalonia.csproj"),
+              Path("mfa-source/MFAAvalonia.Android/MFAAvalonia.Android.csproj"),
+          ]
+          for project_path in project_paths:
+              tree = ET.parse(project_path)
+              root = tree.getroot()
+              for reference in root.findall(".//PackageReference"):
+                  name = reference.get("Include")
+                  if name in avalonia_package_names:
+                      reference.set("Version", avalonia_version)
+                  if name in maafw_runtime_package_names:
+                      reference.set("Version", maafw_version)
+              ET.indent(tree, space="    ")
+              tree.write(project_path, encoding="utf-8", xml_declaration=False)
+
+          adapter_path = Path("mfa-source/workflows/android/mfa_android_agent.py")
+          adapter_text = adapter_path.read_text(encoding="utf-8")
+          native_dir_line = '        os.environ["MAA_FRAMEWORK_LIB_DIR"] = native_library_dir\n'
+          binary_path_line = '        os.environ.setdefault("MAAFW_BINARY_PATH", native_library_dir)\n'
+          if binary_path_line not in adapter_text:
+              if native_dir_line not in adapter_text:
+                  raise RuntimeError("MFA Android adapter missing native_library_dir assignment")
+              adapter_text = adapter_text.replace(
+                  native_dir_line,
+                  native_dir_line + binary_path_line,
+                  1,
+              )
+              adapter_path.write_text(adapter_text, encoding="utf-8")
+          PY
+          grep -F '<AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>' \
+            mfa-source/MFAAvalonia.Android/MFAAvalonia.Android.csproj
+          grep -F 'shizukuAuthority=$(ApplicationId).shizuku' \
+            mfa-source/MFAAvalonia.Android/MFAAvalonia.Android.csproj
+
+      - name: Resolve APK metadata
+        id: metadata
+        shell: bash
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          tag_name="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            display_version="${tag_name#v}"
+            output_name="${PROJECT_NAME}-${tag_name}-android-${{ matrix.arch }}.apk"
+            artifact_name="${PROJECT_NAME}-${tag_name}-android-${{ matrix.arch }}"
+          else
+            display_version="ci.${GITHUB_RUN_NUMBER}-${short_sha}"
+            output_name="${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}.apk"
+            artifact_name="${PROJECT_NAME}-ci.${GITHUB_RUN_NUMBER}-${short_sha}-android-${{ matrix.arch }}"
+          fi
+          echo "application_id=$APPLICATION_ID" >> "$GITHUB_OUTPUT"
+          echo "display_version=$display_version" >> "$GITHUB_OUTPUT"
+          echo "output_name=$output_name" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+
+          launcher_icon=$(realpath -m "resource-source/$LAUNCHER_ICON")
+          test -f "$launcher_icon"
+          echo "launcher_label=$LAUNCHER_LABEL" >> "$GITHUB_OUTPUT"
+          echo "launcher_icon=$launcher_icon" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Android resource payload
+        id: payload
+        shell: bash
+        run: |
+          payload_root="$RUNNER_TEMP/mfa-resource-${{ matrix.arch }}"
+          PYTHONPATH="resource-source:resource-source/agent" python -m tools.build_android_bundle \
+            --output-dir "$payload_root"
+          mkdir -p "$payload_root/python"
+          cp -a maafw-python-source/source/binding/Python/maa "$payload_root/python/maa"
+          find "$payload_root" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
+          find "$payload_root" -type d -name '__pycache__' -prune -exec rm -rf -- {} +
+          echo "root=$payload_root" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK, build tools and NDK
+        shell: bash
+        run: |
+          sdkmanager \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;$P4A_NDK_VERSION"
+
+      - name: Install python-for-android host dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            autoconf automake ccache cmake gettext libffi-dev libltdl-dev \
+            libssl-dev libtool ninja-build openjdk-17-jdk patch pkg-config unzip zip
+          python -m pip install --upgrade pip wheel setuptools packaging
+          git clone --depth 1 --branch "$P4A_REF" \
+            https://github.com/kivy/python-for-android.git "$RUNNER_TEMP/python-for-android"
+          python -m pip install --editable "$RUNNER_TEMP/python-for-android"
+
+      - name: Build multi-touch Android bridge
+        shell: bash
+        env:
+          ANDROID_ABI: ${{ matrix.abi }}
+        run: |
+          git -C mfa-source apply --check "$PWD/resource-source/android/patches/mfa-android-multitouch.patch"
+          git -C mfa-source apply "$PWD/resource-source/android/patches/mfa-android-multitouch.patch"
+          git -C mfa-source apply --check "$PWD/resource-source/android/patches/mfa-android-chart-import.patch"
+          git -C mfa-source apply "$PWD/resource-source/android/patches/mfa-android-chart-import.patch"
+          python resource-source/tools/install_android_accessibility.py mfa-source
+          python resource-source/tools/install_android_accessibility.py mfa-source --check
+          python resource-source/tools/check_android_accessibility.py \
+            --shell-source mfa-source --android-jar "$ANDROID_HOME/platforms/android-36/android.jar"
+
+          native_dir="mfa-source/MFAAvalonia.Android/Native"
+          build_dir="$RUNNER_TEMP/mfa-native-$ANDROID_ABI"
+          cmake -S "$native_dir" -B "$build_dir" -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/$P4A_NDK_VERSION/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI="$ANDROID_ABI" -DANDROID_PLATFORM=android-26 -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$build_dir"
+          cp "$build_dir/libmfabridge.so" "$native_dir/lib/$ANDROID_ABI/libmfabridge.so"
+
+      - name: Build python-for-android service AAR
+        id: python_runtime
+        shell: bash
+        env:
+          ANDROIDSDK: ${{ env.ANDROID_HOME }}
+          ANDROIDNDK: ${{ env.ANDROID_HOME }}/ndk/${{ env.P4A_NDK_VERSION }}
+          ANDROIDAPI: "36"
+          NDKAPI: "26"
+          P4A_REQUIREMENTS: ${{ steps.python_requirements.outputs.requirements }}
+        run: |
+          private_root="$RUNNER_TEMP/mfa-p4a-private-${{ matrix.arch }}"
+          mkdir -p "$private_root"
+          cp mfa-source/workflows/android/mfa_android_agent.py "$private_root/mfa_android_agent.py"
+
+          build_root="$RUNNER_TEMP/mfa-p4a-build-${{ matrix.arch }}"
+          mkdir -p "$build_root"
+          cd "$build_root"
+          p4a aar \
+            --private "$private_root" \
+            --package com.fox.mfa.python \
+            --name MFAAndroidPythonAgent \
+            --version 1.0 \
+            --bootstrap service_library \
+            --requirements "$P4A_REQUIREMENTS" \
+            --service mfaagent:mfa_android_agent.py \
+            --arch "${{ matrix.abi }}" \
+            --android-api 36 \
+            --ndk-api 26 \
+            --release
+
+          aar_path=$(find "$build_root" -type f -name '*.aar' -print -quit)
+          test -n "$aar_path"
+
+          aar_manifest_dir="$RUNNER_TEMP/mfa-python-aar-manifest-${{ matrix.arch }}"
+          mkdir -p "$aar_manifest_dir"
+          unzip -q "$aar_path" AndroidManifest.xml -d "$aar_manifest_dir"
+          python - "$aar_manifest_dir/AndroidManifest.xml" <<'PY'
+          from pathlib import Path
+          import sys
+
+          path = Path(sys.argv[1])
+          text = path.read_text(encoding="utf-8")
+          marker = 'android:process=":service_mfaagent"'
+          replacement = marker + '\n            android:foregroundServiceType="dataSync"'
+          if 'android:foregroundServiceType=' not in text:
+              if marker not in text:
+                  raise SystemExit("[ERR] p4a Agent service was not found in the AAR manifest")
+              text = text.replace(marker, replacement, 1)
+              path.write_text(text, encoding="utf-8")
+          PY
+          (cd "$aar_manifest_dir" && zip -q -u "$aar_path" AndroidManifest.xml)
+          echo "aar=$aar_path" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Java for .NET Android
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+          config-file: mfa-source/NuGet.config
+
+      - name: Install .NET Android workload
+        run: dotnet workload install android --skip-manifest-update
+
+      - name: Check mobile task page scrolling
+        run: >-
+          dotnet run --project resource-source/android/tests/MobileLayout --
+          mfa-source/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
+
+      - name: Restore MFAAvalonia Android dependencies
+        shell: bash
+        env:
+          NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+        working-directory: mfa-source
+        run: |
+          dotnet restore MFAAvalonia.Android/MFAAvalonia.Android.csproj \
+            -r "${{ matrix.rid }}" \
+            "-p:AndroidPythonRuntimeAar=${{ steps.python_runtime.outputs.aar }}" \
+            -p:AndroidSdkDirectory="$ANDROID_HOME"
+
+      - name: Decode optional Android release keystore
+        id: keystore
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -n "$KEYSTORE_B64" ]]; then
+            ks_path="$RUNNER_TEMP/release-signing.keystore"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks_path"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "path=$ks_path" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK with MaaRhythm resources
+        shell: bash
+        env:
+          NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+          PAYLOAD_ROOT: ${{ steps.payload.outputs.root }}
+          LAUNCHER_ICON: ${{ steps.metadata.outputs.launcher_icon }}
+          LAUNCHER_LABEL: ${{ steps.metadata.outputs.launcher_label }}
+          PYTHON_AAR: ${{ steps.python_runtime.outputs.aar }}
+          APPLICATION_ID: ${{ steps.metadata.outputs.application_id }}
+          DISPLAY_VERSION: ${{ steps.metadata.outputs.display_version }}
+          KEYSTORE_ENABLED: ${{ steps.keystore.outputs.enabled }}
+          KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: mfa-source
+        run: |
+          signing_args=()
+          if [[ "$KEYSTORE_ENABLED" == "true" ]]; then
+            signing_args+=(
+              "-p:AndroidKeyStore=true"
+              "-p:AndroidSigningKeyStore=$KEYSTORE_PATH"
+              "-p:AndroidSigningStorePass=$KEYSTORE_PASS"
+              "-p:AndroidSigningKeyAlias=$KEY_ALIAS"
+              "-p:AndroidSigningKeyPass=$KEY_PASS"
+            )
+          fi
+
+          dotnet publish MFAAvalonia.Android/MFAAvalonia.Android.csproj \
+            -c Release \
+            -f net10.0-android \
+            -r "${{ matrix.rid }}" \
+            --no-restore \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:AndroidEmbedResourcePackage=true \
+            "-p:ApplicationId=$APPLICATION_ID" \
+            "-p:ApplicationVersion=$GITHUB_RUN_NUMBER" \
+            "-p:ApplicationDisplayVersion=$DISPLAY_VERSION" \
+            "-p:AndroidResourcePackageSource=$PAYLOAD_ROOT" \
+            "-p:AndroidLauncherLabel=$LAUNCHER_LABEL" \
+            "-p:AndroidLauncherIcon=$LAUNCHER_ICON" \
+            "-p:AndroidPythonRuntimeAar=$PYTHON_AAR" \
+            "-p:AndroidPythonAgentEntryPoint=$P4A_ENTRYPOINT" \
+            "${signing_args[@]}"
+
+      - name: Verify and collect Android APK
+        id: apk
+        shell: bash
+        env:
+          OUTPUT_NAME: ${{ steps.metadata.outputs.output_name }}
+          APPLICATION_ID: ${{ steps.metadata.outputs.application_id }}
+        run: |
+          publish_dir="mfa-source/MFAAvalonia.Android/bin/Release/net10.0-android/${{ matrix.rid }}/publish"
+          apk_path=$(find "$publish_dir" -maxdepth 1 -type f -name '*-Signed.apk' -print -quit)
+          test -n "$apk_path"
+          PYTHONPATH=resource-source python -m tools.verify_android_apk "$apk_path" --abi "${{ matrix.abi }}" --require-accessibility
+
+
+          apk_entries="$RUNNER_TEMP/mfa-resource-apk-${{ matrix.arch }}-entries.txt"
+          unzip -Z1 "$apk_path" > "$apk_entries"
+          grep -Fxq 'assets/MfaPackage/package.zip' "$apk_entries"
+          grep -Fxq 'assets/MfaDependencies/shizuku.apk' "$apk_entries"
+          grep -Fxq "lib/${{ matrix.abi }}/libMaaFramework.so" "$apk_entries"
+          grep -Eq "^lib/${{ matrix.abi }}/libpython3\.[0-9]+\.so$" "$apk_entries"
+
+          apk_bridge="$RUNNER_TEMP/apk-mfabridge.so"
+          built_bridge="mfa-source/MFAAvalonia.Android/Native/lib/${{ matrix.abi }}/libmfabridge.so"
+          objcopy="$ANDROID_HOME/ndk/$P4A_NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objcopy"
+          unzip -p "$apk_path" "lib/${{ matrix.abi }}/libmfabridge.so" > "$apk_bridge"
+          # Packaging may strip the library. Verify that the compiled code is identical.
+          "$objcopy" --dump-section ".text=$RUNNER_TEMP/apk-mfabridge.text" "$apk_bridge"
+          "$objcopy" --dump-section ".text=$RUNNER_TEMP/built-mfabridge.text" "$built_bridge"
+          cmp "$RUNNER_TEMP/apk-mfabridge.text" "$RUNNER_TEMP/built-mfabridge.text"
+
+          merged_manifest="mfa-source/MFAAvalonia.Android/obj/Release/net10.0-android/${{ matrix.rid }}/android/AndroidManifest.xml"
+          grep -Eq 'foregroundServiceType.*(dataSync|0x0*1([^0-9a-fA-F]|$))' "$merged_manifest"
+
+          apk_badging="$RUNNER_TEMP/resource-apk-${{ matrix.arch }}-badging.txt"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk_path" > "$apk_badging"
+          actual_application_id=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$apk_badging")
+          if [[ "$actual_application_id" != "$APPLICATION_ID" ]]; then
+            echo "[ERR] Unexpected application ID: $actual_application_id"
+            exit 1
+          fi
+
+          payload_archive="$RUNNER_TEMP/resource-payload-${{ matrix.arch }}.zip"
+          payload_entries="$RUNNER_TEMP/resource-payload-${{ matrix.arch }}-entries.txt"
+          unzip -p "$apk_path" assets/MfaPackage/package.zip > "$payload_archive"
+          unzip -Z1 "$payload_archive" > "$payload_entries"
+          grep -Eq '^interface\.jsonc?$' "$payload_entries"
+          grep -Fxq 'agent/main.py' "$payload_entries"
+          grep -Fxq 'python/maa/__init__.py' "$payload_entries"
+          grep -Fxq 'data/charts/holodori/demo_song_expert.json' "$payload_entries"
+
+          output_dir="$GITHUB_WORKSPACE/android-artifacts"
+          mkdir -p "$output_dir"
+          cp "$apk_path" "$output_dir/$OUTPUT_NAME"
+          (cd "$output_dir" && sha256sum "$OUTPUT_NAME" > "$OUTPUT_NAME.sha256")
+          echo "path=$output_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.metadata.outputs.artifact_name }}
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-release:
+    needs: build-android
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-apks
+          pattern: MaaRhythm-*-android-*
+          merge-multiple: true
+
+      - name: Attach APKs to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-apks/*

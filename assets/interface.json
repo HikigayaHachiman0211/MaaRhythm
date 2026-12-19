@@ -1,0 +1,1805 @@
+{
+  "interface_version": 2,
+  "name": "MaaRhythm",
+  "label": "MaaRhythm 音游全自动助手",
+  "version": "0.4.15",
+  "license": "MIT",
+  "github": "https://github.com/HikigayaHachiman0211/MaaRhythm",
+  "contact": "使用问题反馈、连线排错与新歌谱面适配，请在 GitHub 提交 Issue：https://github.com/HikigayaHachiman0211/MaaRhythm/issues",
+  "description": "基于 **MaaFramework** 的开源音游自动化套件（当前版本 **v0.4.15**）。\n\n- **主力已实测**：`hololive Dreams`（日服/英文界面）Windows USB ADB 模式已实测通关 **28 首 EX28–30 纯 AP**，内置 245 首歌 / 972 份可用谱面目录与局中实时 `FAST/SLOW` 闭环纠偏；Android 单 APK 无障碍模式（免电脑/免 Shizuku）已实测 **8 首纯 AP**（实验通道，物理限制见内置说明）。\n- **框架已就绪（待补实机模板/验收）**：Steam Win32 电脑版、`BanG Dream!` 与 `Our Notes` 已搭建协议与离线测试，尚未完成开箱即用实机模板与曲库。\n- **新手怎么看教程**：点击下方 **「显示公告」** 可随时重新打开全部 4 篇内置新手使用指南。",
+  "welcome": [
+    "resource/announcement/01_新手必看与快速上手.md",
+    "resource/announcement/02_自动打歌与延迟校准教程.md",
+    "resource/announcement/03_能力边界与实测环境说明.md",
+    "resource/announcement/04_常见报错与连线排错手册.md"
+  ],
+  "controller": [
+    {
+      "name": "AndroidAdb",
+      "label": "安卓模拟器 / 真机 (ADB)",
+      "description": "通过 ADB 统一控制 Windows 安卓模拟器（MuMu/雷电/BlueStacks）与安卓真机（USB/无线调试）。",
+      "type": "Adb",
+      "display_short_side": 720
+    },
+    {
+      "name": "HolodoriWin32",
+      "label": "hololive Dreams 电脑版 (Steam Win32)",
+      "description": "通过 Win32 原生窗口控制 Steam 电脑版 hololive Dreams（建议 1280x720 窗口化；打歌自动使用 6 轨键盘输入）。",
+      "type": "Win32",
+      "display_short_side": 720,
+      "attach_resource_path": [
+        "./resource/games/holodori/win32"
+      ],
+      "win32": {
+        "class_regex": "^UnityWndClass$",
+        "window_regex": "(?i)hololive.*dreams|ホロライブ.*ドリームス",
+        "screencap": "FramePool",
+        "mouse": "Seize",
+        "keyboard": "Seize"
+      }
+    }
+  ],
+  "resource": [
+    {
+      "name": "bandori_cn",
+      "label": "BanG Dream! 国服 (简中)",
+      "path": [
+        "./resource/base",
+        "./resource/games/bandori/common",
+        "./resource/games/bandori/zh_cn"
+      ],
+      "controller": [
+        "AndroidAdb"
+      ]
+    },
+    {
+      "name": "bandori_jp",
+      "label": "BanG Dream! 日服 (日文)",
+      "path": [
+        "./resource/base",
+        "./resource/games/bandori/common",
+        "./resource/games/bandori/ja_jp"
+      ],
+      "controller": [
+        "AndroidAdb"
+      ]
+    },
+    {
+      "name": "ournotes_cn",
+      "label": "BanG Dream! Our Notes 国服 (简中)",
+      "path": [
+        "./resource/base",
+        "./resource/games/ournotes/common",
+        "./resource/games/ournotes/zh_cn"
+      ],
+      "controller": [
+        "AndroidAdb"
+      ]
+    },
+    {
+      "name": "ournotes_jp",
+      "label": "BanG Dream! Our Notes 日服 (日文)",
+      "path": [
+        "./resource/base",
+        "./resource/games/ournotes/common",
+        "./resource/games/ournotes/ja_jp"
+      ],
+      "controller": [
+        "AndroidAdb"
+      ]
+    },
+    {
+      "name": "holodori_cn",
+      "label": "hololive Dreams (简中)",
+      "path": [
+        "./resource/base",
+        "./resource/games/holodori/common",
+        "./resource/games/holodori/zh_cn"
+      ],
+      "controller": [
+        "AndroidAdb",
+        "HolodoriWin32"
+      ]
+    },
+    {
+      "name": "holodori_jp",
+      "label": "hololive Dreams (日文)",
+      "path": [
+        "./resource/base",
+        "./resource/games/holodori/common",
+        "./resource/games/holodori/ja_jp"
+      ],
+      "controller": [
+        "AndroidAdb",
+        "HolodoriWin32"
+      ]
+    }
+  ],
+  "agent": {
+    "child_exec": "python",
+    "child_args": [
+      "./agent/main.py"
+    ]
+  },
+  "group": [
+    {
+      "name": "story",
+      "label": "剧情自动化",
+      "default_expand": true
+    },
+    {
+      "name": "daily",
+      "label": "日常与任务",
+      "default_expand": true
+    },
+    {
+      "name": "live",
+      "label": "自动打歌与校准",
+      "default_expand": true
+    },
+    {
+      "name": "holodori_aux",
+      "label": "hololive Dreams 桌面小游戏辅助",
+      "default_expand": false
+    }
+  ],
+  "task": [
+    {
+      "name": "AutoStory",
+      "label": "自动过剧情",
+      "entry": "AutoStoryEntry",
+      "default_check": true,
+      "group": [
+        "story"
+      ],
+      "description": "自动识别跳过、快进、分支选择与对话推进；自动确认资源下载与常规碎片解锁。",
+      "option": [
+        "StoryScope",
+        "SafetyMode"
+      ]
+    },
+    {
+      "name": "AutoDaily",
+      "label": "日常一条龙",
+      "entry": "AutoDailyEntry",
+      "default_check": true,
+      "group": [
+        "daily"
+      ],
+      "description": "自动登录奖励、礼物箱、每日免费抽卡、任务领取、未读小故事与清体力演出。",
+      "option": [
+        "DailyFreeGacha",
+        "DailyStaminaLive"
+      ]
+    },
+    {
+      "name": "AutoLive",
+      "label": "谱面自动打歌（全曲库通用）",
+      "entry": "AutoLiveEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "支持全曲库所有已安装曲目与难度（含 Lv.29/28 与 Lv.27 及以下未验证/未全解曲目），完整共享精确 AP（零抖动）、局中 FAST/SLOW 实时闭环调节、破 AP/No Life 自动重试、屏幕比例自适应缩放与延迟波动诊断。",
+      "option": [
+        "LiveSongChoice",
+        "LiveDifficulty",
+        "LiveSongId",
+        "LivePlayMode",
+        "HolodoriPcKeymap",
+        "LiveAutoCalibrate",
+        "LiveAutoSyncMissing",
+        "LiveUsbMode",
+        "LiveDeviceOffset"
+      ]
+    },
+    {
+      "name": "AutoLiveVerified",
+      "label": "★ 已实机验证纯 AP 谱面（EX28–30 · 28首）",
+      "entry": "AutoLiveEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "resource": [
+        "holodori_cn",
+        "holodori_jp"
+      ],
+      "description": "专门收纳并已在真机实测通过纯 All Perfect 的 28 首 EX28–30 高难谱面（Lv.30 全 2 首、Lv.29 已解锁全 6 首、Lv.28 已解锁全 20 首）。在下方直接点选曲目并在单曲开歌确认页启动即可，默认精确 AP 模式。",
+      "option": [
+        "VerifiedApSongChoice",
+        "LivePlayMode",
+        "HolodoriPcKeymap",
+        "LiveAutoCalibrate",
+        "LiveUsbMode",
+        "LiveDeviceOffset"
+      ]
+    },
+    {
+      "name": "AutoLiveBatch",
+      "label": "★ 批量连续打歌推 AP（多选/难度区间）",
+      "entry": "AutoLiveBatchEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "按多选难度与定级区间筛选曲库，或弹窗多选/填写多首指定曲目与数量上限；每首自动选曲、打歌达到 All Perfect 后自动推进下一首，直至设定曲目全部 AP。共享设备延迟校准、轻量化减负与暂停功能。",
+      "option": [
+        "BatchSongPool",
+        "BatchDifficulties",
+        "BatchLevelRange",
+        "BatchMaxSongs",
+        "BatchSongIds",
+        "BatchSkipLocked",
+        "BatchSkipFailedAp",
+        "LivePlayMode",
+        "HolodoriPcKeymap",
+        "LiveAutoCalibrate",
+        "LiveAutoSyncMissing",
+        "LiveUsbMode",
+        "LiveDeviceOffset"
+      ]
+    },
+    {
+      "name": "SyncCharts",
+      "label": "★ 同步并处理最新谱面（自动/手动）",
+      "entry": "SyncChartsEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "应对游戏新歌更新：支持在线自动增量拉取新发布谱面并转换为软件可直接演奏的格式（含更新曲库 catalog.csv）；也支持手动点选本地 .sonolus / .json / .zip / .sus 谱面处理入库。配置页右侧可免连手机一键触发同步。",
+      "option": [
+        "ChartSyncMode",
+        "ChartSyncManualPath",
+        "ChartSyncOverwrite",
+        "ChartSyncSourceUrl"
+      ]
+    },
+    {
+      "name": "IdentifyLiveSong",
+      "label": "识别当前曲目（不打歌）",
+      "entry": "IdentifyLiveSongEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "只读取游戏画面，日志显示识别到的歌名、ID、难度和本地可用谱面。建议停在只显示一首歌的开歌确认页；同时显示多首歌时请手动选谱。此任务不会点击或开始演奏。"
+    },
+    {
+      "name": "CalibrateDeviceOffset",
+      "label": "★ 一键打歌校准设备延迟（基准难曲）",
+      "entry": "CalibrateDeviceEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "选用高难基准谱面（默认 EXPERT 30 · 六兆年と一夜物語）或当前界面曲目实机打歌校准设备延迟，自动收敛并重开重试直到该基准曲目真正达成 All Perfect 才算通过验证。校准后的设备参数（上方持续展示）会立即保存并应用到后续所有已验证及 Lv.29/28/27 及以下曲目。",
+      "option": [
+        "CalibrateSongChoice",
+        "LiveDeviceOffset"
+      ]
+    },
+    {
+      "name": "CalibrateFastSlow",
+      "label": "结算 FAST/SLOW 校准",
+      "entry": "CalibrateFastSlowEntry",
+      "default_check": false,
+      "group": [
+        "live"
+      ],
+      "description": "识别结算画面 FAST/SLOW 数据并自动微调设备延迟偏移。"
+    },
+    {
+      "name": "HolodoriMiniGames",
+      "label": "打开 hololive Dreams 小游戏辅助",
+      "entry": "HolodoriMiniGamesEntry",
+      "default_check": false,
+      "group": [
+        "holodori_aux"
+      ],
+      "resource": [
+        "holodori_cn",
+        "holodori_jp"
+      ],
+      "controller": [
+        "HolodoriWin32"
+      ],
+      "description": "打开 Holodori-Auto，提供比大小、钓鱼、蹦蹦大跳绳、料理和漂漂大乱斗五项桌面辅助。仅支持 Windows 游戏客户端。"
+    }
+  ],
+  "option": {
+    "StoryScope": {
+      "type": "select",
+      "label": "剧情范围",
+      "default_case": "MainAndEvent",
+      "cases": [
+        {
+          "name": "MainAndEvent",
+          "label": "主线 / 活动剧情",
+          "pipeline_override": {
+            "StoryStepCustom": {
+              "custom_action_param": {
+                "scope": "main_and_event"
+              }
+            }
+          }
+        },
+        {
+          "name": "UnreadCharacterStories",
+          "label": "未读角色小故事（挖矿）",
+          "pipeline_override": {
+            "StoryStepCustom": {
+              "custom_action_param": {
+                "scope": "unread_character"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SafetyMode": {
+      "type": "select",
+      "label": "无人值守与安全策略",
+      "default_case": "UnattendedSafe",
+      "cases": [
+        {
+          "name": "UnattendedSafe",
+          "label": "自动下载与碎片解锁（付费/非免费抽卡强制暂停）",
+          "pipeline_override": {
+            "SafetyPaidGuardCheck": {
+              "custom_recognition_param": {
+                "policy": {
+                  "auto_confirm_download": true,
+                  "auto_unlock_fragment_story": true,
+                  "pause_on_paid_or_gacha": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "StrictPauseAll",
+          "label": "保守模式（遇弹窗均暂停）",
+          "pipeline_override": {
+            "SafetyPaidGuardCheck": {
+              "custom_recognition_param": {
+                "policy": {
+                  "auto_confirm_download": false,
+                  "auto_unlock_fragment_story": false,
+                  "pause_on_paid_or_gacha": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DailyFreeGacha": {
+      "type": "switch",
+      "label": "包含每日免费抽卡",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "AutoDailyEntry": {
+              "custom_action_param": {
+                "enable_free_gacha": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "AutoDailyEntry": {
+              "custom_action_param": {
+                "enable_free_gacha": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DailyStaminaLive": {
+      "type": "switch",
+      "label": "自动清体力/火",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "AutoDailyEntry": {
+              "custom_action_param": {
+                "enable_stamina_live": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "AutoDailyEntry": {
+              "custom_action_param": {
+                "enable_stamina_live": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LivePlayMode": {
+      "type": "select",
+      "label": "打歌精度模式",
+      "default_case": "StrictAP",
+      "cases": [
+        {
+          "name": "HumanizedFC",
+          "label": "拟人化 FC（带微抖动）",
+          "pipeline_override": {
+            "AutoLiveModeSettings": {
+              "attach": {
+                "play_mode": "humanized_fc",
+                "timing_jitter_ms": 8.0,
+                "position_jitter_px": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "StrictAP",
+          "label": "精确 AP（零抖动）",
+          "pipeline_override": {
+            "AutoLiveModeSettings": {
+              "attach": {
+                "play_mode": "strict_ap",
+                "timing_jitter_ms": 0.0,
+                "position_jitter_px": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveDifficulty": {
+      "type": "select",
+      "label": "难度（自动/手填模式）",
+      "default_case": "Auto",
+      "cases": [
+        {
+          "name": "Auto",
+          "label": "自动识别（画面难度必须唯一）",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "auto"
+              }
+            }
+          }
+        },
+        {
+          "name": "Easy",
+          "label": "Easy",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "easy"
+              }
+            }
+          }
+        },
+        {
+          "name": "Normal",
+          "label": "Normal",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "normal"
+              }
+            }
+          }
+        },
+        {
+          "name": "Hard",
+          "label": "Hard",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "hard"
+              }
+            }
+          }
+        },
+        {
+          "name": "Expert",
+          "label": "Expert",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "Special",
+          "label": "Special",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "special"
+              }
+            }
+          }
+        },
+        {
+          "name": "Master",
+          "label": "Master",
+          "pipeline_override": {
+            "AutoLiveDifficultySettings": {
+              "attach": {
+                "difficulty": "master"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveSongChoice": {
+      "type": "select",
+      "label": "曲目选择（歌名 / ID）",
+      "description": "展开后输入歌名或 ID 搜索。具体谱面会同时设置曲目和难度；自动模式只接受唯一匹配。谱库列表由打包工具根据实际安装的谱面生成。",
+      "default_case": "Auto",
+      "cases": [
+        {
+          "name": "Auto",
+          "label": "自动识别当前曲目 / 使用手填 ID",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "",
+                "selected_song_id": "",
+                "selected_difficulty": ""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "VerifiedApSongChoice": {
+      "type": "select",
+      "label": "已验证纯 AP 谱面专选（按难度降序 · 28 首）",
+      "description": "仅列出已在真机实机验证通过纯 All Perfect 的高难 EX28–30 谱面，避免在全曲库上千个难度里翻找。",
+      "default_case": "verified_holodori_m0303_expert",
+      "cases": [
+        {
+          "name": "verified_holodori_m0303_expert",
+          "label": "★ [纯AP] EXPERT 30 · 六兆年と一夜物語 / A Tale of Six Trillion Years and a Night · 時乃空 / AZKi · m0303 · 1520 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0303",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0321_expert",
+          "label": "★ [纯AP] EXPERT 30 · KINGWORLD · 白上吹雪 · m0321 · 2022 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0321",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0106_expert",
+          "label": "★ [纯AP] EXPERT 29 · FIRE BIRD · Moona Hoshinova · m0106 · 1122 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0106",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0168_expert",
+          "label": "★ [纯AP] EXPERT 29 · ヒャダインのじょーじょーゆーじょー / Hyadain no Jojo Yujo · 貓又小粥 / 戌神沁音 · m0168 · 1341 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0168",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0302_expert",
+          "label": "★ [纯AP] EXPERT 29 · 幽霊船戦 / Dead Ma’am’s Chest · 寶鐘瑪琳 · m0302 · 1242 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0302",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0349_expert",
+          "label": "★ [纯AP] EXPERT 29 · Grave of Halo · 亞綺．羅森塔爾 · m0349 · 1400 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0349",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0350_expert",
+          "label": "★ [纯AP] EXPERT 29 · リーサルドーズ・パラノイド / Lethal Dose Paranoid · 拉普拉斯．暗黑 · m0350 · 1538 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0350",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0385_expert",
+          "label": "★ [纯AP] EXPERT 29 · Burning hope · IRyS · m0385 · 1410 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0385",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0074_expert",
+          "label": "★ [纯AP] EXPERT 28 · ω猫 / ω cat · AZKi · m0074 · 1208 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0074",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0115_expert",
+          "label": "★ [纯AP] EXPERT 28 · マーシャル・マキシマイザー / Marshall Maximizer · Anya Melfissa · m0115 · 1126 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0115",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0144_expert",
+          "label": "★ [纯AP] EXPERT 28 · なかま歌 / NAKAMAKA · 櫻巫女 / 星街彗星 +3 · m0144 · 1317 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0144",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0147_expert",
+          "label": "★ [纯AP] EXPERT 28 · 地獄で会おうぜ！ スバちょこるなたん / zigokudeaouze!subachocolunatan · 癒月巧可 / 大空昴 +2 · m0147 · 1340 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0147",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0160_expert",
+          "label": "★ [纯AP] EXPERT 28 · Slap by Step · Kureiji Ollie / Anya Melfissa +1 · m0160 · 1214 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0160",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0167_expert",
+          "label": "★ [纯AP] EXPERT 28 · メギツネ / Megitsune · Shiori Novella / Koseki Bijou +3 · m0167 · 1274 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0167",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0176_expert",
+          "label": "★ [纯AP] EXPERT 28 · 青く在れ / Stay Blue · 不知火芙蕾雅 / IRyS · m0176 · 1210 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0176",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0187_expert",
+          "label": "★ [纯AP] EXPERT 28 · チェリーポップ / Cherry Pop · 一條莉莉華 · m0187 · 1264 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0187",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0310_expert",
+          "label": "★ [纯AP] EXPERT 28 · ホットダック！ / HOT DUCK! · 大空昴 · m0310 · 1038 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0310",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0324_expert",
+          "label": "★ [纯AP] EXPERT 28 · GHOST · 星街彗星 · m0324 · 1031 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0324",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0336_expert",
+          "label": "★ [纯AP] EXPERT 28 · 星屑カプセル / Stardust Capsule · Ninomae Ina'nis · m0336 · 879 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0336",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0341_expert",
+          "label": "★ [纯AP] EXPERT 28 · ころねの最凶天災☆わんだふぉー♡わーるど / SAIKYO TENSAI WANDERFUL WORLD of KORONE · 戌神沁音 · m0341 · 958 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0341",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0357_expert",
+          "label": "★ [纯AP] EXPERT 28 · Play Dice! · Hakos Baelz · m0357 · 1310 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0357",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0363_expert",
+          "label": "★ [纯AP] EXPERT 28 · シミュラクル / Simulacre · 獅白牡丹 · m0363 · 1222 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0363",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0367_expert",
+          "label": "★ [纯AP] EXPERT 28 · CORE//UNBREAKABLE · Koseki Bijou · m0367 · 1185 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0367",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0369_expert",
+          "label": "★ [纯AP] EXPERT 28 · 怪宴スペクタクル / KaienSpectacle · 夏色祭 / Vestia Zeta +3 · m0369 · 1089 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0369",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0372_expert",
+          "label": "★ [纯AP] EXPERT 28 · Miracle Palette · 儒烏風亭螺鈿 · m0372 · 1229 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0372",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0384_expert",
+          "label": "★ [纯AP] EXPERT 28 · 前略、君に捧げるらびゅそんぐ！ / Dear You, A Love Song Just for You! · 桃鈴音音 · m0384 · 990 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0384",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0387_expert",
+          "label": "★ [纯AP] EXPERT 28 · ぺこらいざー / PEKORISER · 兔田佩克拉 · m0387 · 1220 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0387",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0413_expert",
+          "label": "★ [纯AP] EXPERT 28 · 爆ラブ+ケミストリー / BAKU LOVE CHEMISTRY · 博衣小夜璃 · m0413 · 1227 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0413",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveSongId": {
+      "type": "input",
+      "label": "指定曲目 ID（可选）",
+      "description": "仅在「曲目选择」设为跟随当前/手填时生效；留空将自动识别当前屏幕曲目与曲绘，填写 ID 如 m0303 可强制指定。",
+      "inputs": [
+        {
+          "name": "SongId",
+          "label": "曲目 ID",
+          "default": "",
+          "pipeline_type": "string",
+          "pattern_msg": "留空识曲，例如 m0303"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveSongSettings": {
+          "attach": {
+            "song_id": "{SongId}"
+          }
+        }
+      }
+    },
+    "HolodoriPcKeymap": {
+      "type": "input",
+      "label": "PC 6 轨键盘键位",
+      "description": "仅在 hololive Dreams 电脑版生效。请与游戏内按键设置保持一致，按从左到右 6 轨逗号分隔填写。",
+      "controller": [
+        "HolodoriWin32"
+      ],
+      "inputs": [
+        {
+          "name": "Keymap",
+          "label": "6 轨按键（左→右）",
+          "default": "S,D,F,J,K,L",
+          "pipeline_type": "string",
+          "verify": "^[A-Za-z0-9_]+(,[A-Za-z0-9_]+){5}$",
+          "pattern_msg": "请输入 6 个逗号分隔的按键，例如 S,D,F,J,K,L"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveKeymapSettings": {
+          "attach": {
+            "keymap": "{Keymap}"
+          }
+        }
+      }
+    },
+    "LiveAutoCalibrate": {
+      "type": "switch",
+      "label": "自动校准并持续保存延迟",
+      "description": "默认开启。局中实时 FAST/SLOW 收敛与曲终结算校准都会按设备自动保存并长期生效；精确 AP 破防时会等延迟稳定后自动暂停重试。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "AutoLiveCalibrationSettings": {
+              "attach": {
+                "auto_calibrate": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "AutoLiveCalibrationSettings": {
+              "attach": {
+                "auto_calibrate": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CalibrateSongChoice": {
+      "type": "select",
+      "label": "基准校准曲目（建议选高密度难曲）",
+      "description": "默认使用最难高密度谱面 EXPERT 30 · 六兆年と一夜物語，可快速采集 FAST/SLOW 样本并收敛设备延迟；若账号尚未解锁可改选 FIRE BIRD 或跟随当前界面曲目。",
+      "default_case": "verified_holodori_m0303_expert",
+      "cases": [
+        {
+          "name": "verified_holodori_m0303_expert",
+          "label": "★ [基准EX30] 六兆年と一夜物語 / A Tale of Six Trillion Years and a Night · 時乃空 / AZKi · m0303 · 1520 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0303",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "verified_holodori_m0106_expert",
+          "label": "★ [基准EX29] FIRE BIRD · Moona Hoshinova · m0106 · 1122 combo",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "holodori",
+                "selected_song_id": "m0106",
+                "selected_difficulty": "expert"
+              }
+            }
+          }
+        },
+        {
+          "name": "Auto",
+          "label": "跟随游戏当前界面所选曲目（未解锁六兆年时可用）",
+          "pipeline_override": {
+            "AutoLiveSongSelection": {
+              "attach": {
+                "selected_game": "",
+                "selected_song_id": "",
+                "selected_difficulty": ""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveUsbMode": {
+      "type": "select",
+      "label": "USB 传输减负模式",
+      "description": "默认使用完整模式（推荐）。轻量化与极致轻量化虽可减少 USB 截屏传输并提升极限输入响应，但会关闭实时画面预览或局中实时 FAST/SLOW 调偏，可能带来不稳定运行（无法局中早停纠偏、状态可视度下降），兼容性不如默认模式。",
+      "default_case": "Standard",
+      "cases": [
+        {
+          "name": "Standard",
+          "label": "完整模式（默认 · 推荐 · 预览 + 局中实时调偏，兼容性最高）",
+          "pipeline_override": {
+            "AutoLiveUsbSettings": {
+              "attach": {
+                "usb_mode": "standard"
+              }
+            }
+          }
+        },
+        {
+          "name": "Lightweight",
+          "label": "轻量化减负（⚠ 兼容性较低：开局后暂停画面预览减轻 USB 压力）",
+          "pipeline_override": {
+            "AutoLiveUsbSettings": {
+              "attach": {
+                "usb_mode": "lightweight"
+              }
+            }
+          }
+        },
+        {
+          "name": "UltraLightweight",
+          "label": "极致轻量化（⚠ 仅建议稳 AP 曲目：关预览 + 纯按谱输入 + 定时查状态）",
+          "pipeline_override": {
+            "AutoLiveUsbSettings": {
+              "attach": {
+                "usb_mode": "ultra_lightweight"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveDeviceOffset": {
+      "type": "input",
+      "label": "手填设备延迟偏移 (ms)",
+      "description": "自动校准的设备延迟会持续保存到本地配置并在日志显示。留空自动沿用已保存偏移；填入数字（如 -67.5）并启动即可覆盖保存并持续生效。",
+      "inputs": [
+        {
+          "name": "DeviceOffsetMs",
+          "label": "偏移数值 (ms)",
+          "default": "",
+          "pipeline_type": "string",
+          "pattern_msg": "留空沿用已存偏移，例如 -32.5"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveOffsetSettings": {
+          "attach": {
+            "manual_offset_ms": "{DeviceOffsetMs}"
+          }
+        }
+      }
+    },
+    "BatchSongPool": {
+      "type": "select",
+      "label": "批量选曲范围",
+      "description": "选择批量推 AP 的曲库来源：全曲库按难度/区间筛选、仅已实机验证 EX28-30 基准池，或仅按下方多选列表指定。",
+      "default_case": "CatalogFilter",
+      "cases": [
+        {
+          "name": "CatalogFilter",
+          "label": "全曲库按难度/等级区间筛选（若填多选框则仅打所选）",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_pool": "catalog"
+              }
+            }
+          }
+        },
+        {
+          "name": "VerifiedAp",
+          "label": "★ 仅已实机验证高难 AP 池（EX28–30 · 28首）",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_pool": "verified"
+              }
+            }
+          }
+        },
+        {
+          "name": "CustomSelection",
+          "label": "仅打下方「多选 / 指定曲目」勾选列表",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_pool": "custom"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BatchDifficulties": {
+      "type": "checkbox",
+      "label": "目标难度（可多选）",
+      "description": "支持同时多选多个难度，会按每首匹配到的已勾选难度逐一推进 AP（至少保留一项，全不选默认 EXPERT）。",
+      "default_case": [
+        "Expert"
+      ],
+      "cases": [
+        {
+          "name": "Easy",
+          "label": "EASY",
+          "pipeline_override": {
+            "AutoLiveBatchDifficultySettings": {
+              "attach": {
+                "batch_diff_easy": true
+              }
+            }
+          }
+        },
+        {
+          "name": "Normal",
+          "label": "NORMAL",
+          "pipeline_override": {
+            "AutoLiveBatchDifficultySettings": {
+              "attach": {
+                "batch_diff_normal": true
+              }
+            }
+          }
+        },
+        {
+          "name": "Hard",
+          "label": "HARD",
+          "pipeline_override": {
+            "AutoLiveBatchDifficultySettings": {
+              "attach": {
+                "batch_diff_hard": true
+              }
+            }
+          }
+        },
+        {
+          "name": "Expert",
+          "label": "EXPERT",
+          "pipeline_override": {
+            "AutoLiveBatchDifficultySettings": {
+              "attach": {
+                "batch_diff_expert": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BatchLevelRange": {
+      "type": "input",
+      "label": "难度等级区间 (Lv.)",
+      "description": "按谱面数字等级区间筛选（如 25 到 28 仅推 Lv.25–28）。留空表示不限制该侧边界。",
+      "inputs": [
+        {
+          "name": "MinLevel",
+          "label": "最低 Lv.",
+          "default": "1",
+          "pipeline_type": "string",
+          "verify": "^\\d{0,2}$",
+          "pattern_msg": "例如 1 或 25"
+        },
+        {
+          "name": "MaxLevel",
+          "label": "最高 Lv.",
+          "default": "35",
+          "pipeline_type": "string",
+          "verify": "^\\d{0,2}$",
+          "pattern_msg": "例如 28 或 30"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveBatchFilterSettings": {
+          "attach": {
+            "batch_min_level": "{MinLevel}",
+            "batch_max_level": "{MaxLevel}"
+          }
+        }
+      }
+    },
+    "BatchMaxSongs": {
+      "type": "select",
+      "label": "目标打歌数量",
+      "description": "限定本次批量任务最多连续推进多少张谱面 AP；默认推进匹配到的全部曲目直到全部 AP。",
+      "default_case": "All",
+      "cases": [
+        {
+          "name": "All",
+          "label": "全部匹配曲目（推完为止）",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_max_songs": "0"
+              }
+            }
+          }
+        },
+        {
+          "name": "Count3",
+          "label": "连续推进 3 首 AP",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_max_songs": "3"
+              }
+            }
+          }
+        },
+        {
+          "name": "Count5",
+          "label": "连续推进 5 首 AP",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_max_songs": "5"
+              }
+            }
+          }
+        },
+        {
+          "name": "Count10",
+          "label": "连续推进 10 首 AP",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_max_songs": "10"
+              }
+            }
+          }
+        },
+        {
+          "name": "Count20",
+          "label": "连续推进 20 首 AP",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_max_songs": "20"
+              }
+            }
+          }
+        },
+        {
+          "name": "Custom",
+          "label": "自定义首数（手动输入数字）",
+          "option": [
+            "BatchCustomMaxSongs"
+          ]
+        }
+      ]
+    },
+    "BatchCustomMaxSongs": {
+      "type": "input",
+      "label": "自定义曲目数量",
+      "inputs": [
+        {
+          "name": "CustomCount",
+          "label": "目标首数",
+          "default": "8",
+          "pipeline_type": "int",
+          "verify": "^[1-9]\\d{0,2}$",
+          "pattern_msg": "输入 1–999 的数字"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveBatchFilterSettings": {
+          "attach": {
+            "batch_max_songs": "{CustomCount}"
+          }
+        }
+      }
+    },
+    "BatchSongIds": {
+      "type": "input",
+      "label": "多选 / 指定曲目（可选）",
+      "description": "点击右侧列表按钮可搜索并勾选多首曲目（支持按歌名/ID/等级搜索），也可直接用逗号分隔填入曲目 ID 或歌名，如 m0303,m0106。留空则按难度与等级区间自动推全库。",
+      "inputs": [
+        {
+          "name": "SongIds",
+          "label": "已选曲目",
+          "default": "",
+          "pipeline_type": "string",
+          "pattern_msg": "点右侧图标可弹窗多选；留空按区间全选"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveBatchFilterSettings": {
+          "attach": {
+            "batch_song_ids": "{SongIds}"
+          }
+        }
+      }
+    },
+    "BatchSkipLocked": {
+      "type": "switch",
+      "label": "跳过未解锁/未找到曲目",
+      "description": "开启后，在游戏选歌列表扫描不到或点击开歌遇到未解锁提示时记录日志并自动跳过，继续推进后续曲目。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_skip_locked": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_skip_locked": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BatchSkipFailedAp": {
+      "type": "switch",
+      "label": "重试2次未AP暂跳过",
+      "description": "开启后，单曲在精确 AP 模式下重试 2 次（共 3 局）仍未达成 All Perfect 时，自动将该曲写入 unable_to_ap.json 记录为「暂时无法 AP」并跳过，继续推进下一首。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "是（记入无法AP并跳过）",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_skip_failed_ap": true,
+                "batch_max_retries_per_song": 2
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "否（按常规重试）",
+          "pipeline_override": {
+            "AutoLiveBatchFilterSettings": {
+              "attach": {
+                "batch_skip_failed_ap": false,
+                "batch_max_retries_per_song": 5
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveAutoSyncMissing": {
+      "type": "switch",
+      "label": "缺谱自动在线补全",
+      "description": "默认开启。当打歌遇到本地曲库尚未收录的新发布曲目时，自动尝试在线拉取并转换为可用谱面后再开始演奏。",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "AutoLiveAutoSyncMissingSettings": {
+              "attach": {
+                "auto_sync_missing_chart": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "AutoLiveAutoSyncMissingSettings": {
+              "attach": {
+                "auto_sync_missing_chart": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ChartSyncMode": {
+      "type": "select",
+      "label": "谱面同步方式",
+      "description": "自动增量：快速检测游戏最新上线新歌并转换入库；全量补齐：扫描全部线上索引并补齐缺失谱面；手动导入：处理右侧填写/选择的本地文件或压缩包。",
+      "default_case": "AutoOnline",
+      "cases": [
+        {
+          "name": "AutoOnline",
+          "label": "在线自动增量同步最新谱面（推荐）",
+          "pipeline_override": {
+            "AutoLiveChartSyncSettings": {
+              "attach": {
+                "sync_mode": "auto_online"
+              }
+            }
+          }
+        },
+        {
+          "name": "FullOnline",
+          "label": "在线全量对比并补齐全部缺失谱面",
+          "pipeline_override": {
+            "AutoLiveChartSyncSettings": {
+              "attach": {
+                "sync_mode": "full_online"
+              }
+            }
+          }
+        },
+        {
+          "name": "ManualLocal",
+          "label": "手动导入并处理本地谱面（.sonolus / .json / .zip / .sus）",
+          "pipeline_override": {
+            "AutoLiveChartSyncSettings": {
+              "attach": {
+                "sync_mode": "manual_local"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ChartSyncManualPath": {
+      "type": "input",
+      "label": "本地谱面路径 / 一键同步",
+      "description": "在线同步请留空；手动模式可点输入框右侧文件夹选取 .sonolus / .json / .zip / 文件夹路径。点最右侧刷新图标即可免连手机立即执行同步与转换！",
+      "inputs": [
+        {
+          "name": "SourcePath",
+          "label": "本地文件路径",
+          "default": "",
+          "pipeline_type": "string",
+          "pattern_msg": "留空自动在线同步；选本地文件可手动转换"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveChartSyncSettings": {
+          "attach": {
+            "sync_source_path": "{SourcePath}"
+          }
+        }
+      }
+    },
+    "ChartSyncOverwrite": {
+      "type": "switch",
+      "label": "覆盖已存在谱面",
+      "description": "关闭时仅新增本地尚不存在的新歌谱面；如游戏微调了旧谱且需要重新转换，可临时开启覆盖。",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "覆盖更新",
+          "pipeline_override": {
+            "AutoLiveChartSyncSettings": {
+              "attach": {
+                "sync_overwrite": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "仅新增（推荐）",
+          "pipeline_override": {
+            "AutoLiveChartSyncSettings": {
+              "attach": {
+                "sync_overwrite": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ChartSyncSourceUrl": {
+      "type": "input",
+      "label": "自定义在线谱面源（可选）",
+      "description": "留空默认按当前游戏使用内置官方/社区公开源（holodori: sonolus.holodori.best；bandori: bestdori.com）。如需镜像站可填入根网址。",
+      "inputs": [
+        {
+          "name": "SourceUrl",
+          "label": "镜像地址",
+          "default": "",
+          "pipeline_type": "string",
+          "pattern_msg": "留空使用默认源"
+        }
+      ],
+      "pipeline_override": {
+        "AutoLiveChartSyncSettings": {
+          "attach": {
+            "sync_source_url": "{SourceUrl}"
+          }
+        }
+      }
+    }
+  },
+  "preset": [
+    {
+      "name": "FullDailyAndStory",
+      "label": "每日一条龙 + 过剧情",
+      "description": "自动完成日常任务、领取奖励并推进未读剧情。",
+      "task": [
+        {
+          "name": "AutoDaily",
+          "enabled": true,
+          "option": {
+            "DailyFreeGacha": "Yes",
+            "DailyStaminaLive": "Yes"
+          }
+        },
+        {
+          "name": "AutoStory",
+          "enabled": true,
+          "option": {
+            "StoryScope": "MainAndEvent",
+            "SafetyMode": "UnattendedSafe"
+          }
+        },
+        {
+          "name": "AutoLive",
+          "enabled": false
+        },
+        {
+          "name": "AutoLiveBatch",
+          "enabled": false
+        },
+        {
+          "name": "AutoLiveVerified",
+          "enabled": false
+        },
+        {
+          "name": "SyncCharts",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "StoryOnly",
+      "label": "仅自动过剧情",
+      "description": "专注批量推主线、活动剧情或角色小故事。",
+      "task": [
+        {
+          "name": "AutoStory",
+          "enabled": true,
+          "option": {
+            "StoryScope": "UnreadCharacterStories",
+            "SafetyMode": "UnattendedSafe"
+          }
+        },
+        {
+          "name": "AutoDaily",
+          "enabled": false
+        },
+        {
+          "name": "AutoLive",
+          "enabled": false
+        },
+        {
+          "name": "AutoLiveBatch",
+          "enabled": false
+        },
+        {
+          "name": "AutoLiveVerified",
+          "enabled": false
+        },
+        {
+          "name": "SyncCharts",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "ChartAutoPlay",
+      "label": "谱面自动打歌 + 校准",
+      "description": "全曲库所有已验证及 Lv.29/28/27 及以下曲目默认以精确 AP + 实时闭环校准运行；可先勾选一键校准基准延迟。",
+      "task": [
+        {
+          "name": "AutoLive",
+          "enabled": true,
+          "option": {
+            "LivePlayMode": "StrictAP",
+            "LiveDifficulty": "Auto",
+            "LiveAutoCalibrate": "Yes"
+          }
+        },
+        {
+          "name": "AutoLiveBatch",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateDeviceOffset",
+          "enabled": false
+        },
+        {
+          "name": "AutoLiveVerified",
+          "enabled": false
+        },
+        {
+          "name": "SyncCharts",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateFastSlow",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        },
+        {
+          "name": "AutoDaily",
+          "enabled": false
+        },
+        {
+          "name": "AutoStory",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "VerifiedPureAP",
+      "label": "★ 已验证纯 AP 专打 (EX28–30)",
+      "description": "直接从 28 首已在真机打通纯 All Perfect 的高难 EX28–30 谱面中点选打歌。",
+      "task": [
+        {
+          "name": "AutoLiveVerified",
+          "enabled": true,
+          "option": {
+            "LivePlayMode": "StrictAP",
+            "LiveAutoCalibrate": "Yes"
+          }
+        },
+        {
+          "name": "AutoLiveBatch",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateDeviceOffset",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateFastSlow",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "BatchAutoAP",
+      "label": "★ 批量连续推 AP",
+      "description": "按难度多选与定级区间筛选，或点选多首曲目与数量上限；逐首打歌达到 All Perfect 后自动推进下一首，直至设定曲目全部 AP。",
+      "task": [
+        {
+          "name": "AutoLiveBatch",
+          "enabled": true,
+          "option": {
+            "LivePlayMode": "StrictAP",
+            "LiveAutoCalibrate": "Yes",
+            "BatchSkipLocked": "Yes"
+          }
+        },
+        {
+          "name": "SyncCharts",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateDeviceOffset",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "AllExpertAutoAP",
+      "label": "★ 一口气全 EX 推 AP",
+      "description": "全自动从高定级到低定级（Lv.30→22 倒序）一口气推进所有 EXPERT 谱面 All Perfect；默认开启「重试 2 次未 AP 自动记录并暂时跳过」，单首卡关自动记入列表并继续下一首。",
+      "task": [
+        {
+          "name": "AutoLiveBatch",
+          "enabled": true,
+          "option": {
+            "BatchSongPool": "CatalogFilter",
+            "BatchDifficulties": [
+              "Expert"
+            ],
+            "BatchLevelRange": {
+              "MinLevel": "1",
+              "MaxLevel": "35"
+            },
+            "BatchMaxSongs": "All",
+            "BatchSkipLocked": "Yes",
+            "BatchSkipFailedAp": "Yes",
+            "LivePlayMode": "StrictAP",
+            "LiveAutoCalibrate": "Yes",
+            "LiveAutoSyncMissing": "Yes"
+          }
+        },
+        {
+          "name": "SyncCharts",
+          "enabled": false
+        },
+        {
+          "name": "CalibrateDeviceOffset",
+          "enabled": false
+        },
+        {
+          "name": "IdentifyLiveSong",
+          "enabled": false
+        }
+      ]
+    }
+  ]
+}

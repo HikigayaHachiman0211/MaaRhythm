@@ -1,0 +1,2 @@
+# Optional dependency for offline Holodori SUS import.
+rg-converters==3.2.1

@@ -1,0 +1,15 @@
+{
+  "BandoriStoryEntry": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "StoryLoopMain"
+    ]
+  },
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "game": "bandori",
+      "ocr_node": "OcrFullScreen"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "lane_count": 7,
+  "offset_ms": 0.0,
+  "bpm_changes": [
+    {"beat": 0.0, "bpm": 150.0},
+    {"beat": 4.0, "bpm": 180.0}
+  ],
+  "notes": [
+    {"id": "on_1", "type": "tap", "beat": 1.0, "lane": 3},
+    {"id": "on_2", "type": "flick", "beat": 2.0, "lane": 1, "direction": "left"},
+    {"id": "on_3", "type": "hold", "beat": 3.0, "end_beat": 4.5, "lane": 5, "direction": "up"},
+    {
+      "id": "on_4",
+      "type": "slide",
+      "waypoints": [
+        {"beat": 5.0, "lane": 0},
+        {"beat": 6.0, "lane": 3},
+        {"beat": 7.0, "lane": 6}
+      ]
+    }
+  ]
+}

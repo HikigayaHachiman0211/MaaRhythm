@@ -1,0 +1,12 @@
+{
+  "game": "bandori",
+  "locale": "zh_cn",
+  "baseline_resolution": "1280x720",
+  "slots": [
+    {"slot": "skip_btn", "expected_roi": [1130, 15, 135, 65], "description": "剧情右上角跳过按钮", "status": "pending_capture"},
+    {"slot": "fast_forward_btn", "expected_roi": [1020, 15, 105, 65], "description": "剧情快进/AUTO按钮", "status": "pending_capture"},
+    {"slot": "gift_box_btn", "expected_roi": [980, 140, 110, 90], "description": "主界面礼物箱图标", "status": "pending_capture"},
+    {"slot": "mission_btn", "expected_roi": [980, 240, 110, 90], "description": "主界面任务图标", "status": "pending_capture"},
+    {"slot": "live_start_btn", "expected_roi": [960, 580, 260, 100], "description": "演出确认开始按钮", "status": "pending_capture"}
+  ]
+}

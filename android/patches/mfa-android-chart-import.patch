@@ -1,0 +1,327 @@
+diff --git a/MFAAvalonia/Helper/OptionInputPicker.cs b/MFAAvalonia/Helper/OptionInputPicker.cs
+index b161030..ce93afe 100644
+--- a/MFAAvalonia/Helper/OptionInputPicker.cs
++++ b/MFAAvalonia/Helper/OptionInputPicker.cs
+@@ -8,15 +8,23 @@ using FluentIcons.Common;
+ using MFAAvalonia.Extensions;
+ using MFAAvalonia.Extensions.MaaFW;
+ using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Text.Json;
+ using System.Threading.Tasks;
++using SukiUI.Dialogs;
+ 
+ namespace MFAAvalonia.Helper;
+ 
+ internal static class OptionInputPicker
+ {
+-    public static void Attach(TextBox textBox, MaaInterface.MaaInterfaceOptionInput input, Func<bool> canEdit)
++    public static void Attach(TextBox textBox, MaaInterface.MaaInterfaceOptionInput input, Func<bool> canEdit,
++        bool importHolodoriCharts = false)
+     {
+-        if (input.IsPassword || input.EditorType is not ("file" or "directory")) return;
++        if (input.IsPassword || (!importHolodoriCharts && input.EditorType is not ("file" or "directory"))) return;
++
++        var chinese = LanguageHelper.CurrentLanguage.StartsWith("zh-", StringComparison.OrdinalIgnoreCase);
++        var importTitle = chinese ? "导入 hololive Dreams 谱面" : "Import hololive Dreams charts";
+ 
+         var button = new Button
+         {
+@@ -28,30 +36,103 @@ internal static class OptionInputPicker
+             Content = new FluentIcon { Icon = Icon.FolderArrowLeft, IconSize = IconSize.Size16 }
+         };
+         AutomationProperties.SetAutomationId(button, $"BrowseInput:{input.Name}");
+-        AutomationProperties.SetName(button, input.DisplayName);
+-        ToolTip.SetTip(button, LangKeys.Select.ToLocalization());
++        AutomationProperties.SetName(button, importHolodoriCharts ? importTitle : input.DisplayName);
++        ToolTip.SetTip(button, importHolodoriCharts ? importTitle : LangKeys.Select.ToLocalization());
+         button.Click += async (_, _) =>
+         {
+             if (!canEdit()) return;
++            button.IsEnabled = false;
+             try
+             {
+                 var provider = TopLevel.GetTopLevel(textBox)?.StorageProvider;
+                 if (provider == null) return;
+-                var path = await PickPathAsync(provider, input.EditorType);
+-                if (path != null && canEdit()) textBox.Text = path;
++                var value = importHolodoriCharts
++                    ? await ImportHolodoriChartsAsync(provider, importTitle, chinese)
++                    : await PickPathAsync(provider, input.EditorType);
++                if (value != null && canEdit()) textBox.Text = value;
+             }
+-            catch (NotSupportedException)
++            catch (NotSupportedException) when (!importHolodoriCharts)
+             {
+                 // Manual input remains available when native pickers are unsupported.
+             }
+             catch (Exception ex)
+             {
+                 LoggerHelper.Warning($"Input picker failed: {ex.GetType().Name}");
++                if (importHolodoriCharts) ShowImportResult(importTitle, ex.Message, chinese);
+             }
++            finally { button.IsEnabled = true; }
+         };
+         textBox.InnerRightContent = button;
+     }
+ 
++    private static async Task<string?> ImportHolodoriChartsAsync(IStorageProvider provider, string title, bool chinese)
++    {
++        if (!provider.CanOpen)
++            throw new NotSupportedException(chinese ? "无法打开系统文件选择器。" : "The system file picker is unavailable.");
++        var files = await provider.OpenFilePickerAsync(new FilePickerOpenOptions
++        {
++            Title = title,
++            AllowMultiple = true,
++            FileTypeFilter = [FilePickerFileTypes.All]
++        });
++        if (files.Count == 0) return null;
++
++        var destination = Path.Combine(AppPaths.ConfigDirectory, "local_charts", "holodori");
++        var feedback = new List<string>();
++        string? firstSongId = null;
++        var songIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++        foreach (var file in files)
++        {
++            using (file)
++            {
++                try
++                {
++                    await using var stream = await file.OpenReadAsync();
++                    List<(string SongId, string Difficulty)> imported;
++                    if (file.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
++                        imported = await HolodoriChartArchiveImport.ImportAsync(stream, destination);
++                    else
++                        imported = [await HolodoriChartImport.ImportAsync(file.Name, stream, destination)];
++                    foreach (var (songId, difficulty) in imported)
++                    {
++                        firstSongId ??= songId;
++                        songIds.Add(songId);
++                        feedback.Add(chinese
++                            ? $"已导入 {songId}_{difficulty}.json。曲目 ID 为 {songId}，难度为 {difficulty}。"
++                            : $"Imported {songId}_{difficulty}.json. Song ID {songId}, difficulty {difficulty}.");
++                    }
++                }
++                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException
++                                              or NotSupportedException)
++                {
++                    feedback.Add(chinese ? $"跳过 {file.Name}（{ex.Message}）" : $"Skipped {file.Name} ({ex.Message})");
++                }
++            }
++        }
++
++        if (songIds.Count > 1)
++        {
++            feedback.Add(chinese
++                ? "已导入多个曲目。请手动填写要播放的曲目 ID。"
++                : "Multiple songs were imported. Enter the song ID you want to play.");
++            firstSongId = null;
++        }
++        ShowImportResult(title, string.Join(Environment.NewLine, feedback), chinese);
++        if (firstSongId == null)
++            return null;
++        return firstSongId;
++    }
++
++    private static void ShowImportResult(string title, string message, bool chinese) =>
++        Instances.DialogManager.CreateDialog().WithTitle(title)
++            .WithContent(new ScrollViewer
++            {
++                MaxHeight = 320,
++                Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap }
++            })
++            .WithActionButton(chinese ? "关闭" : "Close", _ => { }, true)
++            .TryShow();
++
+     internal static async Task<string?> PickPathAsync(IStorageProvider provider, string editorType)
+     {
+         if (editorType == "directory")
+diff --git a/MFAAvalonia/Helper/TaskOptionGenerator.cs b/MFAAvalonia/Helper/TaskOptionGenerator.cs
+index 258be34..076b06e 100644
+--- a/MFAAvalonia/Helper/TaskOptionGenerator.cs
++++ b/MFAAvalonia/Helper/TaskOptionGenerator.cs
+@@ -619,7 +619,10 @@ public class TaskOptionGenerator(TaskQueueViewModel viewModel, Action saveConfig
+             textBox.Bind(TextBox.WatermarkProperty, new ResourceBinding(input.PatternMsg));
+         
+         BindIdleEnabled(textBox);
+-        OptionInputPicker.Attach(textBox, input, () => CanEditOptions);
++        var importHolodoriCharts = OperatingSystem.IsAndroid()
++            && option.Name == "LiveSongId" && input.Name == "SongId"
++            && viewModel.CurrentResource is "holodori_cn" or "holodori_jp";
++        OptionInputPicker.Attach(textBox, input, () => CanEditOptions, importHolodoriCharts);
+ 
+         // Events
+         var handlingInput = false;
+diff --git a/MFAAvalonia/Helper/HolodoriChartImport.cs b/MFAAvalonia/Helper/HolodoriChartImport.cs
+new file mode 100644
+index 0000000..1537528
+--- /dev/null
++++ b/MFAAvalonia/Helper/HolodoriChartImport.cs
+@@ -0,0 +1,86 @@
++using System;
++using System.IO;
++using System.Text.Json;
++using System.Text.RegularExpressions;
++using System.Threading.Tasks;
++
++namespace MFAAvalonia.Helper;
++
++internal static partial class HolodoriChartImport
++{
++    private const int MaxChartBytes = 8 * 1024 * 1024;
++
++    [GeneratedRegex(@"\A([a-zA-Z0-9][a-zA-Z0-9_-]{0,95})_(easy|normal|hard|expert)\.json\z", RegexOptions.CultureInvariant)]
++    private static partial Regex FileNamePattern();
++
++    [GeneratedRegex(@"\A[0-9a-fA-F]{64}\z", RegexOptions.CultureInvariant)]
++    private static partial Regex Sha256Pattern();
++
++    internal static (string SongId, string Difficulty) ValidateFileName(string name)
++    {
++        var match = FileNamePattern().Match(name);
++        if (!match.Success)
++            throw new InvalidDataException("Expected <song ID>_<easy|normal|hard|expert>.json.");
++        return (match.Groups[1].Value, match.Groups[2].Value);
++    }
++
++    public static async Task<(string SongId, string Difficulty)> ImportAsync(string name, Stream input, string directory)
++    {
++        var chart = ValidateFileName(name);
++
++        Directory.CreateDirectory(directory);
++        var destination = Path.Combine(directory, name);
++        var temporary = Path.Combine(directory, $".chart-{Guid.NewGuid():N}.tmp");
++        try
++        {
++            await using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.ReadWrite,
++                             FileShare.None, bufferSize: 65536, useAsync: true))
++            {
++                var buffer = new byte[65536];
++                int count;
++                while ((count = await input.ReadAsync(buffer.AsMemory())) > 0)
++                {
++                    if (output.Length + count > MaxChartBytes)
++                        throw new InvalidDataException("Chart exceeds 8 MiB.");
++                    await output.WriteAsync(buffer.AsMemory(0, count));
++                }
++
++                output.Position = 0;
++                using var document = await JsonDocument.ParseAsync(output);
++                Validate(document.RootElement);
++            }
++
++            try
++            {
++                File.Move(temporary, destination);
++            }
++            catch (IOException ex) when (File.Exists(destination))
++            {
++                throw new IOException("A chart with this filename is already imported.", ex);
++            }
++
++            return chart;
++        }
++        finally
++        {
++            File.Delete(temporary);
++        }
++    }
++
++    internal static void Validate(JsonElement chart)
++    {
++        if (chart.ValueKind != JsonValueKind.Object
++            || !chart.TryGetProperty("notes", out var notes)
++            || notes.ValueKind != JsonValueKind.Array
++            || notes.GetArrayLength() == 0)
++            throw new InvalidDataException("Expected a JSON object with a nonempty notes array.");
++
++        if (!(chart.TryGetProperty("expected_combo", out var combo) || chart.TryGetProperty("expectedCombo", out combo))
++            || combo.ValueKind != JsonValueKind.Number || !combo.TryGetInt32(out var total) || total <= 0)
++            throw new InvalidDataException("expected_combo must be a positive integer.");
++
++        if (!(chart.TryGetProperty("source_sha256", out var sha) || chart.TryGetProperty("sourceSha256", out sha))
++            || sha.ValueKind != JsonValueKind.String || !Sha256Pattern().IsMatch(sha.GetString()!))
++            throw new InvalidDataException("source_sha256 must be a 64-character hexadecimal digest.");
++    }
++}
+diff --git a/MFAAvalonia/Helper/HolodoriChartArchiveImport.cs b/MFAAvalonia/Helper/HolodoriChartArchiveImport.cs
+new file mode 100644
+index 0000000..b46106f
+--- /dev/null
++++ b/MFAAvalonia/Helper/HolodoriChartArchiveImport.cs
+@@ -0,0 +1,74 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Text.Json;
++using System.Threading.Tasks;
++
++namespace MFAAvalonia.Helper;
++
++internal static class HolodoriChartArchiveImport
++{
++    private const int MaxChartCount = 1000;
++    private const long MaxChartBytes = 8L * 1024 * 1024;
++    private const long MaxArchiveBytes = 512L * 1024 * 1024;
++
++    public static async Task<List<(string SongId, string Difficulty)>> ImportAsync(Stream input, string directory)
++    {
++        using var archive = new ZipArchive(input, ZipArchiveMode.Read, leaveOpen: true);
++        var charts = new List<ZipArchiveEntry>();
++        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++        long totalBytes = 0;
++
++        foreach (var entry in archive.Entries)
++        {
++            if (entry.FullName != entry.Name || !entry.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
++                continue;
++            if (charts.Count >= MaxChartCount || entry.Length <= 0 || entry.Length > MaxChartBytes)
++                throw new InvalidDataException("Chart archive exceeds its file or size limits.");
++
++            if (!names.Add(entry.Name))
++                throw new InvalidDataException($"Duplicate chart filename: {entry.Name}");
++
++            HolodoriChartImport.ValidateFileName(entry.Name);
++            totalBytes = await ValidateEntryAsync(entry, totalBytes);
++            charts.Add(entry);
++        }
++
++        if (charts.Count == 0)
++            throw new InvalidDataException("Archive contains no Holodori chart JSON files.");
++        Directory.CreateDirectory(directory);
++        foreach (var entry in charts)
++        {
++            if (File.Exists(Path.Combine(directory, entry.Name)))
++                throw new IOException($"A chart with this filename is already imported: {entry.Name}");
++        }
++
++        var imported = new List<(string SongId, string Difficulty)>(charts.Count);
++        foreach (var entry in charts)
++        {
++            await using var chartStream = entry.Open();
++            imported.Add(await HolodoriChartImport.ImportAsync(entry.Name, chartStream, directory));
++        }
++        return imported;
++    }
++
++    private static async Task<long> ValidateEntryAsync(ZipArchiveEntry entry, long totalBytes)
++    {
++        using var chartBuffer = new MemoryStream((int)entry.Length);
++        await using var input = entry.Open();
++        var buffer = new byte[65536];
++        int count;
++        while ((count = await input.ReadAsync(buffer.AsMemory())) > 0)
++        {
++            if (chartBuffer.Length + count > MaxChartBytes || totalBytes + chartBuffer.Length + count > MaxArchiveBytes)
++                throw new InvalidDataException("Expanded chart archive exceeds its file or size limits.");
++            await chartBuffer.WriteAsync(buffer.AsMemory(0, count));
++        }
++
++        chartBuffer.Position = 0;
++        using var document = await JsonDocument.ParseAsync(chartBuffer);
++        HolodoriChartImport.Validate(document.RootElement);
++        return totalBytes + chartBuffer.Length;
++    }
++}

@@ -1,0 +1,4 @@
+# Core desktop & Android Agent runtime dependencies
+maafw==5.16.1
+numpy>=1.24.0
+jsonschema>=4.18.0

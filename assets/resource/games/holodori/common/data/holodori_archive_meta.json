@@ -1,0 +1,4933 @@
+{
+  "schema_version": 1,
+  "archive_revision": 121,
+  "game_version": "1.3.1",
+  "song_count": 246,
+  "songs": {
+    "m0001": {
+      "song_id": "m0001",
+      "title_ja": "Shiny Smily Story (2022 ver.)",
+      "title_en": "Shiny Smily Story (2022 ver.)",
+      "aliases": [
+        "Shiny Smily Story (2022 ver.)"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 100.18,
+      "jacket_sha256": "0ae60b21b29777dbe0dee75bc84aa0af1320a991094b35c40624bcacd7fe27b1"
+    },
+    "m0002": {
+      "song_id": "m0002",
+      "title_ja": "青春アーカイブ",
+      "title_en": "Seishun Archive",
+      "aliases": [
+        "青春アーカイブ",
+        "Seishun Archive"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 110.11,
+      "jacket_sha256": "535ca0cf08a25ecddc9576345fdad261a85156f75f33532d03445f54ead85eac"
+    },
+    "m0003": {
+      "song_id": "m0003",
+      "title_ja": "夢見る空へ",
+      "title_en": "Yumemiru Sora He",
+      "aliases": [
+        "夢見る空へ",
+        "Yumemiru Sora He"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 102.72,
+      "jacket_sha256": "efc51239235c0b06d00c2c02ede1849a39b756ea979c01889bd5da862c850c00"
+    },
+    "m0004": {
+      "song_id": "m0004",
+      "title_ja": "キラメキライダー☆",
+      "title_en": "Kirameki Rider",
+      "aliases": [
+        "キラメキライダー☆",
+        "Kirameki Rider"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 109.51,
+      "jacket_sha256": "6559c2f66eaedfbf3eaf16009ed66b80dff0cdf03d5e46dcb2079e9748c4ab8f"
+    },
+    "m0005": {
+      "song_id": "m0005",
+      "title_ja": "Dreaming Days",
+      "title_en": "Dreaming Days",
+      "aliases": [
+        "Dreaming Days"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 103.63,
+      "jacket_sha256": "fc9fe33eac26bede23f9938319529d1b434a336e9ab983b4255db0c59adf1ed9"
+    },
+    "m0006": {
+      "song_id": "m0006",
+      "title_ja": "あすいろClearSky",
+      "title_en": "AsuiroClearSky",
+      "aliases": [
+        "あすいろClearSky",
+        "AsuiroClearSky"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 108.85,
+      "jacket_sha256": "a640f4ccb90889dc889ff66a9ce6aa1893f04c49e2ead37d12b99ab11953e324"
+    },
+    "m0007": {
+      "song_id": "m0007",
+      "title_ja": "Prism Melody",
+      "title_en": "Prism Melody",
+      "aliases": [
+        "Prism Melody"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 110.84,
+      "jacket_sha256": "3792fb1067537518e044056425a983cb6689a0dd3edbbc05f590b0c8a48bb0c3"
+    },
+    "m0008": {
+      "song_id": "m0008",
+      "title_ja": "Our Bright Parade",
+      "title_en": "Our Bright Parade",
+      "aliases": [
+        "Our Bright Parade"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 137.67,
+      "jacket_sha256": "47a99df26153895592822eb0000ef4827316416819ebe8c7c3bcfce79d6d81e5"
+    },
+    "m0009": {
+      "song_id": "m0009",
+      "title_ja": "Stellar Stellar",
+      "title_en": "Stellar Stellar",
+      "aliases": [
+        "Stellar Stellar"
+      ],
+      "artist": "星街彗星",
+      "artists": [
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 138.16,
+      "jacket_sha256": "41bdc203ba753473c3851df7bc67643dd7e442e7cd5e51e247c5af9f1b09870b"
+    },
+    "m0010": {
+      "song_id": "m0010",
+      "title_ja": "Ahoy!! 我ら宝鐘海賊団☆",
+      "title_en": "Ahoy!! We are Houshou Pirates",
+      "aliases": [
+        "Ahoy!! 我ら宝鐘海賊団☆",
+        "Ahoy!! We are Houshou Pirates"
+      ],
+      "artist": "寶鐘瑪琳",
+      "artists": [
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 108.77,
+      "jacket_sha256": "3e774611d83fc67121743b721dd6348904f672e003cafffa6300258a86c9f796"
+    },
+    "m0012": {
+      "song_id": "m0012",
+      "title_ja": "失礼しますが、RIP♡",
+      "title_en": "Excuse My Rudeness, But Could You Please RIP?",
+      "aliases": [
+        "失礼しますが、RIP♡",
+        "Excuse My Rudeness, But Could You Please RIP?"
+      ],
+      "artist": "Mori Calliope",
+      "artists": [
+        "Mori Calliope",
+        "森カリオペ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 92.0,
+      "jacket_sha256": "67f031209c7b793b6690634cf39b7b4da202d032bfa50881549dd2280a9faf30"
+    },
+    "m0014": {
+      "song_id": "m0014",
+      "title_ja": "High Tide",
+      "title_en": "High Tide",
+      "aliases": [
+        "High Tide"
+      ],
+      "artist": "Moona Hoshinova",
+      "artists": [
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 130.19,
+      "jacket_sha256": "7b4cfef894d8d9ccecc779227fe0ed128ad47c9dd1d86f1a4074f52410b74644"
+    },
+    "m0017": {
+      "song_id": "m0017",
+      "title_ja": "もぐもぐYUMMY！",
+      "title_en": "Mogu Mogu YUMMY！",
+      "aliases": [
+        "もぐもぐYUMMY！",
+        "Mogu Mogu YUMMY！"
+      ],
+      "artist": "貓又小粥",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 122.64,
+      "jacket_sha256": "87cfe14e1e7358ce24dca2fc1a922f32df2fed7b2d9a452b8fe88bf6ec0e52ab"
+    },
+    "m0018": {
+      "song_id": "m0018",
+      "title_ja": "Howling",
+      "title_en": "Howling",
+      "aliases": [
+        "Howling"
+      ],
+      "artist": "大神澪",
+      "artists": [
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 100.23,
+      "jacket_sha256": "55e8f225f948cfd96e58b562f2cf6814d2f879bad898bf774b6e509cfaddb7bd"
+    },
+    "m0020": {
+      "song_id": "m0020",
+      "title_ja": "ねねねねねねねね！大爆走",
+      "title_en": "NENENENENENENENE!DAIBAKUSOU",
+      "aliases": [
+        "ねねねねねねねね！大爆走",
+        "NENENENENENENENE!DAIBAKUSOU"
+      ],
+      "artist": "桃鈴音音",
+      "artists": [
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 122.38,
+      "jacket_sha256": "13945c978e223c147565bdc338f28d08223d524d2304b71c352103751cea4283"
+    },
+    "m0021": {
+      "song_id": "m0021",
+      "title_ja": "オーバード",
+      "title_en": "Overd",
+      "aliases": [
+        "オーバード",
+        "Overd"
+      ],
+      "artist": "鷹嶺琉依",
+      "artists": [
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 112.68,
+      "jacket_sha256": "eca09a0b859f936cef414d48ae60d1b623cc67a2e781c3dc3a1f9ef304c5fdaf"
+    },
+    "m0022": {
+      "song_id": "m0022",
+      "title_ja": "Dream☆Story",
+      "title_en": "Dream☆Story",
+      "aliases": [
+        "Dream☆Story"
+      ],
+      "artist": "時乃空",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 120.95,
+      "jacket_sha256": "029b816d7595f7365ce7b399e3468bfb5c7578f48d4379e06347ad90de47b0ea"
+    },
+    "m0023": {
+      "song_id": "m0023",
+      "title_ja": "リルビ",
+      "title_en": "rirubi",
+      "aliases": [
+        "リルビ",
+        "rirubi"
+      ],
+      "artist": "蘿蔔子",
+      "artists": [
+        "蘿蔔子",
+        "Robocosan",
+        "ロボ子さん"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 142.24,
+      "jacket_sha256": "11428913499d1336c7fe229654ce938ad731c0ac751b9779fb1b7b5638380d93"
+    },
+    "m0026": {
+      "song_id": "m0026",
+      "title_ja": "シャルイース",
+      "title_en": "SHALLYS",
+      "aliases": [
+        "シャルイース",
+        "SHALLYS"
+      ],
+      "artist": "亞綺．羅森塔爾",
+      "artists": [
+        "亞綺．羅森塔爾",
+        "Aki Rosenthal",
+        "アキ・ローゼンタール"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 146.57,
+      "jacket_sha256": "3a23f52392fa20636dcb4ae0f805199f137555a0745c16ea27837c65b2e6294e"
+    },
+    "m0028": {
+      "song_id": "m0028",
+      "title_ja": "ばーちゃらぶ",
+      "title_en": "Virtualove",
+      "aliases": [
+        "ばーちゃらぶ",
+        "Virtualove"
+      ],
+      "artist": "夏色祭",
+      "artists": [
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 155.3,
+      "jacket_sha256": "a1a717b88dc45037f615850532871fcd8334cfddf068174b085228f7fa1a0d19"
+    },
+    "m0031": {
+      "song_id": "m0031",
+      "title_ja": "NoDistance",
+      "title_en": "NoDistance",
+      "aliases": [
+        "NoDistance"
+      ],
+      "artist": "癒月巧可",
+      "artists": [
+        "癒月巧可",
+        "Yuzuki Choco",
+        "癒月ちょこ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 152.16,
+      "jacket_sha256": "a60eb345714c3d659cb6d365a54e26a7357495786edbc6ede49c0f66a1b729d0"
+    },
+    "m0032": {
+      "song_id": "m0032",
+      "title_ja": "ぷ・れ・あ・で・す！",
+      "title_en": "Pleiades!",
+      "aliases": [
+        "ぷ・れ・あ・で・す！",
+        "Pleiades!"
+      ],
+      "artist": "大空昴",
+      "artists": [
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 96.55,
+      "jacket_sha256": "a3ffe23bb178a156d18dfcad48d8346fc95a8ef9801f623b5592ad692aae46a9"
+    },
+    "m0033": {
+      "song_id": "m0033",
+      "title_ja": "Doggy god's street",
+      "title_en": "Doggy god's street",
+      "aliases": [
+        "Doggy god's street"
+      ],
+      "artist": "戌神沁音",
+      "artists": [
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 127.56,
+      "jacket_sha256": "f9e73d74d268ecc1fcbbace4d5bc0449e771ae53b34e71f7f325fa6aca03e803"
+    },
+    "m0034": {
+      "song_id": "m0034",
+      "title_ja": "ぺこらんだむぶれいん!",
+      "title_en": "PEKORANDOMBRAIN",
+      "aliases": [
+        "ぺこらんだむぶれいん!",
+        "PEKORANDOMBRAIN"
+      ],
+      "artist": "兔田佩克拉",
+      "artists": [
+        "兔田佩克拉",
+        "Usada Pekora",
+        "兎田ぺこら"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 113.21,
+      "jacket_sha256": "10cce75c87f67879fa4c09546844cec2e9f3ab653cd62a22a4ddc90841278bfd"
+    },
+    "m0035": {
+      "song_id": "m0035",
+      "title_ja": "全力ジャンピング！",
+      "title_en": "Zenryoku-Jumping!",
+      "aliases": [
+        "全力ジャンピング！",
+        "Zenryoku-Jumping!"
+      ],
+      "artist": "不知火芙蕾雅",
+      "artists": [
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 97.56,
+      "jacket_sha256": "18a05f257f216049881b35d1ddeb800693eb6e350e3205f5282e4c1c5e2bb7c2"
+    },
+    "m0037": {
+      "song_id": "m0037",
+      "title_ja": "My song",
+      "title_en": "My song",
+      "aliases": [
+        "My song"
+      ],
+      "artist": "角卷綿芽",
+      "artists": [
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 127.71,
+      "jacket_sha256": "97bf0747002068f6da083e8f664a42843bbe504e41e83d823e247d1c910075cb"
+    },
+    "m0038": {
+      "song_id": "m0038",
+      "title_ja": "Palette",
+      "title_en": "Palette",
+      "aliases": [
+        "Palette"
+      ],
+      "artist": "常闇永遠",
+      "artists": [
+        "常闇永遠",
+        "Tokoyami Towa",
+        "常闇トワ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 153.19,
+      "jacket_sha256": "9956819b66edd54fd9ff0be3f311a8f16df47e2dd3dcf707a7fe099481d67429"
+    },
+    "m0040": {
+      "song_id": "m0040",
+      "title_ja": "明日への境界線",
+      "title_en": "Asuenokyokaisen",
+      "aliases": [
+        "明日への境界線",
+        "Asuenokyokaisen"
+      ],
+      "artist": "雪花菈米",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 133.56,
+      "jacket_sha256": "0af2ce4b0174cc24f4eb35901e548c3b8989e87086f3e2d4ff7475abcafc1219"
+    },
+    "m0041": {
+      "song_id": "m0041",
+      "title_ja": "Lioness’ Pride",
+      "title_en": "Lioness’ Pride",
+      "aliases": [
+        "Lioness’ Pride",
+        "Lioness' Pride"
+      ],
+      "artist": "獅白牡丹",
+      "artists": [
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 120.06,
+      "jacket_sha256": "e48ec0ef4ada774ec957f6d5a8690b4697f4ed272be509b5154f819f68186940"
+    },
+    "m0042": {
+      "song_id": "m0042",
+      "title_ja": "ぽ",
+      "title_en": "Po",
+      "aliases": [
+        "ぽ",
+        "Po"
+      ],
+      "artist": "尾丸波爾卡",
+      "artists": [
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 142.05,
+      "jacket_sha256": "b87caaf6c9d9b15043010da9844a273c4414ae60576013ef6e5b5e1b6d4aabb4"
+    },
+    "m0044": {
+      "song_id": "m0044",
+      "title_ja": "WAO!!(2025 ver.)",
+      "title_en": "WAO!!(2025 ver.)",
+      "aliases": [
+        "WAO!!(2025 ver.)"
+      ],
+      "artist": "博衣小夜璃",
+      "artists": [
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 159.19,
+      "jacket_sha256": "3cb104f9769a6fa68cfeeda539eac75ce80beb0a4e63fd3bcbc1486a344b9c33"
+    },
+    "m0046": {
+      "song_id": "m0046",
+      "title_ja": "いろはすてっぷ！",
+      "title_en": "IrohaStep!",
+      "aliases": [
+        "いろはすてっぷ！",
+        "IrohaStep!"
+      ],
+      "artist": "風真伊呂波",
+      "artists": [
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 130.82,
+      "jacket_sha256": "67461ebd4bfbbd84e3c15176dd559f3985f109bd36fedb5a776f5e59ba32f63a"
+    },
+    "m0047": {
+      "song_id": "m0047",
+      "title_ja": "ALiCE&u",
+      "title_en": "ALiCE&u",
+      "aliases": [
+        "ALiCE&u"
+      ],
+      "artist": "Ayunda Risu",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 130.61,
+      "jacket_sha256": "6dab83b297da94447e6a5714b93554624e933fe4b31357f81664209c9808fe1e"
+    },
+    "m0048": {
+      "song_id": "m0048",
+      "title_ja": "Q&A=E",
+      "title_en": "Q&A=E",
+      "aliases": [
+        "Q&A=E"
+      ],
+      "artist": "Airani Iofifteen",
+      "artists": [
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 144.05,
+      "jacket_sha256": "ef6dad21c87d3f24691a53aee243ae34b8a76675aba49c6f54419d2645cea0ee"
+    },
+    "m0049": {
+      "song_id": "m0049",
+      "title_ja": "SPARKS",
+      "title_en": "SPARKS",
+      "aliases": [
+        "SPARKS"
+      ],
+      "artist": "Takanashi Kiara",
+      "artists": [
+        "Takanashi Kiara",
+        "小鳥遊キアラ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 104.62,
+      "jacket_sha256": "087a645c87c80777f68d94a56563288ea64b74abbfaf0bd069c8f7376b69b0ac"
+    },
+    "m0050": {
+      "song_id": "m0050",
+      "title_ja": "VIOLET",
+      "title_en": "VIOLET",
+      "aliases": [
+        "VIOLET"
+      ],
+      "artist": "Ninomae Ina'nis",
+      "artists": [
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 136.07,
+      "jacket_sha256": "eefee670f1745fa4a53d5c2cce5c1395a39d580de853ed8ee8c83a5220edf635"
+    },
+    "m0052": {
+      "song_id": "m0052",
+      "title_ja": "JOLLIE JOLLIE",
+      "title_en": "JOLLIE JOLLIE",
+      "aliases": [
+        "JOLLIE JOLLIE"
+      ],
+      "artist": "Kureiji Ollie",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 119.16,
+      "jacket_sha256": "6eb425d7939d0dfeb581f86d886fdd371eed8664da80a1ec04e974ef54a2a1ca"
+    },
+    "m0053": {
+      "song_id": "m0053",
+      "title_ja": "アンリアルヴェイル",
+      "title_en": "Unreal Veil",
+      "aliases": [
+        "アンリアルヴェイル",
+        "Unreal Veil"
+      ],
+      "artist": "Anya Melfissa",
+      "artists": [
+        "Anya Melfissa",
+        "アーニャ・メルフィッサ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 123.84,
+      "jacket_sha256": "b0bdc854227b6ab00b5dc1d3b046d873af54bb254eac511492ea729611a7a417"
+    },
+    "m0054": {
+      "song_id": "m0054",
+      "title_ja": "Gate Open: START!",
+      "title_en": "Gate Open: START!",
+      "aliases": [
+        "Gate Open: START!"
+      ],
+      "artist": "Pavolia Reine",
+      "artists": [
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 145.18,
+      "jacket_sha256": "5f793817e541babd68d031f9346b39da09e811e9e44f7ce3e9c652ec4e48d9ae"
+    },
+    "m0058": {
+      "song_id": "m0058",
+      "title_ja": "Daydream",
+      "title_en": "Daydream",
+      "aliases": [
+        "Daydream"
+      ],
+      "artist": "Ouro Kronii",
+      "artists": [
+        "Ouro Kronii",
+        "オーロ・クロニー"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 97.75,
+      "jacket_sha256": "2501396e33f905ec876fa8aa60c64eb19f9ad9803ee17adf33163180dbdddc4c"
+    },
+    "m0060": {
+      "song_id": "m0060",
+      "title_ja": "You're Mine",
+      "title_en": "You're Mine",
+      "aliases": [
+        "You're Mine"
+      ],
+      "artist": "Vestia Zeta",
+      "artists": [
+        "Vestia Zeta",
+        "ベスティア・ゼータ"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 150.54,
+      "jacket_sha256": "3d3a43ccdc8bf88841038fd5f512f3d6661ab573cdbfd88769bcb826bd0b75d2"
+    },
+    "m0062": {
+      "song_id": "m0062",
+      "title_ja": "Mantra Hujan",
+      "title_en": "Mantra Hujan",
+      "aliases": [
+        "Mantra Hujan"
+      ],
+      "artist": "Kobo Kanaeru",
+      "artists": [
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 110.3,
+      "jacket_sha256": "01f233404f3c79db7c830644ec3890586df78557bdd09f1cbda1dd06710314b5"
+    },
+    "m0063": {
+      "song_id": "m0063",
+      "title_ja": "Lifetime Showtime",
+      "title_en": "Lifetime Showtime",
+      "aliases": [
+        "Lifetime Showtime"
+      ],
+      "artist": "Fuwawa Abyssgard / Mococo Abyssgard",
+      "artists": [
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 128.74,
+      "jacket_sha256": "640f5a83039ebe270a598c0ee32fd8c14789e52693aa9280c90901211481aeac"
+    },
+    "m0064": {
+      "song_id": "m0064",
+      "title_ja": "Monsters and Men",
+      "title_en": "Monsters and Men",
+      "aliases": [
+        "Monsters and Men"
+      ],
+      "artist": "Shiori Novella",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 141.96,
+      "jacket_sha256": "602251bcef980473935f52223d2622b881b5f480ad45cf0fb25ae7f43ea62c9d"
+    },
+    "m0065": {
+      "song_id": "m0065",
+      "title_ja": "プリズムの魔法",
+      "title_en": "Prism no Mahou",
+      "aliases": [
+        "プリズムの魔法",
+        "Prism no Mahou"
+      ],
+      "artist": "Koseki Bijou",
+      "artists": [
+        "Koseki Bijou",
+        "古石ビジュー"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 140.06,
+      "jacket_sha256": "0987a89f6bbaed9ca100cd2c05608028c414d2009eff3785e54fe53394e12ad7"
+    },
+    "m0066": {
+      "song_id": "m0066",
+      "title_ja": "Say My Name",
+      "title_en": "Say My Name",
+      "aliases": [
+        "Say My Name"
+      ],
+      "artist": "Nerissa Ravencroft",
+      "artists": [
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 137.51,
+      "jacket_sha256": "9ac500d91ed5ced11afda5cfcb7acd2bb7e472ccc3bc325dd20d7ca1a8c9a9e7"
+    },
+    "m0068": {
+      "song_id": "m0068",
+      "title_ja": "GREATEST",
+      "title_en": "GREATEST",
+      "aliases": [
+        "GREATEST"
+      ],
+      "artist": "音乃瀨奏",
+      "artists": [
+        "音乃瀨奏",
+        "Otonose Kanade",
+        "音乃瀬奏"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 125.99,
+      "jacket_sha256": "ca1014af9e9f6ea702a120adc639f23a06cb408632f67f2691baa6e3397f7000"
+    },
+    "m0069": {
+      "song_id": "m0069",
+      "title_ja": "今日も大天才っ！",
+      "title_en": "Kyoumodaitensai!",
+      "aliases": [
+        "今日も大天才っ！",
+        "Kyoumodaitensai!"
+      ],
+      "artist": "一條莉莉華",
+      "artists": [
+        "一條莉莉華",
+        "Ichijou Ririka",
+        "一条莉々華"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 112.49,
+      "jacket_sha256": "897db49a35caf994f6238e78804c9149e2338f46a7bc4f64ee1cd344e0b90547"
+    },
+    "m0070": {
+      "song_id": "m0070",
+      "title_ja": "JAPANの美術史♪お·ぼ·え·ま·SHOW！",
+      "title_en": "Japan no bijutsushi oboemasho",
+      "aliases": [
+        "JAPANの美術史♪お·ぼ·え·ま·SHOW！",
+        "Japan no bijutsushi oboemasho"
+      ],
+      "artist": "儒烏風亭螺鈿",
+      "artists": [
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 134.69,
+      "jacket_sha256": "b185b37fa23220be8fd31fa953a54dc5a051102919ef95c1425d25a4448b68a9"
+    },
+    "m0071": {
+      "song_id": "m0071",
+      "title_ja": "Countach",
+      "title_en": "Countach",
+      "aliases": [
+        "Countach"
+      ],
+      "artist": "轟一",
+      "artists": [
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 144.07,
+      "jacket_sha256": "b04b04f1dbf2ec71cef6b17dafe249607bad089235caa41ed1522813b17a5963"
+    },
+    "m0072": {
+      "song_id": "m0072",
+      "title_ja": "スタースタースタート",
+      "title_en": "Star,star,start",
+      "aliases": [
+        "スタースタースタート",
+        "Star,star,start"
+      ],
+      "artist": "時乃空",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 129.48,
+      "jacket_sha256": "8ec34b923fa526444a01ce02842f1e3c8875e37504e6ae82e7707f812740d535"
+    },
+    "m0073": {
+      "song_id": "m0073",
+      "title_ja": "鬼ノ宴",
+      "title_en": "ONINO UTAGE",
+      "aliases": [
+        "鬼ノ宴",
+        "ONINO UTAGE"
+      ],
+      "artist": "蘿蔔子",
+      "artists": [
+        "蘿蔔子",
+        "Robocosan",
+        "ロボ子さん"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 132.08,
+      "jacket_sha256": "268f49980fe4a97b88eae0c801b7b8ae502d68b17a6b7465cf2efe8aae7c4590"
+    },
+    "m0074": {
+      "song_id": "m0074",
+      "title_ja": "ω猫",
+      "title_en": "ω cat",
+      "aliases": [
+        "ω猫",
+        "ω cat"
+      ],
+      "artist": "AZKi",
+      "artists": [
+        "AZKi"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 137.74,
+      "jacket_sha256": "917a6f6ecc5c91af88577861f9ac22df5808daf48de97a836c5c732c892906ad"
+    },
+    "m0075": {
+      "song_id": "m0075",
+      "title_ja": "ビビデバ",
+      "title_en": "BIBBIDIBA",
+      "aliases": [
+        "ビビデバ",
+        "BIBBIDIBA"
+      ],
+      "artist": "星街彗星",
+      "artists": [
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 122.06,
+      "jacket_sha256": "b7bf50a7de426ece23020cf66c62e5279808dc089afe6dc5596144dd343b1365"
+    },
+    "m0076": {
+      "song_id": "m0076",
+      "title_ja": "flower rhapsody",
+      "title_en": "flower rhapsody",
+      "aliases": [
+        "flower rhapsody"
+      ],
+      "artist": "櫻巫女",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 117.53,
+      "jacket_sha256": "227732a8b616b0765c38b39378832ba7bb65046922ea1f1b7cf0fce65f147a6e"
+    },
+    "m0077": {
+      "song_id": "m0077",
+      "title_ja": "シル・ヴ・プレジデント",
+      "title_en": "Sʼil vous President",
+      "aliases": [
+        "シル・ヴ・プレジデント",
+        "Sʼil vous President"
+      ],
+      "artist": "白上吹雪",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 117.34,
+      "jacket_sha256": "84220e302034aa7c024a748ecb94f444c1d961f0b64553d0107fc1175297ec5f"
+    },
+    "m0078": {
+      "song_id": "m0078",
+      "title_ja": "気まぐれメルシィ",
+      "title_en": "Kimagure Mercy",
+      "aliases": [
+        "気まぐれメルシィ",
+        "Kimagure Mercy"
+      ],
+      "artist": "亞綺．羅森塔爾",
+      "artists": [
+        "亞綺．羅森塔爾",
+        "Aki Rosenthal",
+        "アキ・ローゼンタール"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 149.3,
+      "jacket_sha256": "e8bca102a68df954f75dad4af161d25be99774bfe84667a706ed26643ef4b3fc"
+    },
+    "m0079": {
+      "song_id": "m0079",
+      "title_ja": "ブタサンダー",
+      "title_en": "BUTASANDER",
+      "aliases": [
+        "ブタサンダー",
+        "BUTASANDER"
+      ],
+      "artist": "赤井心",
+      "artists": [
+        "赤井心",
+        "Akai Haato",
+        "赤井はあと"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 136.62,
+      "jacket_sha256": "64203ae4a04fb04c0e7213c183df24fd7f7f9f3269388b4184f3dca9bfb3eb17"
+    },
+    "m0080": {
+      "song_id": "m0080",
+      "title_ja": "同担☆拒否",
+      "title_en": "DOUTAN KYOHI",
+      "aliases": [
+        "同担☆拒否",
+        "DOUTAN KYOHI"
+      ],
+      "artist": "夏色祭",
+      "artists": [
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 144.82,
+      "jacket_sha256": "6066abc8e45a3c79ec0cb1731c76fba92d5692e856c3cc3abdd05e3f53b5836f"
+    },
+    "m0083": {
+      "song_id": "m0083",
+      "title_ja": "宵の余、良い！",
+      "title_en": "Yoi no Yo, Yoi!",
+      "aliases": [
+        "宵の余、良い！",
+        "Yoi no Yo, Yoi!"
+      ],
+      "artist": "百鬼綾目",
+      "artists": [
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 100.54,
+      "jacket_sha256": "b5f8e34dd6673ab973f562eb90c1ddba2c652cfcb771ce64c8294c4ecb85a3d1"
+    },
+    "m0084": {
+      "song_id": "m0084",
+      "title_ja": "妄想税",
+      "title_en": "Delusion Tax",
+      "aliases": [
+        "妄想税",
+        "Delusion Tax"
+      ],
+      "artist": "癒月巧可",
+      "artists": [
+        "癒月巧可",
+        "Yuzuki Choco",
+        "癒月ちょこ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 118.27,
+      "jacket_sha256": "ffa3c01432e81f6d408b4aaa1f92b287d56cfab7bff1ef1d618b7e58616ddf23"
+    },
+    "m0085": {
+      "song_id": "m0085",
+      "title_ja": "どぅーまいべすと！",
+      "title_en": "Do my best!",
+      "aliases": [
+        "どぅーまいべすと！",
+        "Do my best!"
+      ],
+      "artist": "大空昴",
+      "artists": [
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 103.18,
+      "jacket_sha256": "f5f8819b0b7daf234a9faefc54b47475bf500d4001a6ef196253c98fb6b4be34"
+    },
+    "m0086": {
+      "song_id": "m0086",
+      "title_ja": "唱",
+      "title_en": "Show",
+      "aliases": [
+        "唱",
+        "Show"
+      ],
+      "artist": "戌神沁音",
+      "artists": [
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 101.88,
+      "jacket_sha256": "57d91382c511e71b3e22a1f813e3dd38173e5c2371609fba4e9cbd64ee61bae3"
+    },
+    "m0087": {
+      "song_id": "m0087",
+      "title_ja": "ネコカブリーナ",
+      "title_en": "Neko Kaburi-Na",
+      "aliases": [
+        "ネコカブリーナ",
+        "Neko Kaburi-Na"
+      ],
+      "artist": "貓又小粥",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 133.67,
+      "jacket_sha256": "35e5d4104173166691dd9b36faf10ad64bab247a8cb4173460e5fd3e5f244b16"
+    },
+    "m0089": {
+      "song_id": "m0089",
+      "title_ja": "全人類　兎化計画！",
+      "title_en": "ZenjinruiUsagikakeikaku!",
+      "aliases": [
+        "全人類　兎化計画！",
+        "ZenjinruiUsagikakeikaku!"
+      ],
+      "artist": "兔田佩克拉",
+      "artists": [
+        "兔田佩克拉",
+        "Usada Pekora",
+        "兎田ぺこら"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 141.22,
+      "jacket_sha256": "0ca292879383ed738496fc019df6846804a7c0c70ff23296050080cbad48e9ae"
+    },
+    "m0090": {
+      "song_id": "m0090",
+      "title_ja": "美少女無罪♡パイレーツ",
+      "title_en": "Bishoujyo Muzai♡Pirates",
+      "aliases": [
+        "美少女無罪♡パイレーツ",
+        "Bishoujyo Muzai♡Pirates"
+      ],
+      "artist": "寶鐘瑪琳",
+      "artists": [
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 100.99,
+      "jacket_sha256": "31d897bc69a75ca3644cad87d550981a76321eb546eeed4aa86d6166a28c4b73"
+    },
+    "m0091": {
+      "song_id": "m0091",
+      "title_ja": "怪物",
+      "title_en": "Kaibutsu",
+      "aliases": [
+        "怪物",
+        "Kaibutsu"
+      ],
+      "artist": "不知火芙蕾雅",
+      "artists": [
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 135.6,
+      "jacket_sha256": "cde5dbd88360714d07b9df78bf8e3beb03c8db0f0736b8ca67af05961e5644ab"
+    },
+    "m0092": {
+      "song_id": "m0092",
+      "title_ja": "ぎゅーどんかーにばる！",
+      "title_en": "Gyu-Don Carnival!",
+      "aliases": [
+        "ぎゅーどんかーにばる！",
+        "Gyu-Don Carnival!"
+      ],
+      "artist": "白銀諾艾爾",
+      "artists": [
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 116.64,
+      "jacket_sha256": "766e84281691d1f915fdea252068d4e0e869ab53ca42ff3e6b48e28f50c05964"
+    },
+    "m0094": {
+      "song_id": "m0094",
+      "title_ja": "What an amazing swing",
+      "title_en": "What an amazing swing",
+      "aliases": [
+        "What an amazing swing"
+      ],
+      "artist": "角卷綿芽",
+      "artists": [
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 128.69,
+      "jacket_sha256": "9a10540a0294d1970991e0ea621a116371c9b32e487fea25a8f6b1e455521762"
+    },
+    "m0095": {
+      "song_id": "m0095",
+      "title_ja": "-ERROR",
+      "title_en": "-ERROR",
+      "aliases": [
+        "-ERROR"
+      ],
+      "artist": "常闇永遠",
+      "artists": [
+        "常闇永遠",
+        "Tokoyami Towa",
+        "常闇トワ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 146.76,
+      "jacket_sha256": "bfaa64cfb4eec30bcfb4ee984cbd43fec0163e256d941ce86f234b456978bf9a"
+    },
+    "m0097": {
+      "song_id": "m0097",
+      "title_ja": "勇者",
+      "title_en": "The Brave",
+      "aliases": [
+        "勇者",
+        "The Brave"
+      ],
+      "artist": "雪花菈米",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 108.54,
+      "jacket_sha256": "7f598450310ab200b64b731062d8707ac17d95a29a19c4737b0f0068dfec8ed4"
+    },
+    "m0098": {
+      "song_id": "m0098",
+      "title_ja": "ノンブレス・オブリージュ",
+      "title_en": "Non-breath oblige",
+      "aliases": [
+        "ノンブレス・オブリージュ",
+        "Non-breath oblige"
+      ],
+      "artist": "獅白牡丹",
+      "artists": [
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 130.61,
+      "jacket_sha256": "ea86d4adb7d6f37b84eb9adf0e21d4445e7b4d3111eaa1597378059c475b6d53"
+    },
+    "m0099": {
+      "song_id": "m0099",
+      "title_ja": "ちゅ、多様性。",
+      "title_en": "Chu,Tayousei.",
+      "aliases": [
+        "ちゅ、多様性。",
+        "Chu,Tayousei."
+      ],
+      "artist": "桃鈴音音",
+      "artists": [
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 123.19,
+      "jacket_sha256": "112cb70f5257adf759f6468d28955e46cc32ffc68acab7cb661d038a14860702"
+    },
+    "m0100": {
+      "song_id": "m0100",
+      "title_ja": "エンヴィーベイビー",
+      "title_en": "ENVY BABY",
+      "aliases": [
+        "エンヴィーベイビー",
+        "ENVY BABY"
+      ],
+      "artist": "尾丸波爾卡",
+      "artists": [
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 135.5,
+      "jacket_sha256": "32eb2b63cc448297990c23b275c26a963a1f316209b000d2b2bfc22198ed198b"
+    },
+    "m0101": {
+      "song_id": "m0101",
+      "title_ja": "神っぽいな",
+      "title_en": "God-ish",
+      "aliases": [
+        "神っぽいな",
+        "God-ish"
+      ],
+      "artist": "拉普拉斯．暗黑",
+      "artists": [
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 107.39,
+      "jacket_sha256": "ae67402f90b1af258072af607f14d38dfbb57e1bc1ac29504721cde998551a9f"
+    },
+    "m0102": {
+      "song_id": "m0102",
+      "title_ja": "God knows...",
+      "title_en": "God knows...",
+      "aliases": [
+        "God knows..."
+      ],
+      "artist": "博衣小夜璃",
+      "artists": [
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 160.86,
+      "jacket_sha256": "09c470eed896d94e0aa1d1cec60651459da5931539304ba276dab6d418eff185"
+    },
+    "m0104": {
+      "song_id": "m0104",
+      "title_ja": "フクロウさん",
+      "title_en": "Owl",
+      "aliases": [
+        "フクロウさん",
+        "Owl"
+      ],
+      "artist": "鷹嶺琉依",
+      "artists": [
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 126.72,
+      "jacket_sha256": "d99418f3e6310593ff6c142a8475c4cf9153bf0c8c87c14ed12de6954c6390e4"
+    },
+    "m0105": {
+      "song_id": "m0105",
+      "title_ja": "きゅうくらりん",
+      "title_en": "Kyu-kurarin",
+      "aliases": [
+        "きゅうくらりん",
+        "Kyu-kurarin"
+      ],
+      "artist": "風真伊呂波",
+      "artists": [
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 126.62,
+      "jacket_sha256": "4dce1e79a7b6f18ad9722ebaf0460ce44996d910e8e024748abd6dbc628f1489"
+    },
+    "m0106": {
+      "song_id": "m0106",
+      "title_ja": "FIRE BIRD",
+      "title_en": "FIRE BIRD",
+      "aliases": [
+        "FIRE BIRD"
+      ],
+      "artist": "Moona Hoshinova",
+      "artists": [
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 136.34,
+      "jacket_sha256": "2c3b4de1cc2e0119874f103585e8351ffced6bfce244a74ec154d1ca276e015e"
+    },
+    "m0107": {
+      "song_id": "m0107",
+      "title_ja": "Snow halation",
+      "title_en": "Snow halation",
+      "aliases": [
+        "Snow halation"
+      ],
+      "artist": "Ayunda Risu",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 116.59,
+      "jacket_sha256": "2c2e32e167f95a54b4ea6c4a405cb39bd13d944f552101aebdd10f7957f487ac"
+    },
+    "m0108": {
+      "song_id": "m0108",
+      "title_ja": "エイリアンエイリアン",
+      "title_en": "Alien Alien",
+      "aliases": [
+        "エイリアンエイリアン",
+        "Alien Alien"
+      ],
+      "artist": "Airani Iofifteen",
+      "artists": [
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 139.75,
+      "jacket_sha256": "4a9b6b9239b62f917b718b400583545b2f7366379e8b2eb1bcf0c0eac8d75e63"
+    },
+    "m0109": {
+      "song_id": "m0109",
+      "title_ja": "DEAD BEATS",
+      "title_en": "DEAD BEATS",
+      "aliases": [
+        "DEAD BEATS"
+      ],
+      "artist": "Mori Calliope",
+      "artists": [
+        "Mori Calliope",
+        "森カリオペ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 120.07,
+      "jacket_sha256": "176ad573630ec0d15fd9a7bb5444ffdd1ada99ea0e24fe974c486dad88e3ec39"
+    },
+    "m0111": {
+      "song_id": "m0111",
+      "title_ja": "ヴァンパイア",
+      "title_en": "The Vampire",
+      "aliases": [
+        "ヴァンパイア",
+        "The Vampire"
+      ],
+      "artist": "Takanashi Kiara",
+      "artists": [
+        "Takanashi Kiara",
+        "小鳥遊キアラ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 121.52,
+      "jacket_sha256": "11c66a16643846337631edf88b3450e58e715ad9db1fa494ba4db55c548d809d"
+    },
+    "m0112": {
+      "song_id": "m0112",
+      "title_ja": "ないない",
+      "title_en": "NAI NAI",
+      "aliases": [
+        "ないない",
+        "NAI NAI"
+      ],
+      "artist": "Ninomae Ina'nis",
+      "artists": [
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 132.07,
+      "jacket_sha256": "6fba0e9625bc0cb2df71a823c40888a6ff8ce334da43bd302bdb20c02bc4d7bc"
+    },
+    "m0114": {
+      "song_id": "m0114",
+      "title_ja": "狂乱 Hey Kids!!",
+      "title_en": "Kyouran Hey Kids!!",
+      "aliases": [
+        "狂乱 Hey Kids!!",
+        "Kyouran Hey Kids!!"
+      ],
+      "artist": "Kureiji Ollie",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 131.88,
+      "jacket_sha256": "ccb1ceca16f91c8dcf363ce16d7b58b7ee612146da685a57c7511303cac3e8a2"
+    },
+    "m0115": {
+      "song_id": "m0115",
+      "title_ja": "マーシャル・マキシマイザー",
+      "title_en": "Marshall Maximizer",
+      "aliases": [
+        "マーシャル・マキシマイザー",
+        "Marshall Maximizer"
+      ],
+      "artist": "Anya Melfissa",
+      "artists": [
+        "Anya Melfissa",
+        "アーニャ・メルフィッサ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 121.32,
+      "jacket_sha256": "2ae7c5edc9bb45f9e6aa90ff52b7a1b99c00c678379178f2953d44c2c1c4cb3f"
+    },
+    "m0116": {
+      "song_id": "m0116",
+      "title_ja": "うっせぇわ",
+      "title_en": "Usseewa",
+      "aliases": [
+        "うっせぇわ",
+        "Usseewa"
+      ],
+      "artist": "Pavolia Reine",
+      "artists": [
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 134.88,
+      "jacket_sha256": "a7a9b5069ec26795500ade499d9da1a7c5a8e3105eee4ea3b78584743ad2481e"
+    },
+    "m0117": {
+      "song_id": "m0117",
+      "title_ja": "アイドル",
+      "title_en": "IDOL",
+      "aliases": [
+        "アイドル",
+        "IDOL"
+      ],
+      "artist": "IRyS",
+      "artists": [
+        "IRyS"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 126.58,
+      "jacket_sha256": "7da17480c0b1d072817019172ab57b16b526212c385e1a7986cfd60336846d58"
+    },
+    "m0120": {
+      "song_id": "m0120",
+      "title_ja": "マフィア",
+      "title_en": "Mafia",
+      "aliases": [
+        "マフィア",
+        "Mafia"
+      ],
+      "artist": "Ouro Kronii",
+      "artists": [
+        "Ouro Kronii",
+        "オーロ・クロニー"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 134.93,
+      "jacket_sha256": "2e3cb9b54b88caa8cc3264d037d36db6503063a01a14e527fa6ec4eaf68264fe"
+    },
+    "m0121": {
+      "song_id": "m0121",
+      "title_ja": "PSYCHO",
+      "title_en": "PSYCHO",
+      "aliases": [
+        "PSYCHO"
+      ],
+      "artist": "Hakos Baelz",
+      "artists": [
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 95.3,
+      "jacket_sha256": "241e74843ccbcb65e43668318505cd32eed385db7c0d6969d9c0de215115157f"
+    },
+    "m0122": {
+      "song_id": "m0122",
+      "title_ja": "可愛くてごめん",
+      "title_en": "KAWAIKUTE GOMEN",
+      "aliases": [
+        "可愛くてごめん",
+        "KAWAIKUTE GOMEN"
+      ],
+      "artist": "Vestia Zeta",
+      "artists": [
+        "Vestia Zeta",
+        "ベスティア・ゼータ"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 124.56,
+      "jacket_sha256": "0115d9d2b9ac6a7e8332d961713370f5e80acf3d56f4921738b65ac1c31c5248"
+    },
+    "m0123": {
+      "song_id": "m0123",
+      "title_ja": "brave heart",
+      "title_en": "Brave Heart",
+      "aliases": [
+        "brave heart",
+        "Brave Heart"
+      ],
+      "artist": "Kaela Kovalskia",
+      "artists": [
+        "Kaela Kovalskia",
+        "カエラ・コヴァルスキア"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 109.92,
+      "jacket_sha256": "f4f41f05aef10bd3b3cc30a7c0e2fddbee995dcdc46f291afa20d33031791126"
+    },
+    "m0124": {
+      "song_id": "m0124",
+      "title_ja": "Overdose",
+      "title_en": "Overdose",
+      "aliases": [
+        "Overdose"
+      ],
+      "artist": "Kobo Kanaeru",
+      "artists": [
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 128.18,
+      "jacket_sha256": "c7a4c3e9dd8ed39768ec1ab6d93f20ffd948a37798dccf37fc27f44b5e367893"
+    },
+    "m0127": {
+      "song_id": "m0127",
+      "title_ja": "強風オールバック",
+      "title_en": "Kyoufuu All Back",
+      "aliases": [
+        "強風オールバック",
+        "Kyoufuu All Back"
+      ],
+      "artist": "Shiori Novella",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 135.17,
+      "jacket_sha256": "dc59654cb0a2e56953d770c028c07ec18859fcab49b6c0d2e829ac14643e47d4"
+    },
+    "m0128": {
+      "song_id": "m0128",
+      "title_ja": "鏡面の波",
+      "title_en": "The Mirror’s Ripples",
+      "aliases": [
+        "鏡面の波",
+        "The Mirror’s Ripples",
+        "The Mirror's Ripples"
+      ],
+      "artist": "Koseki Bijou",
+      "artists": [
+        "Koseki Bijou",
+        "古石ビジュー"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 109.79,
+      "jacket_sha256": "78a5f94553ef7ae2ef0275b773dfa9e8e4aeec0d2449fbf2c4851b249681b0a0"
+    },
+    "m0129": {
+      "song_id": "m0129",
+      "title_ja": "雪の華",
+      "title_en": "YUKINO HANA",
+      "aliases": [
+        "雪の華",
+        "YUKINO HANA"
+      ],
+      "artist": "Nerissa Ravencroft",
+      "artists": [
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 128.4,
+      "jacket_sha256": "ad1a61aadf184b931dac08f375d227cecc85b711065f7afc9bb43f2df2b780fc"
+    },
+    "m0131": {
+      "song_id": "m0131",
+      "title_ja": "奏（かなで）",
+      "title_en": "KANADE",
+      "aliases": [
+        "奏（かなで）",
+        "KANADE"
+      ],
+      "artist": "音乃瀨奏",
+      "artists": [
+        "音乃瀨奏",
+        "Otonose Kanade",
+        "音乃瀬奏"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 166.46,
+      "jacket_sha256": "d0938101e9ae72700183094f7c59747fbac2923e2d1eb89b29dfbbfe97087c48"
+    },
+    "m0133": {
+      "song_id": "m0133",
+      "title_ja": "ピ ピカソ",
+      "title_en": "PI PIKASO",
+      "aliases": [
+        "ピ ピカソ",
+        "PI PIKASO"
+      ],
+      "artist": "儒烏風亭螺鈿",
+      "artists": [
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 144.33,
+      "jacket_sha256": "2a40503a9808893c25eb112576034d5abdfe4b860da6647b364b7cd8fe7a57a1"
+    },
+    "m0134": {
+      "song_id": "m0134",
+      "title_ja": "ツッパリHigh School Rock'n Roll(登校編)",
+      "title_en": "Tsuppari High School Rock'n Roll (Toukou-hen)",
+      "aliases": [
+        "ツッパリHigh School Rock'n Roll(登校編)",
+        "Tsuppari High School Rock'n Roll (Toukou-hen)"
+      ],
+      "artist": "轟一",
+      "artists": [
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 132.57,
+      "jacket_sha256": "13972d0ee21fb3355ef35097da2a66f8eab6b0b0d361d155b23ba39ecb84bd19"
+    },
+    "m0135": {
+      "song_id": "m0135",
+      "title_ja": "Capture the Moment",
+      "title_en": "Capture the Moment",
+      "aliases": [
+        "Capture the Moment"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 117.96,
+      "jacket_sha256": "8ab26713335fa5c0b40c05585e199a4743ee7940927c5b06ff51ebccbcd83f40"
+    },
+    "m0136": {
+      "song_id": "m0136",
+      "title_ja": "Color Rise Harmony",
+      "title_en": "Color Rise Harmony",
+      "aliases": [
+        "Color Rise Harmony"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 159.84,
+      "jacket_sha256": "0a460551926ed78fda42b7c0996e00ead7d8b90842012e407d259539450b20ed"
+    },
+    "m0137": {
+      "song_id": "m0137",
+      "title_ja": "Ridin' on Dreams",
+      "title_en": "Ridin' on Dreams",
+      "aliases": [
+        "Ridin' on Dreams"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 159.74,
+      "jacket_sha256": "6926dfebd7db3574fb9fba793f5fef942fe9dc67f18a7ea5b143bea6b059fea2"
+    },
+    "m0138": {
+      "song_id": "m0138",
+      "title_ja": "DAI DAI DAI ファンタジスタ",
+      "title_en": "DAI DAI DAI Fantasista",
+      "aliases": [
+        "DAI DAI DAI ファンタジスタ",
+        "DAI DAI DAI Fantasista"
+      ],
+      "artist": "櫻巫女",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 120.89,
+      "jacket_sha256": "31a195902d5894bc8dbc641ea7f17381dfa3fbfab9ead99294fc053377c0ff43"
+    },
+    "m0139": {
+      "song_id": "m0139",
+      "title_ja": "Myth or Treat",
+      "title_en": "Myth or Treat",
+      "aliases": [
+        "Myth or Treat"
+      ],
+      "artist": "Mori Calliope / Takanashi Kiara +1",
+      "artists": [
+        "Mori Calliope",
+        "森カリオペ",
+        "Takanashi Kiara",
+        "小鳥遊キアラ",
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 124.11,
+      "jacket_sha256": "d1e8ecffcad55d77788153fb8e0b53d6aa323f4eb2a61e0325bf254cf9542d44"
+    },
+    "m0140": {
+      "song_id": "m0140",
+      "title_ja": "守護ってルーナイト",
+      "title_en": "Escort me! Luknight",
+      "aliases": [
+        "守護ってルーナイト",
+        "Escort me! Luknight"
+      ],
+      "artist": "姬森璐娜",
+      "artists": [
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 111.24,
+      "jacket_sha256": "db665623d7a400861bd14b96d87abff852fa28c717557eaf54267494a594a674"
+    },
+    "m0141": {
+      "song_id": "m0141",
+      "title_ja": "刹那ティックコード",
+      "title_en": "Setsunatick Code",
+      "aliases": [
+        "刹那ティックコード",
+        "Setsunatick Code"
+      ],
+      "artist": "時乃空 / AZKi",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら",
+        "AZKi"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 105.61,
+      "jacket_sha256": "6511a9c9c48cf14de786e75445f79b40db461c3f4dd7be648de6a614f8ebb4bc"
+    },
+    "m0142": {
+      "song_id": "m0142",
+      "title_ja": "Suspect",
+      "title_en": "Suspect",
+      "aliases": [
+        "Suspect"
+      ],
+      "artist": "蘿蔔子 / 亞綺．羅森塔爾 +1",
+      "artists": [
+        "蘿蔔子",
+        "Robocosan",
+        "ロボ子さん",
+        "亞綺．羅森塔爾",
+        "Aki Rosenthal",
+        "アキ・ローゼンタール",
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ"
+      ],
+      "generations": [
+        "0期生",
+        "1期生",
+        "2期生"
+      ],
+      "audio_duration_s": 117.26,
+      "jacket_sha256": "6ea94066d15e202a86ee4c585e33e5f2f846e09946549181efd4c5cedda8331f"
+    },
+    "m0144": {
+      "song_id": "m0144",
+      "title_ja": "なかま歌",
+      "title_en": "NAKAMAKA",
+      "aliases": [
+        "なかま歌",
+        "NAKAMAKA"
+      ],
+      "artist": "櫻巫女 / 星街彗星 +3",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ",
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい",
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア",
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル",
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "0期生",
+        "3期生",
+        "5期生"
+      ],
+      "audio_duration_s": 131.76,
+      "jacket_sha256": "58fbd9249216dee7b6b28bf3e48c8fcfa0c2f50b1fadfb43e5964c6e0a4bc6b8"
+    },
+    "m0145": {
+      "song_id": "m0145",
+      "title_ja": "Wicked feat. Mori Calliope",
+      "title_en": "Wicked feat. Mori Calliope",
+      "aliases": [
+        "Wicked feat. Mori Calliope"
+      ],
+      "artist": "星街彗星 / Mori Calliope",
+      "artists": [
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい",
+        "Mori Calliope",
+        "森カリオペ"
+      ],
+      "generations": [
+        "0期生",
+        "Myth"
+      ],
+      "audio_duration_s": 124.71,
+      "jacket_sha256": "1aaedab9437ff38bdf68938381b7708b1dde94b9f42ad139e6a975bf60cea955"
+    },
+    "m0146": {
+      "song_id": "m0146",
+      "title_ja": "おにけもだんす",
+      "title_en": "ONIKEMODANCE",
+      "aliases": [
+        "おにけもだんす",
+        "ONIKEMODANCE"
+      ],
+      "artist": "白上吹雪 / 百鬼綾目 +1",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ",
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ",
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS",
+        "2期生"
+      ],
+      "audio_duration_s": 146.26,
+      "jacket_sha256": "f97e2884fa6e84bfe1d372259d8fe63bfb05469c069b9bb6a7ad383c5dee253d"
+    },
+    "m0147": {
+      "song_id": "m0147",
+      "title_ja": "地獄で会おうぜ！ スバちょこるなたん",
+      "title_en": "zigokudeaouze!subachocolunatan",
+      "aliases": [
+        "地獄で会おうぜ！ スバちょこるなたん",
+        "zigokudeaouze!subachocolunatan"
+      ],
+      "artist": "癒月巧可 / 大空昴 +2",
+      "artists": [
+        "癒月巧可",
+        "Yuzuki Choco",
+        "癒月ちょこ",
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル",
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ",
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "2期生",
+        "4期生",
+        "5期生"
+      ],
+      "audio_duration_s": 144.69,
+      "jacket_sha256": "cef84ec3345319e15590768635223cb69e1d6324bbddde4dd5af2f5e34aa2715"
+    },
+    "m0148": {
+      "song_id": "m0148",
+      "title_ja": "ORANGE PARADE feat.戌神ころね",
+      "title_en": "ORANGE PARADE feat. Inugami Korone",
+      "aliases": [
+        "ORANGE PARADE feat.戌神ころね",
+        "ORANGE PARADE feat. Inugami Korone"
+      ],
+      "artist": "貓又小粥 / 戌神沁音",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ",
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 123.9,
+      "jacket_sha256": "1e1b9c7cf364bd93e1c027154c9f33eff8c2f3e357f95e16f6407dafef19bc7d"
+    },
+    "m0149": {
+      "song_id": "m0149",
+      "title_ja": "I I I",
+      "title_en": "I I I",
+      "aliases": [
+        "I I I"
+      ],
+      "artist": "寶鐘瑪琳 / Kobo Kanaeru",
+      "artists": [
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン",
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "3期生",
+        "ID3期生"
+      ],
+      "audio_duration_s": 146.94,
+      "jacket_sha256": "8776e9e99836f02eef8f602600ce7b4a66c7448a539483d5e5c232085d3e215a"
+    },
+    "m0150": {
+      "song_id": "m0150",
+      "title_ja": "ししわたクッキング feat.獅白ぼたん",
+      "title_en": "Shishi Wata Cooking feat. Shishiro Botan",
+      "aliases": [
+        "ししわたクッキング feat.獅白ぼたん",
+        "Shishi Wata Cooking feat. Shishiro Botan"
+      ],
+      "artist": "角卷綿芽 / 獅白牡丹",
+      "artists": [
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため",
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "4期生",
+        "5期生"
+      ],
+      "audio_duration_s": 119.28,
+      "jacket_sha256": "5906a549c3479e41d9f5006f7ecc3eb0f5f1c3b9b6221917fb9e5c67a30b9b27"
+    },
+    "m0153": {
+      "song_id": "m0153",
+      "title_ja": "Secret Garden",
+      "title_en": "Secret Garden",
+      "aliases": [
+        "Secret Garden"
+      ],
+      "artist": "亞綺．羅森塔爾 / 赤井心 +2",
+      "artists": [
+        "亞綺．羅森塔爾",
+        "Aki Rosenthal",
+        "アキ・ローゼンタール",
+        "赤井心",
+        "Akai Haato",
+        "赤井はあと",
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ",
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 138.06,
+      "jacket_sha256": "e79faae53b1a210f683fe3cf511bc2e1108f7c0e39e90704b819c128246261b6"
+    },
+    "m0154": {
+      "song_id": "m0154",
+      "title_ja": "BLUE CLAPPER",
+      "title_en": "BLUE CLAPPER",
+      "aliases": [
+        "BLUE CLAPPER"
+      ],
+      "artist": "雪花菈米 / 桃鈴音音 +2",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ",
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね",
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん",
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 128.34,
+      "jacket_sha256": "f5a1219acab1fee2e108e789ad3850d409f1ab8fbd1712cb85508a9ba749d529"
+    },
+    "m0155": {
+      "song_id": "m0155",
+      "title_ja": "常夜リペイント",
+      "title_en": "Jouya Repaint",
+      "aliases": [
+        "常夜リペイント",
+        "Jouya Repaint"
+      ],
+      "artist": "拉普拉斯．暗黑 / 鷹嶺琉依 +2",
+      "artists": [
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス",
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ",
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより",
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 117.02,
+      "jacket_sha256": "62ed0683b9b40fe5c924ae57a1e4bf6ec52fba99e60097ea376c65a8616ab757"
+    },
+    "m0156": {
+      "song_id": "m0156",
+      "title_ja": "ブライダルドリーム",
+      "title_en": "Bridal Dream",
+      "aliases": [
+        "ブライダルドリーム",
+        "Bridal Dream"
+      ],
+      "artist": "兔田佩克拉 / 寶鐘瑪琳",
+      "artists": [
+        "兔田佩克拉",
+        "Usada Pekora",
+        "兎田ぺこら",
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 126.33,
+      "jacket_sha256": "7fa5d1a92d4d4d32e0dc5fa112152e6442ffdb0261500d8505f3558ab0c4b22b"
+    },
+    "m0157": {
+      "song_id": "m0157",
+      "title_ja": "Our Promise",
+      "title_en": "Our Promise",
+      "aliases": [
+        "Our Promise"
+      ],
+      "artist": "IRyS / Ouro Kronii +1",
+      "artists": [
+        "IRyS",
+        "Ouro Kronii",
+        "オーロ・クロニー",
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 132.81,
+      "jacket_sha256": "82e97cb888a295cba389db2f7c4c4c9a905b3efd80fea20f96c1d766a9d11ca8"
+    },
+    "m0158": {
+      "song_id": "m0158",
+      "title_ja": "Rebellion",
+      "title_en": "Rebellion",
+      "aliases": [
+        "Rebellion"
+      ],
+      "artist": "Shiori Novella / Koseki Bijou +3",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ",
+        "Koseki Bijou",
+        "古石ビジュー",
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト",
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 113.74,
+      "jacket_sha256": "a8cb74dd385f0f11bf75fad790ce40618cc41972d63b4d5bbc5652377ddde7e7"
+    },
+    "m0159": {
+      "song_id": "m0159",
+      "title_ja": "HI-15",
+      "title_en": "HI-15",
+      "aliases": [
+        "HI-15"
+      ],
+      "artist": "Ayunda Risu / Moona Hoshinova +1",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス",
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ",
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 113.21,
+      "jacket_sha256": "23bf2be26f965090242222bb17e4d63b00cf24ce1231b98ab027a183c49d9c35"
+    },
+    "m0160": {
+      "song_id": "m0160",
+      "title_ja": "Slap by Step",
+      "title_en": "Slap by Step",
+      "aliases": [
+        "Slap by Step"
+      ],
+      "artist": "Kureiji Ollie / Anya Melfissa +1",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー",
+        "Anya Melfissa",
+        "アーニャ・メルフィッサ",
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 129.38,
+      "jacket_sha256": "dc3db7ee1d497e883a326c428e010cba3de072bee98255e902ed2ad706a8ba8c"
+    },
+    "m0161": {
+      "song_id": "m0161",
+      "title_ja": "save our hearts",
+      "title_en": "save our hearts",
+      "aliases": [
+        "save our hearts"
+      ],
+      "artist": "Vestia Zeta / Kaela Kovalskia +1",
+      "artists": [
+        "Vestia Zeta",
+        "ベスティア・ゼータ",
+        "Kaela Kovalskia",
+        "カエラ・コヴァルスキア",
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 136.7,
+      "jacket_sha256": "6f0689b93fa75035a67ea466009531379256121eb58820d07dd9541abf5036ca"
+    },
+    "m0162": {
+      "song_id": "m0162",
+      "title_ja": "瞬間ハートビート",
+      "title_en": "Shunkan Heartbeat",
+      "aliases": [
+        "瞬間ハートビート",
+        "Shunkan Heartbeat"
+      ],
+      "artist": "音乃瀨奏 / 一條莉莉華 +2",
+      "artists": [
+        "音乃瀨奏",
+        "Otonose Kanade",
+        "音乃瀬奏",
+        "一條莉莉華",
+        "Ichijou Ririka",
+        "一条莉々華",
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん",
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 131.13,
+      "jacket_sha256": "31a9bd4d0ebe047459f328afa1b6eba381f56d61327bf1314cdc9c7e53706906"
+    },
+    "m0163": {
+      "song_id": "m0163",
+      "title_ja": "回レ！雪月花",
+      "title_en": "Maware! Setsugetsuka",
+      "aliases": [
+        "回レ！雪月花",
+        "Maware! Setsugetsuka"
+      ],
+      "artist": "白上吹雪 / AZKi +1",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ",
+        "AZKi",
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS",
+        "0期生",
+        "3期生"
+      ],
+      "audio_duration_s": 141.82,
+      "jacket_sha256": "dd9195cd2f3be3e44a50fd276af9232d34c1e09d1b83f318e9a2be669dd0d98c"
+    },
+    "m0164": {
+      "song_id": "m0164",
+      "title_ja": "デビルじゃないもん",
+      "title_en": "(Not) A Devil",
+      "aliases": [
+        "デビルじゃないもん",
+        "(Not) A Devil"
+      ],
+      "artist": "AZKi / 風真伊呂波",
+      "artists": [
+        "AZKi",
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "0期生",
+        "holoX"
+      ],
+      "audio_duration_s": 132.55,
+      "jacket_sha256": "29a25356f08cbbe48945ed45a611197a195e84120b124c746ec75f065880679c"
+    },
+    "m0165": {
+      "song_id": "m0165",
+      "title_ja": "ハオ",
+      "title_en": "HAO",
+      "aliases": [
+        "ハオ",
+        "HAO"
+      ],
+      "artist": "角卷綿芽 / Pavolia Reine",
+      "artists": [
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため",
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "4期生",
+        "ID2期生"
+      ],
+      "audio_duration_s": 126.88,
+      "jacket_sha256": "1ce945c228af38c037d91717056fde156292d1e6e45ca7e8a009900c52730c78"
+    },
+    "m0166": {
+      "song_id": "m0166",
+      "title_ja": "わたしの一番かわいいところ",
+      "title_en": "Watashi no Ichiban Kawaiitokoro",
+      "aliases": [
+        "わたしの一番かわいいところ",
+        "Watashi no Ichiban Kawaiitokoro"
+      ],
+      "artist": "櫻巫女 / 姬森璐娜 +3",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ",
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ",
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン",
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "0期生",
+        "4期生",
+        "ID1期生",
+        "Advent"
+      ],
+      "audio_duration_s": 146.3,
+      "jacket_sha256": "24bed9c203fffb312763a837eadc891ccc52373b721ad8bf4aab1a173f40de51"
+    },
+    "m0167": {
+      "song_id": "m0167",
+      "title_ja": "メギツネ",
+      "title_en": "Megitsune",
+      "aliases": [
+        "メギツネ",
+        "Megitsune"
+      ],
+      "artist": "Shiori Novella / Koseki Bijou +3",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ",
+        "Koseki Bijou",
+        "古石ビジュー",
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト",
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 135.29,
+      "jacket_sha256": "5195515ac59aa162f0197c4bd31dfa19076ae2a69632e496641a03c40125a235"
+    },
+    "m0168": {
+      "song_id": "m0168",
+      "title_ja": "ヒャダインのじょーじょーゆーじょー",
+      "title_en": "Hyadain no Jojo Yujo",
+      "aliases": [
+        "ヒャダインのじょーじょーゆーじょー",
+        "Hyadain no Jojo Yujo"
+      ],
+      "artist": "貓又小粥 / 戌神沁音",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ",
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 133.28,
+      "jacket_sha256": "1d1e26158243dcb6a8a87ea90084b50f470b603e83352073c67e143cd31bd353"
+    },
+    "m0171": {
+      "song_id": "m0171",
+      "title_ja": "また傷に触れる",
+      "title_en": "Touch the hurt again",
+      "aliases": [
+        "また傷に触れる",
+        "Touch the hurt again"
+      ],
+      "artist": "不知火芙蕾雅 / 常闇永遠 +1",
+      "artists": [
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア",
+        "常闇永遠",
+        "Tokoyami Towa",
+        "常闇トワ",
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "3期生",
+        "4期生",
+        "5期生"
+      ],
+      "audio_duration_s": 114.6,
+      "jacket_sha256": "2ad2e404954650d7f604db1775cf65720f9e22c4fcb0ec6f6f839ec68f821c74"
+    },
+    "m0176": {
+      "song_id": "m0176",
+      "title_ja": "青く在れ",
+      "title_en": "Stay Blue",
+      "aliases": [
+        "青く在れ",
+        "Stay Blue"
+      ],
+      "artist": "不知火芙蕾雅 / IRyS",
+      "artists": [
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア",
+        "IRyS"
+      ],
+      "generations": [
+        "3期生",
+        "Promise"
+      ],
+      "audio_duration_s": 125.38,
+      "jacket_sha256": "5d785c05a6835b3382e1f89dbddb897a19abe80630cc43e33d9ff9cb4da12acd"
+    },
+    "m0177": {
+      "song_id": "m0177",
+      "title_ja": "みっころね×しょうたいむ!!",
+      "title_en": "Mikkorone×Showtime!!",
+      "aliases": [
+        "みっころね×しょうたいむ!!",
+        "Mikkorone×Showtime!!"
+      ],
+      "artist": "櫻巫女 / 戌神沁音",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ",
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "0期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 126.72,
+      "jacket_sha256": "310a7d3d6885cde2a7fac39645ab58f98221438c3f2467dd76f868537d364c1c"
+    },
+    "m0179": {
+      "song_id": "m0179",
+      "title_ja": "dahlah.",
+      "title_en": "dahlah.",
+      "aliases": [
+        "dahlah."
+      ],
+      "artist": "Kaela Kovalskia",
+      "artists": [
+        "Kaela Kovalskia",
+        "カエラ・コヴァルスキア"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 135.18,
+      "jacket_sha256": "cd30ea2c72d028e194dd622f6f474dc5d23a49c865658e8fc9f27f7ddb2c2047"
+    },
+    "m0180": {
+      "song_id": "m0180",
+      "title_ja": "グッバイ宣言",
+      "title_en": "Goodbye Declaration",
+      "aliases": [
+        "グッバイ宣言",
+        "Goodbye Declaration"
+      ],
+      "artist": "百鬼綾目",
+      "artists": [
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 127.11,
+      "jacket_sha256": "7c462fc757e06f0c3e9090837f9f440a7a39bdfc8368ff6f916bc59858f587a6"
+    },
+    "m0181": {
+      "song_id": "m0181",
+      "title_ja": "ふわふわ時間",
+      "title_en": "FUWAFUWA TIME",
+      "aliases": [
+        "ふわふわ時間",
+        "FUWAFUWA TIME"
+      ],
+      "artist": "姬森璐娜",
+      "artists": [
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 130.74,
+      "jacket_sha256": "d45932d0998754315f1515b041ed1b22f3fc6ad3467c61aef81e462d07a77e56"
+    },
+    "m0182": {
+      "song_id": "m0182",
+      "title_ja": "Los! Los! Los!",
+      "title_en": "Los! Los! Los!",
+      "aliases": [
+        "Los! Los! Los!"
+      ],
+      "artist": "Hakos Baelz",
+      "artists": [
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 134.06,
+      "jacket_sha256": "0de49109e5bf9c3ffbd2fb88227991f56777a0caec5af04d451429510e7f4ab9"
+    },
+    "m0183": {
+      "song_id": "m0183",
+      "title_ja": "Carbonated Love",
+      "title_en": "Carbonated Love",
+      "aliases": [
+        "Carbonated Love"
+      ],
+      "artist": "IRyS",
+      "artists": [
+        "IRyS"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 118.52,
+      "jacket_sha256": "131913753f300217bf281b8a1a6f75cd446e7c6aed0aa30641f85dc222f0d69f"
+    },
+    "m0184": {
+      "song_id": "m0184",
+      "title_ja": "SUPERNOVA",
+      "title_en": "SUPERNOVA",
+      "aliases": [
+        "SUPERNOVA"
+      ],
+      "artist": "白上吹雪",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 118.1,
+      "jacket_sha256": "14251ae92c0348aa8aaa0b5aadf3100b678d8af0021ff8640f83ce042e13ede5"
+    },
+    "m0185": {
+      "song_id": "m0185",
+      "title_ja": "興味ないよ",
+      "title_en": "Not Interested",
+      "aliases": [
+        "興味ないよ",
+        "Not Interested"
+      ],
+      "artist": "拉普拉斯．暗黑",
+      "artists": [
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 129.1,
+      "jacket_sha256": "7427a3c6494fa3832276100fda35b9dfc717f7933b8222b6a4e3d1dee1ff0061"
+    },
+    "m0186": {
+      "song_id": "m0186",
+      "title_ja": "寝起きヤシの木",
+      "title_en": "Waking Yashinoki",
+      "aliases": [
+        "寝起きヤシの木",
+        "Waking Yashinoki"
+      ],
+      "artist": "白銀諾艾爾",
+      "artists": [
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 116.32,
+      "jacket_sha256": "421b2a379fa472ebcd02e149ca66a8d1d086bea75cdacab9a2a1403f7cf07738"
+    },
+    "m0187": {
+      "song_id": "m0187",
+      "title_ja": "チェリーポップ",
+      "title_en": "Cherry Pop",
+      "aliases": [
+        "チェリーポップ",
+        "Cherry Pop"
+      ],
+      "artist": "一條莉莉華",
+      "artists": [
+        "一條莉莉華",
+        "Ichijou Ririka",
+        "一条莉々華"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 142.58,
+      "jacket_sha256": "6301fc9a1d811a9896e4a71c73fc7f620091665442fe6c5794b589f8babe128b"
+    },
+    "m0188": {
+      "song_id": "m0188",
+      "title_ja": "Colorful Universe",
+      "title_en": "Colorful Universe",
+      "aliases": [
+        "Colorful Universe"
+      ],
+      "artist": "大神澪",
+      "artists": [
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 120.06,
+      "jacket_sha256": "2c632dc5bce57ccddd3472f5048d7f96dda1bae2ff2cb3df196df931c5376303"
+    },
+    "m0189": {
+      "song_id": "m0189",
+      "title_ja": "いのち(2024 ver.)",
+      "title_en": "Inochi(2024 ver.)",
+      "aliases": [
+        "いのち(2024 ver.)",
+        "Inochi(2024 ver.)"
+      ],
+      "artist": "AZKi",
+      "artists": [
+        "AZKi"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 109.51,
+      "jacket_sha256": "96f4364b20ec50ce7670a20ecd03d8504a64a9b50413e281524454c011612aca"
+    },
+    "m0190": {
+      "song_id": "m0190",
+      "title_ja": "感触",
+      "title_en": "sensation -KANSHOKU-",
+      "aliases": [
+        "感触",
+        "sensation -KANSHOKU-"
+      ],
+      "artist": "赤井心",
+      "artists": [
+        "赤井心",
+        "Akai Haato",
+        "赤井はあと"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 144.98,
+      "jacket_sha256": "07fa7e6086812555386a43f8354f9cfab78f99e4ec7173e403cd1ac290ec2d0b"
+    },
+    "m0191": {
+      "song_id": "m0191",
+      "title_ja": "キュートなカノジョ",
+      "title_en": "Cute Na Kanojo",
+      "aliases": [
+        "キュートなカノジョ",
+        "Cute Na Kanojo"
+      ],
+      "artist": "Fuwawa Abyssgard / Mococo Abyssgard",
+      "artists": [
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 131.3,
+      "jacket_sha256": "f1cae4efc653b5a9d55edfca01f015771be755cc699f122393cc742892d319f2"
+    },
+    "m0192": {
+      "song_id": "m0192",
+      "title_ja": "Born to be \"BAU\"DOL☆★",
+      "title_en": "Born to be \"BAU\"DOL☆★",
+      "aliases": [
+        "Born to be \"BAU\"DOL☆★"
+      ],
+      "artist": "Fuwawa Abyssgard / Mococo Abyssgard",
+      "artists": [
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 152.83,
+      "jacket_sha256": "b3295b58a1eca33ac490050660b59b0087ebce0ca048fff1a19aa392701b0118"
+    },
+    "m0193": {
+      "song_id": "m0193",
+      "title_ja": "Let Me Be With You",
+      "title_en": "Let Me Be With You",
+      "aliases": [
+        "Let Me Be With You"
+      ],
+      "artist": "Fuwawa Abyssgard / Mococo Abyssgard",
+      "artists": [
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 108.07,
+      "jacket_sha256": "0b8cf214a4c88179a6a4c4afdca69fc5f99a745fdb0fbd788b05288b14e9d7ef"
+    },
+    "m0196": {
+      "song_id": "m0196",
+      "title_ja": "再会",
+      "title_en": "SAIKAI",
+      "aliases": [
+        "再会",
+        "SAIKAI"
+      ],
+      "artist": "星街彗星 / Moona Hoshinova",
+      "artists": [
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい",
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ"
+      ],
+      "generations": [
+        "0期生",
+        "ID1期生"
+      ],
+      "audio_duration_s": 130.73,
+      "jacket_sha256": "1e18f3fb07a10411f8d646c4f9415b083003d88a45414ad8a6fe1982859a3e7a"
+    },
+    "m0197": {
+      "song_id": "m0197",
+      "title_ja": "神のまにまに",
+      "title_en": "KAMINO MANIMANI",
+      "aliases": [
+        "神のまにまに",
+        "KAMINO MANIMANI"
+      ],
+      "artist": "癒月巧可 / 大空昴 +1",
+      "artists": [
+        "癒月巧可",
+        "Yuzuki Choco",
+        "癒月ちょこ",
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル",
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "2期生",
+        "4期生"
+      ],
+      "audio_duration_s": 130.73,
+      "jacket_sha256": "e41e0cc7859dc6bbd209f0167fba39be1b15d5301db5fb90ffdac87e687ee874"
+    },
+    "m0198": {
+      "song_id": "m0198",
+      "title_ja": "い～やい～やい～や",
+      "title_en": "I~ya I~ya I~ya",
+      "aliases": [
+        "い～やい～やい～や",
+        "I~ya I~ya I~ya"
+      ],
+      "artist": "Takanashi Kiara / Ninomae Ina'nis",
+      "artists": [
+        "Takanashi Kiara",
+        "小鳥遊キアラ",
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 143.5,
+      "jacket_sha256": "4572181c5f98dfffd133c092f8f910cd6684ade13235494efe78a1c98fa6886b"
+    },
+    "m0201": {
+      "song_id": "m0201",
+      "title_ja": "選んでくれてありがとう。",
+      "title_en": "Erandekurete Arigatou",
+      "aliases": [
+        "選んでくれてありがとう。",
+        "Erandekurete Arigatou"
+      ],
+      "artist": "IRyS / Hakos Baelz",
+      "artists": [
+        "IRyS",
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 110.35,
+      "jacket_sha256": "215a1ca87b0dcd33e523ff5f5a96d12d6d887291a100d7d6be0ad3aec12b1bc4"
+    },
+    "m0206": {
+      "song_id": "m0206",
+      "title_ja": "恋愛サーキュレーション",
+      "title_en": "Renai Circulation",
+      "aliases": [
+        "恋愛サーキュレーション",
+        "Renai Circulation"
+      ],
+      "artist": "角卷綿芽",
+      "artists": [
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 90.05,
+      "jacket_sha256": "4170a6cbc43a264069744b3f4c8c7a00a722b96d489738d2c0ae72f16f7be31b"
+    },
+    "m0300": {
+      "song_id": "m0300",
+      "title_ja": "夢色ワンダー",
+      "title_en": "yumeiro wonder",
+      "aliases": [
+        "夢色ワンダー",
+        "yumeiro wonder"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 157.49,
+      "jacket_sha256": "d11807c988ef4caf263c71351e60f5edc07a078992bbb4126e490e2d2779b765"
+    },
+    "m0301": {
+      "song_id": "m0301",
+      "title_ja": "ギミギミエンターテイメント",
+      "title_en": "Gimmick Gimmick Entertainment",
+      "aliases": [
+        "ギミギミエンターテイメント",
+        "Gimmick Gimmick Entertainment"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 153.02,
+      "jacket_sha256": "1e5aea4f7dcfea43a533e4130aa41b00536c87e7bbbd8ec6e40691e9fd864731"
+    },
+    "m0302": {
+      "song_id": "m0302",
+      "title_ja": "幽霊船戦",
+      "title_en": "Dead Ma’am’s Chest",
+      "aliases": [
+        "幽霊船戦",
+        "Dead Ma’am’s Chest",
+        "Dead Ma'am's Chest"
+      ],
+      "artist": "寶鐘瑪琳",
+      "artists": [
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 132.05,
+      "jacket_sha256": "a837cc7dcc8b038c1e8ea2d6bbcc4b2694c6d425ed5c8948f6a468db4c4c142c"
+    },
+    "m0303": {
+      "song_id": "m0303",
+      "title_ja": "六兆年と一夜物語",
+      "title_en": "A Tale of Six Trillion Years and a Night",
+      "aliases": [
+        "六兆年と一夜物語",
+        "A Tale of Six Trillion Years and a Night"
+      ],
+      "artist": "時乃空 / AZKi",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら",
+        "AZKi"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 155.81,
+      "jacket_sha256": "86ef54e23b5b5221fe1c5574a753a6188a7ce88b4a1330d1898e328974274315"
+    },
+    "m0304": {
+      "song_id": "m0304",
+      "title_ja": "LET'S JUST CRASH",
+      "title_en": "LET'S JUST CRASH",
+      "aliases": [
+        "LET'S JUST CRASH"
+      ],
+      "artist": "Mori Calliope",
+      "artists": [
+        "Mori Calliope",
+        "森カリオペ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 112.27,
+      "jacket_sha256": "7af5e0744d2b2bc5bc1e47bb9ff7400a15d429fb61f807dfdde3b26aaf2aa6e3"
+    },
+    "m0306": {
+      "song_id": "m0306",
+      "title_ja": "1:15 AM",
+      "title_en": "1:15 AM",
+      "aliases": [
+        "1:15 AM"
+      ],
+      "artist": "Ayunda Risu",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 147.84,
+      "jacket_sha256": "9a7d3342400f0ce6fe11352b716d71e1830d177e541bf92914dbba9f1a2b5d9b"
+    },
+    "m0307": {
+      "song_id": "m0307",
+      "title_ja": "オレンジ",
+      "title_en": "Orange",
+      "aliases": [
+        "オレンジ",
+        "Orange"
+      ],
+      "artist": "桃鈴音音 / Takanashi Kiara",
+      "artists": [
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね",
+        "Takanashi Kiara",
+        "小鳥遊キアラ"
+      ],
+      "generations": [
+        "5期生",
+        "Myth"
+      ],
+      "audio_duration_s": 133.78,
+      "jacket_sha256": "dc73c10011ef86201d283321b1537f715363c35a18682f4779b1a48b5fb0f2bb"
+    },
+    "m0308": {
+      "song_id": "m0308",
+      "title_ja": "UFO",
+      "title_en": "UFO",
+      "aliases": [
+        "UFO"
+      ],
+      "artist": "儒烏風亭螺鈿 / 轟一",
+      "artists": [
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん",
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 104.71,
+      "jacket_sha256": "1ef6606addf7d8a8bec88fd0af8f258178554d8ea6694b47b5165cad45e8610d"
+    },
+    "m0309": {
+      "song_id": "m0309",
+      "title_ja": "爆夏!!トロピカバケーション",
+      "title_en": "Boom! Boom! Tropica Vacation",
+      "aliases": [
+        "爆夏!!トロピカバケーション",
+        "Boom! Boom! Tropica Vacation"
+      ],
+      "artist": "大空昴 / 不知火芙蕾雅 +3",
+      "artists": [
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル",
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア",
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル",
+        "角卷綿芽",
+        "Tsunomaki Watame",
+        "角巻わため",
+        "音乃瀨奏",
+        "Otonose Kanade",
+        "音乃瀬奏"
+      ],
+      "generations": [
+        "2期生",
+        "3期生",
+        "4期生",
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 136.27,
+      "jacket_sha256": "924ebfa8f2a79a597a712c48275c1658a930a8a1d4ec4f88834d61eed657dbe9"
+    },
+    "m0310": {
+      "song_id": "m0310",
+      "title_ja": "ホットダック！",
+      "title_en": "HOT DUCK!",
+      "aliases": [
+        "ホットダック！",
+        "HOT DUCK!"
+      ],
+      "artist": "大空昴",
+      "artists": [
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 136.56,
+      "jacket_sha256": "a903028a62c7d96e916fcf28d713be3ed16ea2ce79d031071fc6f5f5bf696f07"
+    },
+    "m0311": {
+      "song_id": "m0311",
+      "title_ja": "ほめのび",
+      "title_en": "Homenobi",
+      "aliases": [
+        "ほめのび",
+        "Homenobi"
+      ],
+      "artist": "白銀諾艾爾",
+      "artists": [
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 146.86,
+      "jacket_sha256": "3055289975e2724c93f1792b897db5d642adac66ed07165c0ca8ab83529c0ff5"
+    },
+    "m0312": {
+      "song_id": "m0312",
+      "title_ja": "UNDEAD",
+      "title_en": "UNDEAD",
+      "aliases": [
+        "UNDEAD"
+      ],
+      "artist": "不知火芙蕾雅",
+      "artists": [
+        "不知火芙蕾雅",
+        "Shiranui Flare",
+        "不知火フレア"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 104.23,
+      "jacket_sha256": "6b5548334817ceaef0bd8cf4d8454ca2c29e70195b87694202ee6bcf9a60c1ef"
+    },
+    "m0317": {
+      "song_id": "m0317",
+      "title_ja": "気分上々↑↑",
+      "title_en": "Kibun Joujou↑↑",
+      "aliases": [
+        "気分上々↑↑",
+        "Kibun Joujou↑↑"
+      ],
+      "artist": "Kureiji Ollie / Anya Melfissa +1",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー",
+        "Anya Melfissa",
+        "アーニャ・メルフィッサ",
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 138.29,
+      "jacket_sha256": "87cfc24a4c923b1d0712f0a666a25e06b2b67816573a6bf917f839796df54c25"
+    },
+    "m0318": {
+      "song_id": "m0318",
+      "title_ja": "夏宿り",
+      "title_en": "Natsuyadori",
+      "aliases": [
+        "夏宿り",
+        "Natsuyadori"
+      ],
+      "artist": "大神澪",
+      "artists": [
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 114.07,
+      "jacket_sha256": "e98c8c818b7a4652be556d1c5f458ad19c6b393934c6963748cdce58c5460b73"
+    },
+    "m0319": {
+      "song_id": "m0319",
+      "title_ja": "Bling-Bang-Bang-Born",
+      "title_en": "Bling-Bang-Bang-Born",
+      "aliases": [
+        "Bling-Bang-Bang-Born"
+      ],
+      "artist": "Ninomae Ina'nis / Hakos Baelz",
+      "artists": [
+        "Ninomae Ina'nis",
+        "一伊那尓栖",
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Myth",
+        "Promise"
+      ],
+      "audio_duration_s": 120.07,
+      "jacket_sha256": "a42e23115edb58c9991a1ccd734ab8995c1d8928c4d6d57db6269652806edddc"
+    },
+    "m0321": {
+      "song_id": "m0321",
+      "title_ja": "KINGWORLD",
+      "title_en": "KINGWORLD",
+      "aliases": [
+        "KINGWORLD"
+      ],
+      "artist": "白上吹雪",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 128.81,
+      "jacket_sha256": "458ef72f1e369dcd0b1831ef6c42c4496d228f68b1a481ce64316ba1b71e6d8c"
+    },
+    "m0323": {
+      "song_id": "m0323",
+      "title_ja": "きゅんきゅんみこきゅんきゅん♡",
+      "title_en": "Kyun Kyun MIKO Kyun kyun♡",
+      "aliases": [
+        "きゅんきゅんみこきゅんきゅん♡",
+        "Kyun Kyun MIKO Kyun kyun♡"
+      ],
+      "artist": "櫻巫女",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 144.72,
+      "jacket_sha256": "c4e9fd87ec3e60b44566e6b229b4b984f4b97e7517f361ea9d75ceb9a3413e3f"
+    },
+    "m0324": {
+      "song_id": "m0324",
+      "title_ja": "GHOST",
+      "title_en": "GHOST",
+      "aliases": [
+        "GHOST"
+      ],
+      "artist": "星街彗星",
+      "artists": [
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 118.08,
+      "jacket_sha256": "d10364d5f023c75b4ea93612f2042bdb017e87b272796a1f82c25308e275ab1e"
+    },
+    "m0325": {
+      "song_id": "m0325",
+      "title_ja": "シュガーラッシュ",
+      "title_en": "Sugar Rush",
+      "aliases": [
+        "シュガーラッシュ",
+        "Sugar Rush"
+      ],
+      "artist": "櫻巫女 / 星街彗星",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ",
+        "星街彗星",
+        "Hoshimachi Suisei",
+        "星街すいせい"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 134.54,
+      "jacket_sha256": "d4048d5aac49a622c227418605e82bd0c1f3e3c9e7db4463e951d2d8c10ce374"
+    },
+    "m0326": {
+      "song_id": "m0326",
+      "title_ja": "TwiLight",
+      "title_en": "TwiLight",
+      "aliases": [
+        "TwiLight"
+      ],
+      "artist": "IRyS",
+      "artists": [
+        "IRyS"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 120.05,
+      "jacket_sha256": "1837e85c6a38a4b53fd5a2bb21b7f3c10210bfbd0e7aae712fbd01148c994bd2"
+    },
+    "m0327": {
+      "song_id": "m0327",
+      "title_ja": "QUEEN",
+      "title_en": "QUEEN",
+      "aliases": [
+        "QUEEN"
+      ],
+      "artist": "拉普拉斯．暗黑",
+      "artists": [
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 141.94,
+      "jacket_sha256": "af6826f7037d476db3535564d31f9e51032b3e9c35e760f9112d7dc3dd61c558"
+    },
+    "m0329": {
+      "song_id": "m0329",
+      "title_ja": "毒の王子さま",
+      "title_en": "Doku no Oujisama",
+      "aliases": [
+        "毒の王子さま",
+        "Doku no Oujisama"
+      ],
+      "artist": "貓又小粥",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 146.14,
+      "jacket_sha256": "55f1d11d64b3bd0fe6928ad099db1f497eb159fafa929e0d07a1cda3d5759594"
+    },
+    "m0330": {
+      "song_id": "m0330",
+      "title_ja": "HELP!!",
+      "title_en": "HELP!!",
+      "aliases": [
+        "HELP!!"
+      ],
+      "artist": "Kobo Kanaeru",
+      "artists": [
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 131.54,
+      "jacket_sha256": "6bda73db31a609e48e191eeabb991ceb3d35493ef884c5c8a2cdeb13db721765"
+    },
+    "m0331": {
+      "song_id": "m0331",
+      "title_ja": "Here I am",
+      "title_en": "Here I am",
+      "aliases": [
+        "Here I am"
+      ],
+      "artist": "Airani Iofifteen",
+      "artists": [
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 148.37,
+      "jacket_sha256": "330488aa19c1d3f746a1e62cfc38cd861540530090b30d3f0ca0422aceac8b23"
+    },
+    "m0332": {
+      "song_id": "m0332",
+      "title_ja": "万歳☆満開",
+      "title_en": "BANZAI☆MANKAI",
+      "aliases": [
+        "万歳☆満開",
+        "BANZAI☆MANKAI"
+      ],
+      "artist": "百鬼綾目",
+      "artists": [
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 136.37,
+      "jacket_sha256": "a5a21d850e2e9a9d58eda2803af4c27a85682c26cdce3b5bddfbe00a9abea946"
+    },
+    "m0333": {
+      "song_id": "m0333",
+      "title_ja": "天たこ観測",
+      "title_en": "Takoyaki Gazing",
+      "aliases": [
+        "天たこ観測",
+        "Takoyaki Gazing"
+      ],
+      "artist": "姬森璐娜",
+      "artists": [
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 131.26,
+      "jacket_sha256": "9cc31db1b42ef123d67916f1e9d4ef048c221d3cd878cf06c57bc2d37287d49e"
+    },
+    "m0334": {
+      "song_id": "m0334",
+      "title_ja": "NIGHTBREAK",
+      "title_en": "NIGHTBREAK",
+      "aliases": [
+        "NIGHTBREAK"
+      ],
+      "artist": "Mori Calliope",
+      "artists": [
+        "Mori Calliope",
+        "森カリオペ"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 126.07,
+      "jacket_sha256": "e858b7ba1af5238a119bfe60e4fac62a78cba22a896736d60ad9f052428b3299"
+    },
+    "m0335": {
+      "song_id": "m0335",
+      "title_ja": "Oshi Mode ON",
+      "title_en": "Oshi Mode ON",
+      "aliases": [
+        "Oshi Mode ON"
+      ],
+      "artist": "Kureiji Ollie",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 129.67,
+      "jacket_sha256": "d96c6dbc281e79bdcac2580a66fe9a224137dbd3d91fae8714cfefe2d1305c5e"
+    },
+    "m0336": {
+      "song_id": "m0336",
+      "title_ja": "星屑カプセル",
+      "title_en": "Stardust Capsule",
+      "aliases": [
+        "星屑カプセル",
+        "Stardust Capsule"
+      ],
+      "artist": "Ninomae Ina'nis",
+      "artists": [
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 117.14,
+      "jacket_sha256": "71f4ed3a328c3be3b6b65faebea51c24ebf54f7b2538141d0d29f9d1440c9a5a"
+    },
+    "m0337": {
+      "song_id": "m0337",
+      "title_ja": "美少女戦士まつりみっとZero",
+      "title_en": "Pretty Guardian Matsulimit Zero",
+      "aliases": [
+        "美少女戦士まつりみっとZero",
+        "Pretty Guardian Matsulimit Zero"
+      ],
+      "artist": "夏色祭",
+      "artists": [
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 116.28,
+      "jacket_sha256": "775ffe08bd3be020153e2c51687adcab6194980bb2c88388df8b7971270dfa22"
+    },
+    "m0338": {
+      "song_id": "m0338",
+      "title_ja": "Say!ファンファーレ!",
+      "title_en": "Say!Fanfare!",
+      "aliases": [
+        "Say!ファンファーレ!",
+        "Say!Fanfare!"
+      ],
+      "artist": "白上吹雪",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 107.71,
+      "jacket_sha256": "153e338665869814d30b3b2cc504bcbbea628263551acfef27ee7ead7098dc5a"
+    },
+    "m0339": {
+      "song_id": "m0339",
+      "title_ja": "夜光通信",
+      "title_en": "Yakou Tsuushinn",
+      "aliases": [
+        "夜光通信",
+        "Yakou Tsuushinn"
+      ],
+      "artist": "大神澪",
+      "artists": [
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 144.07,
+      "jacket_sha256": "ff8b2f04f2220ce4fa8e780e7a57b99bf28c1dc76c608777412cd71f11a3109b"
+    },
+    "m0340": {
+      "song_id": "m0340",
+      "title_ja": "カミサマ・ネコサマ",
+      "title_en": "KAMISAMA・NEKOSAMA",
+      "aliases": [
+        "カミサマ・ネコサマ",
+        "KAMISAMA・NEKOSAMA"
+      ],
+      "artist": "貓又小粥",
+      "artists": [
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 139.51,
+      "jacket_sha256": "e63a1d8f67c9aa6cde04a92fd2abe45300b0e120afdbcf7551a6f058e8a28b10"
+    },
+    "m0341": {
+      "song_id": "m0341",
+      "title_ja": "ころねの最凶天災☆わんだふぉー♡わーるど",
+      "title_en": "SAIKYO TENSAI WANDERFUL WORLD of KORONE",
+      "aliases": [
+        "ころねの最凶天災☆わんだふぉー♡わーるど",
+        "SAIKYO TENSAI WANDERFUL WORLD of KORONE"
+      ],
+      "artist": "戌神沁音",
+      "artists": [
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 104.5,
+      "jacket_sha256": "64a6df50fb72cf65ea984e9c9d7c33cd3dedc639498e1be3e7188c5ba9370a67"
+    },
+    "m0342": {
+      "song_id": "m0342",
+      "title_ja": "We are GAMERS !!!!",
+      "title_en": "We are GAMERS !!!!",
+      "aliases": [
+        "We are GAMERS !!!!"
+      ],
+      "artist": "白上吹雪 / 大神澪 +2",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ",
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ",
+        "貓又小粥",
+        "Nekomata Okayu",
+        "猫又おかゆ",
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 166.42,
+      "jacket_sha256": "8d930ebfb60fc3a82465e4e6cfafa2edcadcc035743f3e4ae64d70a69a8619b5"
+    },
+    "m0344": {
+      "song_id": "m0344",
+      "title_ja": "ホロホーク",
+      "title_en": "HoloHawk",
+      "aliases": [
+        "ホロホーク",
+        "HoloHawk"
+      ],
+      "artist": "鷹嶺琉依",
+      "artists": [
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 152.86,
+      "jacket_sha256": "f6f40f9471a7e392d6a33e694b26f27ce248a19835b842e310fa29fe2e243a5a"
+    },
+    "m0346": {
+      "song_id": "m0346",
+      "title_ja": "FACT",
+      "title_en": "FACT",
+      "aliases": [
+        "FACT"
+      ],
+      "artist": "常闇永遠",
+      "artists": [
+        "常闇永遠",
+        "Tokoyami Towa",
+        "常闇トワ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 140.81,
+      "jacket_sha256": "dd55d6217249653700bd8533d3d96805416ba0db8a191846885ab22b05699da2"
+    },
+    "m0347": {
+      "song_id": "m0347",
+      "title_ja": "Infinity (Remastered)",
+      "title_en": "Infinity (Remastered)",
+      "aliases": [
+        "Infinity (Remastered)"
+      ],
+      "artist": "赤井心",
+      "artists": [
+        "赤井心",
+        "Akai Haato",
+        "赤井はあと"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 122.95,
+      "jacket_sha256": "da1ab8bd019ca9946dce1d251198de7f10021db56f5bb044266c9dea35f03d96"
+    },
+    "m0348": {
+      "song_id": "m0348",
+      "title_ja": "三位一体♡ラブシステム",
+      "title_en": "Tri-Unity♡LoveSystem",
+      "aliases": [
+        "三位一体♡ラブシステム",
+        "Tri-Unity♡LoveSystem"
+      ],
+      "artist": "鷹嶺琉依 / Fuwawa Abyssgard +1",
+      "artists": [
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ",
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "holoX",
+        "Advent"
+      ],
+      "audio_duration_s": 131.21,
+      "jacket_sha256": "f0937cdcf7c09d4c825fcbed9375284a84a597e5b00fdc0a540e944bb4286983"
+    },
+    "m0349": {
+      "song_id": "m0349",
+      "title_ja": "Grave of Halo",
+      "title_en": "Grave of Halo",
+      "aliases": [
+        "Grave of Halo"
+      ],
+      "artist": "亞綺．羅森塔爾",
+      "artists": [
+        "亞綺．羅森塔爾",
+        "Aki Rosenthal",
+        "アキ・ローゼンタール"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 123.67,
+      "jacket_sha256": "5cdd9e571e6a40891c208d000290f4e2c84c84c88476fe9788f8a8335ebb15dd"
+    },
+    "m0350": {
+      "song_id": "m0350",
+      "title_ja": "リーサルドーズ・パラノイド",
+      "title_en": "Lethal Dose Paranoid",
+      "aliases": [
+        "リーサルドーズ・パラノイド",
+        "Lethal Dose Paranoid"
+      ],
+      "artist": "拉普拉斯．暗黑",
+      "artists": [
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 133.56,
+      "jacket_sha256": "28e496d85874de87104d26e85e994ca9c10daeaec1816214ddc899fcc79093d5"
+    },
+    "m0351": {
+      "song_id": "m0351",
+      "title_ja": "Glitch Through",
+      "title_en": "Glitch Through",
+      "aliases": [
+        "Glitch Through"
+      ],
+      "artist": "Shiori Novella",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 124.85,
+      "jacket_sha256": "1b13dc348a697b9d6660d4f678e1a18a1bca30e2294dfc3dccd77be37c5b518a"
+    },
+    "m0352": {
+      "song_id": "m0352",
+      "title_ja": "64.",
+      "title_en": "64.",
+      "aliases": [
+        "64."
+      ],
+      "artist": "Anya Melfissa",
+      "artists": [
+        "Anya Melfissa",
+        "アーニャ・メルフィッサ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 136.18,
+      "jacket_sha256": "0548558d9a7cdd97274f694ed727b007edc0b5611af4b08f0f321a0352977120"
+    },
+    "m0353": {
+      "song_id": "m0353",
+      "title_ja": "ナイトループ",
+      "title_en": "Night Loop",
+      "aliases": [
+        "ナイトループ",
+        "Night Loop"
+      ],
+      "artist": "大神澪",
+      "artists": [
+        "大神澪",
+        "Ookami Mio",
+        "大神ミオ"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 134.83,
+      "jacket_sha256": "3178db7cd81ff88c929c11d15d8ea33752437a5eb287047fb1ba8f9cc8098d9e"
+    },
+    "m0354": {
+      "song_id": "m0354",
+      "title_ja": "PARADISE！",
+      "title_en": "PARADISE！",
+      "aliases": [
+        "PARADISE！"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 116.18,
+      "jacket_sha256": "f5b5e51e0fca5b2badf99330565b8af2e3f2ed9f930583efba5d16a77ecf784e"
+    },
+    "m0357": {
+      "song_id": "m0357",
+      "title_ja": "Play Dice!",
+      "title_en": "Play Dice!",
+      "aliases": [
+        "Play Dice!"
+      ],
+      "artist": "Hakos Baelz",
+      "artists": [
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 155.64,
+      "jacket_sha256": "f049d66b5f925d41039c0c56f544ff11bd24c2de52bab64cab7642d87fa5f1ad"
+    },
+    "m0358": {
+      "song_id": "m0358",
+      "title_ja": "プロポーズ",
+      "title_en": "PROPOSE",
+      "aliases": [
+        "プロポーズ",
+        "PROPOSE"
+      ],
+      "artist": "Kobo Kanaeru",
+      "artists": [
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 133.7,
+      "jacket_sha256": "8c7f3177fdd1d5a3571045a1da1205ef417c1c44906b6600496864b4fd3fe637"
+    },
+    "m0359": {
+      "song_id": "m0359",
+      "title_ja": "Backseat",
+      "title_en": "Backseat",
+      "aliases": [
+        "Backseat"
+      ],
+      "artist": "Kaela Kovalskia",
+      "artists": [
+        "Kaela Kovalskia",
+        "カエラ・コヴァルスキア"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 149.59,
+      "jacket_sha256": "8ee12fb598aac8921e1804f9c07b4f847527c7403c38ec17d48eca9b3dc2a6fc"
+    },
+    "m0360": {
+      "song_id": "m0360",
+      "title_ja": "HOLOGRAM CIRCUS",
+      "title_en": "HOLOGRAM CIRCUS",
+      "aliases": [
+        "HOLOGRAM CIRCUS"
+      ],
+      "artist": "尾丸波爾卡",
+      "artists": [
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 157.46,
+      "jacket_sha256": "53eb8f816dbe1d94ecf6b0b4b02a582f289283ed55197c22b93e9c34e43f5ec8"
+    },
+    "m0361": {
+      "song_id": "m0361",
+      "title_ja": "ラミィズバリバリワークアウト",
+      "title_en": "Lamy's Baribari Workout",
+      "aliases": [
+        "ラミィズバリバリワークアウト",
+        "Lamy's Baribari Workout"
+      ],
+      "artist": "雪花菈米",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 164.76,
+      "jacket_sha256": "8ada6e206a106c4445f0eb443cf1e922bdfd30c4fd10f5826d1eca48d2a9244f"
+    },
+    "m0362": {
+      "song_id": "m0362",
+      "title_ja": "トウキョウ・シャンディ・ランデヴ",
+      "title_en": "Tokyo Shandy Rendez-vous",
+      "aliases": [
+        "トウキョウ・シャンディ・ランデヴ",
+        "Tokyo Shandy Rendez-vous"
+      ],
+      "artist": "一條莉莉華",
+      "artists": [
+        "一條莉莉華",
+        "Ichijou Ririka",
+        "一条莉々華"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 115.68,
+      "jacket_sha256": "ac8d422ec57b9dd64db14ad4bcbba2d7a38e10c584fab7fd1d04e42670c1705b"
+    },
+    "m0363": {
+      "song_id": "m0363",
+      "title_ja": "シミュラクル",
+      "title_en": "Simulacre",
+      "aliases": [
+        "シミュラクル",
+        "Simulacre"
+      ],
+      "artist": "獅白牡丹",
+      "artists": [
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 140.18,
+      "jacket_sha256": "71ec18adb4fe78232099c2f6a23a274e764f50da476a3cfa0491acb31a24a121"
+    },
+    "m0365": {
+      "song_id": "m0365",
+      "title_ja": "Shallow Shadow",
+      "title_en": "Shallow Shadow",
+      "aliases": [
+        "Shallow Shadow"
+      ],
+      "artist": "常闇永遠",
+      "artists": [
+        "常闇永遠",
+        "Tokoyami Towa",
+        "常闇トワ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 123.53,
+      "jacket_sha256": "4a196fa7b4304afc24e426dedd69f754d4be5b5086761bbd46486f66731eef18"
+    },
+    "m0366": {
+      "song_id": "m0366",
+      "title_ja": "アマリリス",
+      "title_en": "Amaryllis",
+      "aliases": [
+        "アマリリス",
+        "Amaryllis"
+      ],
+      "artist": "獅白牡丹",
+      "artists": [
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 109.08,
+      "jacket_sha256": "445e262247b341688050f755cc2fd51b58932d18a5481f7988151ef36b05eaac"
+    },
+    "m0367": {
+      "song_id": "m0367",
+      "title_ja": "CORE//UNBREAKABLE",
+      "title_en": "CORE//UNBREAKABLE",
+      "aliases": [
+        "CORE//UNBREAKABLE"
+      ],
+      "artist": "Koseki Bijou",
+      "artists": [
+        "Koseki Bijou",
+        "古石ビジュー"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 119.4,
+      "jacket_sha256": "7389795d8b257be6abd001f0b7c02509bb09d8dbfc84fa8b21d90e529c92b6f8"
+    },
+    "m0368": {
+      "song_id": "m0368",
+      "title_ja": "Forge My Soul",
+      "title_en": "Forge My Soul",
+      "aliases": [
+        "Forge My Soul"
+      ],
+      "artist": "Kaela Kovalskia",
+      "artists": [
+        "Kaela Kovalskia",
+        "カエラ・コヴァルスキア"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 104.66,
+      "jacket_sha256": "2e014551a91b0618e589c92eec7746e08b706bfacb4b30741a87a8898b96b18a"
+    },
+    "m0369": {
+      "song_id": "m0369",
+      "title_ja": "怪宴スペクタクル",
+      "title_en": "KaienSpectacle",
+      "aliases": [
+        "怪宴スペクタクル",
+        "KaienSpectacle"
+      ],
+      "artist": "夏色祭 / Vestia Zeta +3",
+      "artists": [
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり",
+        "Vestia Zeta",
+        "ベスティア・ゼータ",
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト",
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん",
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "1期生",
+        "ID3期生",
+        "Advent",
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 116.5,
+      "jacket_sha256": "0a190f4940e5e14a0872c8a70efd6d037b2fe5a2824936683a01a19bfc0c71fe"
+    },
+    "m0371": {
+      "song_id": "m0371",
+      "title_ja": "BANZAI",
+      "title_en": "BANZAI",
+      "aliases": [
+        "BANZAI"
+      ],
+      "artist": "轟一",
+      "artists": [
+        "轟一",
+        "Todoroki Hajime",
+        "轟はじめ"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 134.35,
+      "jacket_sha256": "2e1af0f9c354bda23b0ff611c79e5e7c8fedfa236d618396f8c5c4842f4d6a23"
+    },
+    "m0372": {
+      "song_id": "m0372",
+      "title_ja": "Miracle Palette",
+      "title_en": "Miracle Palette",
+      "aliases": [
+        "Miracle Palette"
+      ],
+      "artist": "儒烏風亭螺鈿",
+      "artists": [
+        "儒烏風亭螺鈿",
+        "Juufuutei Raden",
+        "儒烏風亭らでん"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 141.14,
+      "jacket_sha256": "dc2d8237c1971b4afe45b4aa54e6b7c1032c2880b327f0fb13ccd051a0b5ac49"
+    },
+    "m0373": {
+      "song_id": "m0373",
+      "title_ja": "Sweetest Scarlet",
+      "title_en": "Sweetest Scarlet",
+      "aliases": [
+        "Sweetest Scarlet"
+      ],
+      "artist": "Nerissa Ravencroft",
+      "artists": [
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 138.96,
+      "jacket_sha256": "0d3be611bc7b90f6a2eb180c347903a19dfbc83a8956ddc769800b081f45fc38"
+    },
+    "m0375": {
+      "song_id": "m0375",
+      "title_ja": "Wonky Monkey",
+      "title_en": "Wonky Monkey",
+      "aliases": [
+        "Wonky Monkey"
+      ],
+      "artist": "戌神沁音",
+      "artists": [
+        "戌神沁音",
+        "Inugami Korone",
+        "戌神ころね"
+      ],
+      "generations": [
+        "GAMERS"
+      ],
+      "audio_duration_s": 124.75,
+      "jacket_sha256": "9ad28562038eb0a87e95ac004d94cca00959c2987cecc12e98ca3ec5f815feb8"
+    },
+    "m0376": {
+      "song_id": "m0376",
+      "title_ja": "KONKON Beats",
+      "title_en": "KONKON Beats",
+      "aliases": [
+        "KONKON Beats"
+      ],
+      "artist": "白上吹雪",
+      "artists": [
+        "白上吹雪",
+        "Shirakami Fubuki",
+        "白上フブキ"
+      ],
+      "generations": [
+        "1期生",
+        "GAMERS"
+      ],
+      "audio_duration_s": 101.59,
+      "jacket_sha256": "61b94d78bac42493607ee99b28bbf7ee090ec304e0f580632eaf0107eacd3e4c"
+    },
+    "m0377": {
+      "song_id": "m0377",
+      "title_ja": "ぐるぐる@まわる@まわルーナ",
+      "title_en": "Round and Round and CircLuna",
+      "aliases": [
+        "ぐるぐる@まわる@まわルーナ",
+        "Round and Round and CircLuna"
+      ],
+      "artist": "姬森璐娜",
+      "artists": [
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 98.93,
+      "jacket_sha256": "367674a184e8dcef3196c0a9bf829487bfce3766855d9b4d4e4b769c6fa4fb29"
+    },
+    "m0378": {
+      "song_id": "m0378",
+      "title_ja": "NEW[zom]BIE!!",
+      "title_en": "NEW[zom]BIE!!",
+      "aliases": [
+        "NEW[zom]BIE!!"
+      ],
+      "artist": "Kureiji Ollie",
+      "artists": [
+        "Kureiji Ollie",
+        "クレイジー・オリー"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 122.66,
+      "jacket_sha256": "1a98d6d0c2ee0708be42d0cf0d61c25958c4fd3e4521c35d2aa1b7ae4ef53e81"
+    },
+    "m0383": {
+      "song_id": "m0383",
+      "title_ja": "微熱",
+      "title_en": "slight fever",
+      "aliases": [
+        "微熱",
+        "slight fever"
+      ],
+      "artist": "蘿蔔子",
+      "artists": [
+        "蘿蔔子",
+        "Robocosan",
+        "ロボ子さん"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 129.67,
+      "jacket_sha256": "e919b9d2e1696a95f9a7fbec97d22d13c5f22f456f78b3d1d59493701f3e16f3"
+    },
+    "m0384": {
+      "song_id": "m0384",
+      "title_ja": "前略、君に捧げるらびゅそんぐ！",
+      "title_en": "Dear You, A Love Song Just for You!",
+      "aliases": [
+        "前略、君に捧げるらびゅそんぐ！",
+        "Dear You, A Love Song Just for You!"
+      ],
+      "artist": "桃鈴音音",
+      "artists": [
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 104.18,
+      "jacket_sha256": "dc41e1aacb269250f91cf33dc9c6e3f5f92b726b91f66267fc04b572ef3c7da3"
+    },
+    "m0385": {
+      "song_id": "m0385",
+      "title_ja": "Burning hope",
+      "title_en": "Burning hope",
+      "aliases": [
+        "Burning hope"
+      ],
+      "artist": "IRyS",
+      "artists": [
+        "IRyS"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 130.85,
+      "jacket_sha256": "bf55a6ae8436ed5c303107fefbb8fef7f2abc220c08dcf7f982fa5d3ac8cf6a7"
+    },
+    "m0386": {
+      "song_id": "m0386",
+      "title_ja": "Halulu",
+      "title_en": "Halulu",
+      "aliases": [
+        "Halulu"
+      ],
+      "artist": "Pavolia Reine",
+      "artists": [
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 122.38,
+      "jacket_sha256": "ad5864d4d641e9f4748f39c8bc404f394cfdd4bf03d655d2aa0e09ff77db590c"
+    },
+    "m0387": {
+      "song_id": "m0387",
+      "title_ja": "ぺこらいざー",
+      "title_en": "PEKORISER",
+      "aliases": [
+        "ぺこらいざー",
+        "PEKORISER"
+      ],
+      "artist": "兔田佩克拉",
+      "artists": [
+        "兔田佩克拉",
+        "Usada Pekora",
+        "兎田ぺこら"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 135.05,
+      "jacket_sha256": "1ecbedd4318d4333ae40d1fe448d1a6248f3e0f69730f9f8725822ace7fb726d"
+    },
+    "m0388": {
+      "song_id": "m0388",
+      "title_ja": "Break It Down",
+      "title_en": "Break It Down",
+      "aliases": [
+        "Break It Down"
+      ],
+      "artist": "Vestia Zeta",
+      "artists": [
+        "Vestia Zeta",
+        "ベスティア・ゼータ"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 141.14,
+      "jacket_sha256": "a801ba49663de8c6b2b2eddedcaa211c39a46dc17200d42154f9f9ebfa36df05"
+    },
+    "m0394": {
+      "song_id": "m0394",
+      "title_ja": "Dramatic XViltration",
+      "title_en": "Dramatic XViltration",
+      "aliases": [
+        "Dramatic XViltration"
+      ],
+      "artist": "Ayunda Risu / Moona Hoshinova +1",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス",
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ",
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 121.61,
+      "jacket_sha256": "c8157a55b415b56b9b53e2854a4da3cd00c7bfd4c492bfa744c4414d8d663630"
+    },
+    "m0396": {
+      "song_id": "m0396",
+      "title_ja": "メトロポリス (metropolis)",
+      "title_en": "Metropolis",
+      "aliases": [
+        "メトロポリス (metropolis)",
+        "Metropolis"
+      ],
+      "artist": "Ayunda Risu",
+      "artists": [
+        "Ayunda Risu",
+        "アユンダ・リス"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 133.18,
+      "jacket_sha256": "edd97d731802884c489dff8957371069e224419367f2060e55e1283ffda2c315"
+    },
+    "m0398": {
+      "song_id": "m0398",
+      "title_ja": "Fleur",
+      "title_en": "Fleur",
+      "aliases": [
+        "Fleur"
+      ],
+      "artist": "雪花菈米",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 121.15,
+      "jacket_sha256": "33442a8aa021d7359c5b22566a7ef94daa068fb4c6dc778d7a86a6899abf3d4a"
+    },
+    "m0403": {
+      "song_id": "m0403",
+      "title_ja": "お嫁♡HOLIC",
+      "title_en": "OYOME♡HOLIC",
+      "aliases": [
+        "お嫁♡HOLIC",
+        "OYOME♡HOLIC"
+      ],
+      "artist": "Nerissa Ravencroft",
+      "artists": [
+        "Nerissa Ravencroft",
+        "ネリッサ・レイヴンクロフト"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 145.37,
+      "jacket_sha256": "69c9dc3f46b84023e146ece402a5a45362c22a4ce808dfaebd6f47e4e6fb7f90"
+    },
+    "m0404": {
+      "song_id": "m0404",
+      "title_ja": "リリカルMonster",
+      "title_en": "Lyrical Monster",
+      "aliases": [
+        "リリカルMonster",
+        "Lyrical Monster"
+      ],
+      "artist": "白銀諾艾爾",
+      "artists": [
+        "白銀諾艾爾",
+        "Shirogane Noel",
+        "白銀ノエル"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 141.38,
+      "jacket_sha256": "cbd8bae4cc90fe1d7c863f805d4c8c9220b7b6a1a756f7f723b4b3d80552d7a6"
+    },
+    "m0405": {
+      "song_id": "m0405",
+      "title_ja": "Holiday Dream",
+      "title_en": "Holiday Dream",
+      "aliases": [
+        "Holiday Dream"
+      ],
+      "artist": "櫻巫女 / 姬森璐娜 +2",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ",
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ",
+        "Ninomae Ina'nis",
+        "一伊那尓栖",
+        "Shiori Novella",
+        "シオリ・ノヴェラ"
+      ],
+      "generations": [
+        "0期生",
+        "4期生",
+        "Myth",
+        "Advent"
+      ],
+      "audio_duration_s": 135.91,
+      "jacket_sha256": "71a73b0d592e86077fcb31321c526d779b445cbfb903c0a53e59c67d3c05590f"
+    },
+    "m0407": {
+      "song_id": "m0407",
+      "title_ja": "絶対忠誠♡なのなのら！",
+      "title_en": "Zettai Chuusei Nanonanora",
+      "aliases": [
+        "絶対忠誠♡なのなのら！",
+        "Zettai Chuusei Nanonanora"
+      ],
+      "artist": "姬森璐娜",
+      "artists": [
+        "姬森璐娜",
+        "Himemori Luna",
+        "姫森ルーナ"
+      ],
+      "generations": [
+        "4期生"
+      ],
+      "audio_duration_s": 113.42,
+      "jacket_sha256": "e8c5161b0c29ba84c48c5f0a5e5617eaf9c702d460d2d3111f6b43ccf456426d"
+    },
+    "m0408": {
+      "song_id": "m0408",
+      "title_ja": "TAKO∞TAKOVER",
+      "title_en": "TAKO∞TAKOVER",
+      "aliases": [
+        "TAKO∞TAKOVER"
+      ],
+      "artist": "Ninomae Ina'nis",
+      "artists": [
+        "Ninomae Ina'nis",
+        "一伊那尓栖"
+      ],
+      "generations": [
+        "Myth"
+      ],
+      "audio_duration_s": 133.39,
+      "jacket_sha256": "fa136108a62842c8e5025c5dcfbf36f56490c93bbfd9b15a90f3a928ddafd658"
+    },
+    "m0409": {
+      "song_id": "m0409",
+      "title_ja": "Whisper Whisper Whisper",
+      "title_en": "Whisper Whisper Whisper",
+      "aliases": [
+        "Whisper Whisper Whisper"
+      ],
+      "artist": "Shiori Novella",
+      "artists": [
+        "Shiori Novella",
+        "シオリ・ノヴェラ"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 125.06,
+      "jacket_sha256": "c85aed388edd983f63d1c71f3216198d2a8ee610132b28cc07785a11ac9dafd0"
+    },
+    "m0413": {
+      "song_id": "m0413",
+      "title_ja": "爆ラブ+ケミストリー",
+      "title_en": "BAKU LOVE CHEMISTRY",
+      "aliases": [
+        "爆ラブ+ケミストリー",
+        "BAKU LOVE CHEMISTRY"
+      ],
+      "artist": "博衣小夜璃",
+      "artists": [
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 125.86,
+      "jacket_sha256": "5293988b024b63da533dd2c806840ad467988d60c501ce327e024f6e8421a6b6"
+    },
+    "m0459": {
+      "song_id": "m0459",
+      "title_ja": "Illusion Night",
+      "title_en": "Illusion Night",
+      "aliases": [
+        "Illusion Night"
+      ],
+      "artist": "Pavolia Reine",
+      "artists": [
+        "Pavolia Reine",
+        "パヴォリア・レイネ"
+      ],
+      "generations": [
+        "ID2期生"
+      ],
+      "audio_duration_s": 126.43,
+      "jacket_sha256": "be180f19c3238aecf27be7ce8686ce627ac17f6e609bc5fef4feccd44c7dae9e"
+    },
+    "m0462": {
+      "song_id": "m0462",
+      "title_ja": "SUNAO",
+      "title_en": "SUNAO",
+      "aliases": [
+        "SUNAO"
+      ],
+      "artist": "櫻巫女",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 109.01,
+      "jacket_sha256": "8f769171183974a932971c02fe2387748d8da130a58a1dc47bbc2ffb3be2afa0"
+    },
+    "m0524": {
+      "song_id": "m0524",
+      "title_ja": "You ＆ 合図",
+      "title_en": "You & aIzu",
+      "aliases": [
+        "You ＆ 合図",
+        "You & aIzu"
+      ],
+      "artist": "音乃瀨奏",
+      "artists": [
+        "音乃瀨奏",
+        "Otonose Kanade",
+        "音乃瀬奏"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 157.39,
+      "jacket_sha256": "15211bf45d3cdbca59f757c5781c3c6c1bc291dd726a5d11ac9d872896d0e6f0"
+    },
+    "m0525": {
+      "song_id": "m0525",
+      "title_ja": "Watcha Gatcha!!!!!!!!",
+      "title_en": "Watcha Gatcha!!!!!!!!",
+      "aliases": [
+        "Watcha Gatcha!!!!!!!!"
+      ],
+      "artist": "雪花菈米 / 桃鈴音音 +6",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ",
+        "桃鈴音音",
+        "Momosuzu Nene",
+        "桃鈴ねね",
+        "獅白牡丹",
+        "Shishiro Botan",
+        "獅白ぼたん",
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ",
+        "拉普拉斯．暗黑",
+        "La+ Darknesss",
+        "ラプラス・ダークネス",
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ",
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより",
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "5期生",
+        "holoX"
+      ],
+      "audio_duration_s": 122.93,
+      "jacket_sha256": "cc7a03820ffa394ab17de2a15ed1648a95a21132fd9df72bac65b5a87f49031d"
+    },
+    "m0527": {
+      "song_id": "m0527",
+      "title_ja": "めくるめくランデヴー",
+      "title_en": "Mekurumeku Rendezvous",
+      "aliases": [
+        "めくるめくランデヴー",
+        "Mekurumeku Rendezvous"
+      ],
+      "artist": "Fuwawa Abyssgard / Mococo Abyssgard",
+      "artists": [
+        "Fuwawa Abyssgard",
+        "フワワ・アビスガード",
+        "Mococo Abyssgard",
+        "モココ・アビスガード"
+      ],
+      "generations": [
+        "Advent"
+      ],
+      "audio_duration_s": 110.21,
+      "jacket_sha256": "8269493c3106e6a332631491dfb6f0bfc6222f75ec0986ad0821b637eaf7bd09"
+    },
+    "m0528": {
+      "song_id": "m0528",
+      "title_ja": "Multiverse",
+      "title_en": "Multiverse",
+      "aliases": [
+        "Multiverse"
+      ],
+      "artist": "Moona Hoshinova",
+      "artists": [
+        "Moona Hoshinova",
+        "ムーナ・ホシノヴァ"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 136.18,
+      "jacket_sha256": "856310ae908620eed45127b6e35ce7682da349fb371d8ee04e501e7ea26fc72b"
+    },
+    "m0548": {
+      "song_id": "m0548",
+      "title_ja": "きゃぴ",
+      "title_en": "Kyapi",
+      "aliases": [
+        "きゃぴ",
+        "Kyapi"
+      ],
+      "artist": "寶鐘瑪琳",
+      "artists": [
+        "寶鐘瑪琳",
+        "Houshou Marine",
+        "宝鐘マリン"
+      ],
+      "generations": [
+        "3期生"
+      ],
+      "audio_duration_s": 123.36,
+      "jacket_sha256": "e5eb3a53e392c09924d0580d53b1468ee25f2a5e6768004f07f1e4737d59657b"
+    },
+    "m0549": {
+      "song_id": "m0549",
+      "title_ja": "Sakuraful March",
+      "title_en": "Sakuraful March",
+      "aliases": [
+        "Sakuraful March"
+      ],
+      "artist": "櫻巫女",
+      "artists": [
+        "櫻巫女",
+        "Sakura Miko",
+        "さくらみこ"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 134.16,
+      "jacket_sha256": "e61c57370015d0751bcaaf87049d7f7bd478c427b44a96e4a7eb6977aa793066"
+    },
+    "m0550": {
+      "song_id": "m0550",
+      "title_ja": "Lucu Juga",
+      "title_en": "Lucu Juga",
+      "aliases": [
+        "Lucu Juga"
+      ],
+      "artist": "Airani Iofifteen",
+      "artists": [
+        "Airani Iofifteen",
+        "アイラニ・イオフィフティーン"
+      ],
+      "generations": [
+        "ID1期生"
+      ],
+      "audio_duration_s": 117.17,
+      "jacket_sha256": "09439eff97aad09da8909956dfcf6f0c38f82c59a6c0484afa428e3086f8ad73"
+    },
+    "m0551": {
+      "song_id": "m0551",
+      "title_ja": "ENDLESS FES",
+      "title_en": "ENDLESS FES",
+      "aliases": [
+        "ENDLESS FES"
+      ],
+      "artist": "夏色祭",
+      "artists": [
+        "夏色祭",
+        "Natsuiro Matsuri",
+        "夏色まつり"
+      ],
+      "generations": [
+        "1期生"
+      ],
+      "audio_duration_s": 112.61,
+      "jacket_sha256": "06c5482e46265a870be7a65249d0218e2c5ac24110ffacbef72413064947c623"
+    },
+    "m0552": {
+      "song_id": "m0552",
+      "title_ja": "LOVE MISSION♡",
+      "title_en": "LOVE MISSION♡",
+      "aliases": [
+        "LOVE MISSION♡"
+      ],
+      "artist": "Vestia Zeta",
+      "artists": [
+        "Vestia Zeta",
+        "ベスティア・ゼータ"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 123.6,
+      "jacket_sha256": "b813673eb0938ce2b5242a71cea3072141ad47af7975367be1325e708ddc3aa6"
+    },
+    "m0726": {
+      "song_id": "m0726",
+      "title_ja": "m0726",
+      "title_en": "m0726",
+      "aliases": [
+        "m0726"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 112.22,
+      "jacket_sha256": "f83c86db6b18fff8e5dda614fea073f21e167c6051dac90fd5e704b49a24575c"
+    },
+    "m9999": {
+      "song_id": "m9999",
+      "title_ja": "Shiny Smily Story (2022 ver.)",
+      "title_en": "Shiny Smily Story (2022 ver.)",
+      "aliases": [
+        "Shiny Smily Story (2022 ver.)"
+      ],
+      "artist": "",
+      "artists": [],
+      "generations": [],
+      "audio_duration_s": 40.57,
+      "jacket_sha256": "0ae60b21b29777dbe0dee75bc84aa0af1320a991094b35c40624bcacd7fe27b1"
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "game": "holodori",
+  "device": "realme RMX3357 (Android 13)",
+  "min_level": 28,
+  "count": 28,
+  "verified_charts": [
+    {
+      "song_id": "m0303",
+      "difficulty": "expert",
+      "level": 30,
+      "expected_combo": 1520,
+      "title": "六兆年と一夜物語",
+      "title_en": "A Tale of Six Trillion Years and a Night",
+      "artist": "時乃空 / AZKi",
+      "label": "★ [纯AP] EXPERT 30 · 六兆年と一夜物語 / A Tale of Six Trillion Years and a Night · 時乃空 / AZKi · m0303 · 1520 combo"
+    },
+    {
+      "song_id": "m0321",
+      "difficulty": "expert",
+      "level": 30,
+      "expected_combo": 2022,
+      "title": "KINGWORLD",
+      "title_en": "KINGWORLD",
+      "artist": "白上吹雪",
+      "label": "★ [纯AP] EXPERT 30 · KINGWORLD · 白上吹雪 · m0321 · 2022 combo"
+    },
+    {
+      "song_id": "m0106",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1122,
+      "title": "FIRE BIRD",
+      "title_en": "FIRE BIRD",
+      "artist": "Moona Hoshinova",
+      "label": "★ [纯AP] EXPERT 29 · FIRE BIRD · Moona Hoshinova · m0106 · 1122 combo"
+    },
+    {
+      "song_id": "m0168",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1341,
+      "title": "ヒャダインのじょーじょーゆーじょー",
+      "title_en": "Hyadain no Jojo Yujo",
+      "artist": "貓又小粥 / 戌神沁音",
+      "label": "★ [纯AP] EXPERT 29 · ヒャダインのじょーじょーゆーじょー / Hyadain no Jojo Yujo · 貓又小粥 / 戌神沁音 · m0168 · 1341 combo"
+    },
+    {
+      "song_id": "m0302",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1242,
+      "title": "幽霊船戦",
+      "title_en": "Dead Ma’am’s Chest",
+      "artist": "寶鐘瑪琳",
+      "label": "★ [纯AP] EXPERT 29 · 幽霊船戦 / Dead Ma’am’s Chest · 寶鐘瑪琳 · m0302 · 1242 combo"
+    },
+    {
+      "song_id": "m0349",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1400,
+      "title": "Grave of Halo",
+      "title_en": "Grave of Halo",
+      "artist": "亞綺．羅森塔爾",
+      "label": "★ [纯AP] EXPERT 29 · Grave of Halo · 亞綺．羅森塔爾 · m0349 · 1400 combo"
+    },
+    {
+      "song_id": "m0350",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1538,
+      "title": "リーサルドーズ・パラノイド",
+      "title_en": "Lethal Dose Paranoid",
+      "artist": "拉普拉斯．暗黑",
+      "label": "★ [纯AP] EXPERT 29 · リーサルドーズ・パラノイド / Lethal Dose Paranoid · 拉普拉斯．暗黑 · m0350 · 1538 combo"
+    },
+    {
+      "song_id": "m0385",
+      "difficulty": "expert",
+      "level": 29,
+      "expected_combo": 1410,
+      "title": "Burning hope",
+      "title_en": "Burning hope",
+      "artist": "IRyS",
+      "label": "★ [纯AP] EXPERT 29 · Burning hope · IRyS · m0385 · 1410 combo"
+    },
+    {
+      "song_id": "m0074",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1208,
+      "title": "ω猫",
+      "title_en": "ω cat",
+      "artist": "AZKi",
+      "label": "★ [纯AP] EXPERT 28 · ω猫 / ω cat · AZKi · m0074 · 1208 combo"
+    },
+    {
+      "song_id": "m0115",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1126,
+      "title": "マーシャル・マキシマイザー",
+      "title_en": "Marshall Maximizer",
+      "artist": "Anya Melfissa",
+      "label": "★ [纯AP] EXPERT 28 · マーシャル・マキシマイザー / Marshall Maximizer · Anya Melfissa · m0115 · 1126 combo"
+    },
+    {
+      "song_id": "m0144",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1317,
+      "title": "なかま歌",
+      "title_en": "NAKAMAKA",
+      "artist": "櫻巫女 / 星街彗星 +3",
+      "label": "★ [纯AP] EXPERT 28 · なかま歌 / NAKAMAKA · 櫻巫女 / 星街彗星 +3 · m0144 · 1317 combo"
+    },
+    {
+      "song_id": "m0147",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1340,
+      "title": "地獄で会おうぜ！ スバちょこるなたん",
+      "title_en": "zigokudeaouze!subachocolunatan",
+      "artist": "癒月巧可 / 大空昴 +2",
+      "label": "★ [纯AP] EXPERT 28 · 地獄で会おうぜ！ スバちょこるなたん / zigokudeaouze!subachocolunatan · 癒月巧可 / 大空昴 +2 · m0147 · 1340 combo"
+    },
+    {
+      "song_id": "m0160",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1214,
+      "title": "Slap by Step",
+      "title_en": "Slap by Step",
+      "artist": "Kureiji Ollie / Anya Melfissa +1",
+      "label": "★ [纯AP] EXPERT 28 · Slap by Step · Kureiji Ollie / Anya Melfissa +1 · m0160 · 1214 combo"
+    },
+    {
+      "song_id": "m0167",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1274,
+      "title": "メギツネ",
+      "title_en": "Megitsune",
+      "artist": "Shiori Novella / Koseki Bijou +3",
+      "label": "★ [纯AP] EXPERT 28 · メギツネ / Megitsune · Shiori Novella / Koseki Bijou +3 · m0167 · 1274 combo"
+    },
+    {
+      "song_id": "m0176",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1210,
+      "title": "青く在れ",
+      "title_en": "Stay Blue",
+      "artist": "不知火芙蕾雅 / IRyS",
+      "label": "★ [纯AP] EXPERT 28 · 青く在れ / Stay Blue · 不知火芙蕾雅 / IRyS · m0176 · 1210 combo"
+    },
+    {
+      "song_id": "m0187",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1264,
+      "title": "チェリーポップ",
+      "title_en": "Cherry Pop",
+      "artist": "一條莉莉華",
+      "label": "★ [纯AP] EXPERT 28 · チェリーポップ / Cherry Pop · 一條莉莉華 · m0187 · 1264 combo"
+    },
+    {
+      "song_id": "m0310",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1038,
+      "title": "ホットダック！",
+      "title_en": "HOT DUCK!",
+      "artist": "大空昴",
+      "label": "★ [纯AP] EXPERT 28 · ホットダック！ / HOT DUCK! · 大空昴 · m0310 · 1038 combo"
+    },
+    {
+      "song_id": "m0324",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1031,
+      "title": "GHOST",
+      "title_en": "GHOST",
+      "artist": "星街彗星",
+      "label": "★ [纯AP] EXPERT 28 · GHOST · 星街彗星 · m0324 · 1031 combo"
+    },
+    {
+      "song_id": "m0336",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 879,
+      "title": "星屑カプセル",
+      "title_en": "Stardust Capsule",
+      "artist": "Ninomae Ina'nis",
+      "label": "★ [纯AP] EXPERT 28 · 星屑カプセル / Stardust Capsule · Ninomae Ina'nis · m0336 · 879 combo"
+    },
+    {
+      "song_id": "m0341",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 958,
+      "title": "ころねの最凶天災☆わんだふぉー♡わーるど",
+      "title_en": "SAIKYO TENSAI WANDERFUL WORLD of KORONE",
+      "artist": "戌神沁音",
+      "label": "★ [纯AP] EXPERT 28 · ころねの最凶天災☆わんだふぉー♡わーるど / SAIKYO TENSAI WANDERFUL WORLD of KORONE · 戌神沁音 · m0341 · 958 combo"
+    },
+    {
+      "song_id": "m0357",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1310,
+      "title": "Play Dice!",
+      "title_en": "Play Dice!",
+      "artist": "Hakos Baelz",
+      "label": "★ [纯AP] EXPERT 28 · Play Dice! · Hakos Baelz · m0357 · 1310 combo"
+    },
+    {
+      "song_id": "m0363",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1222,
+      "title": "シミュラクル",
+      "title_en": "Simulacre",
+      "artist": "獅白牡丹",
+      "label": "★ [纯AP] EXPERT 28 · シミュラクル / Simulacre · 獅白牡丹 · m0363 · 1222 combo"
+    },
+    {
+      "song_id": "m0367",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1185,
+      "title": "CORE//UNBREAKABLE",
+      "title_en": "CORE//UNBREAKABLE",
+      "artist": "Koseki Bijou",
+      "label": "★ [纯AP] EXPERT 28 · CORE//UNBREAKABLE · Koseki Bijou · m0367 · 1185 combo"
+    },
+    {
+      "song_id": "m0369",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1089,
+      "title": "怪宴スペクタクル",
+      "title_en": "KaienSpectacle",
+      "artist": "夏色祭 / Vestia Zeta +3",
+      "label": "★ [纯AP] EXPERT 28 · 怪宴スペクタクル / KaienSpectacle · 夏色祭 / Vestia Zeta +3 · m0369 · 1089 combo"
+    },
+    {
+      "song_id": "m0372",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1229,
+      "title": "Miracle Palette",
+      "title_en": "Miracle Palette",
+      "artist": "儒烏風亭螺鈿",
+      "label": "★ [纯AP] EXPERT 28 · Miracle Palette · 儒烏風亭螺鈿 · m0372 · 1229 combo"
+    },
+    {
+      "song_id": "m0384",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 990,
+      "title": "前略、君に捧げるらびゅそんぐ！",
+      "title_en": "Dear You, A Love Song Just for You!",
+      "artist": "桃鈴音音",
+      "label": "★ [纯AP] EXPERT 28 · 前略、君に捧げるらびゅそんぐ！ / Dear You, A Love Song Just for You! · 桃鈴音音 · m0384 · 990 combo"
+    },
+    {
+      "song_id": "m0387",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1220,
+      "title": "ぺこらいざー",
+      "title_en": "PEKORISER",
+      "artist": "兔田佩克拉",
+      "label": "★ [纯AP] EXPERT 28 · ぺこらいざー / PEKORISER · 兔田佩克拉 · m0387 · 1220 combo"
+    },
+    {
+      "song_id": "m0413",
+      "difficulty": "expert",
+      "level": 28,
+      "expected_combo": 1227,
+      "title": "爆ラブ+ケミストリー",
+      "title_en": "BAKU LOVE CHEMISTRY",
+      "artist": "博衣小夜璃",
+      "label": "★ [纯AP] EXPERT 28 · 爆ラブ+ケミストリー / BAKU LOVE CHEMISTRY · 博衣小夜璃 · m0413 · 1227 combo"
+    }
+  ]
+}

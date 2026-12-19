@@ -1,0 +1,21 @@
+{
+  "StoryStepCustom": {
+    "custom_action_param": {
+      "game": "holodori",
+      "locale": "ja_jp",
+      "ocr_node": "OcrFullScreen"
+    }
+  },
+  "AutoDailyEntry": {
+    "custom_action_param": {
+      "game": "holodori",
+      "locale": "ja_jp"
+    }
+  },
+  "StorySkipDetect": {
+    "expected": ["スキップ", "SKIP"]
+  },
+  "StoryFastForwardDetect": {
+    "expected": ["早送り", "AUTO"]
+  }
+}

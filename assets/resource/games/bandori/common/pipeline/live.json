@@ -1,0 +1,18 @@
+{
+  "AutoLivePlay": {
+  },
+  "AutoLiveGame": {
+    "attach": {
+      "game": "bandori",
+      "song_id": "demo_song",
+      "difficulty": "expert",
+      "play_mode": "humanized_fc"
+    }
+  },
+  "CalibrateFastSlowEntry": {
+    "custom_action_param": {
+      "game": "bandori",
+      "ocr_node": "OcrResultFastSlow"
+    }
+  }
+}

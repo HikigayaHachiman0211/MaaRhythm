@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "note_skins": {
+    "default-01": {
+      "normal": {
+        "pixel_count": 31777,
+        "med_rgb": [
+          73,
+          213,
+          254
+        ],
+        "hi_sat_frac": 0.8214,
+        "med_sat_rgb": [
+          77,
+          215,
+          254
+        ],
+        "white_core_frac": 0.0732
+      },
+      "flick": {
+        "pixel_count": 31793,
+        "med_rgb": [
+          242,
+          142,
+          242
+        ],
+        "hi_sat_frac": 0.7904,
+        "med_sat_rgb": [
+          243,
+          144,
+          242
+        ],
+        "white_core_frac": 0.0976
+      },
+      "critical": {
+        "pixel_count": 31793,
+        "med_rgb": [
+          253,
+          220,
+          34
+        ],
+        "hi_sat_frac": 0.8198,
+        "med_sat_rgb": [
+          253,
+          222,
+          16
+        ],
+        "white_core_frac": 0.0621
+      },
+      "long": {
+        "pixel_count": 31793,
+        "med_rgb": [
+          106,
+          228,
+          155
+        ],
+        "hi_sat_frac": 0.7914,
+        "med_sat_rgb": [
+          107,
+          232,
+          163
+        ],
+        "white_core_frac": 0.0895
+      },
+      "long-bg": {
+        "pixel_count": 12504,
+        "med_rgb": [
+          255,
+          255,
+          255
+        ],
+        "hi_sat_frac": 0.0,
+        "med_sat_rgb": null,
+        "white_core_frac": 1.0
+      },
+      "long-relay": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          114,
+          237,
+          228
+        ],
+        "hi_sat_frac": 0.61,
+        "med_sat_rgb": [
+          70,
+          225,
+          214
+        ],
+        "white_core_frac": 0.3907
+      },
+      "long-relay-critical": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          250,
+          241,
+          180
+        ],
+        "hi_sat_frac": 0.7252,
+        "med_sat_rgb": [
+          205,
+          240,
+          140
+        ],
+        "white_core_frac": 0.2782
+      }
+    },
+    "default-02": {
+      "normal": {
+        "pixel_count": 28763,
+        "med_rgb": [
+          156,
+          210,
+          251
+        ],
+        "hi_sat_frac": 0.8089,
+        "med_sat_rgb": [
+          156,
+          211,
+          251
+        ],
+        "white_core_frac": 0.0908
+      },
+      "flick": {
+        "pixel_count": 28837,
+        "med_rgb": [
+          248,
+          174,
+          219
+        ],
+        "hi_sat_frac": 0.8002,
+        "med_sat_rgb": [
+          249,
+          174,
+          219
+        ],
+        "white_core_frac": 0.0987
+      },
+      "critical": {
+        "pixel_count": 28837,
+        "med_rgb": [
+          245,
+          239,
+          149
+        ],
+        "hi_sat_frac": 0.8077,
+        "med_sat_rgb": [
+          251,
+          239,
+          149
+        ],
+        "white_core_frac": 0.0907
+      },
+      "long": {
+        "pixel_count": 28837,
+        "med_rgb": [
+          91,
+          237,
+          170
+        ],
+        "hi_sat_frac": 0.8186,
+        "med_sat_rgb": [
+          92,
+          238,
+          170
+        ],
+        "white_core_frac": 0.0827
+      },
+      "long-bg": {
+        "pixel_count": 28702,
+        "med_rgb": [
+          255,
+          255,
+          255
+        ],
+        "hi_sat_frac": 0.0,
+        "med_sat_rgb": null,
+        "white_core_frac": 1.0
+      },
+      "long-relay": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          114,
+          237,
+          228
+        ],
+        "hi_sat_frac": 0.61,
+        "med_sat_rgb": [
+          70,
+          225,
+          214
+        ],
+        "white_core_frac": 0.3907
+      },
+      "long-relay-critical": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          250,
+          241,
+          180
+        ],
+        "hi_sat_frac": 0.7252,
+        "med_sat_rgb": [
+          205,
+          240,
+          140
+        ],
+        "white_core_frac": 0.2782
+      }
+    },
+    "default-03": {
+      "normal": {
+        "pixel_count": 30747,
+        "med_rgb": [
+          143,
+          223,
+          254
+        ],
+        "hi_sat_frac": 0.4427,
+        "med_sat_rgb": [
+          107,
+          186,
+          241
+        ],
+        "white_core_frac": 0.459
+      },
+      "flick": {
+        "pixel_count": 30747,
+        "med_rgb": [
+          253,
+          175,
+          241
+        ],
+        "hi_sat_frac": 0.4106,
+        "med_sat_rgb": [
+          255,
+          143,
+          213
+        ],
+        "white_core_frac": 0.4734
+      },
+      "critical": {
+        "pixel_count": 30747,
+        "med_rgb": [
+          248,
+          222,
+          134
+        ],
+        "hi_sat_frac": 0.4355,
+        "med_sat_rgb": [
+          253,
+          210,
+          74
+        ],
+        "white_core_frac": 0.4483
+      },
+      "long": {
+        "pixel_count": 30747,
+        "med_rgb": [
+          70,
+          227,
+          156
+        ],
+        "hi_sat_frac": 0.4626,
+        "med_sat_rgb": [
+          27,
+          223,
+          123
+        ],
+        "white_core_frac": 0.4305
+      },
+      "long-bg": {
+        "pixel_count": 28702,
+        "med_rgb": [
+          255,
+          255,
+          255
+        ],
+        "hi_sat_frac": 0.0,
+        "med_sat_rgb": null,
+        "white_core_frac": 1.0
+      },
+      "long-relay": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          114,
+          237,
+          228
+        ],
+        "hi_sat_frac": 0.61,
+        "med_sat_rgb": [
+          70,
+          225,
+          214
+        ],
+        "white_core_frac": 0.3907
+      },
+      "long-relay-critical": {
+        "pixel_count": 19764,
+        "med_rgb": [
+          250,
+          241,
+          180
+        ],
+        "hi_sat_frac": 0.7252,
+        "med_sat_rgb": [
+          205,
+          240,
+          140
+        ],
+        "white_core_frac": 0.2782
+      }
+    }
+  },
+  "lane_bar_classes": [
+    {
+      "md5": "e1f3b2e44588",
+      "med_rgb": [
+        255,
+        76,
+        98
+      ],
+      "skins": [
+        "00001",
+        "00002",
+        "00004",
+        "00005",
+        "00006",
+        "00007",
+        "00010",
+        "00011",
+        "00012",
+        "00013",
+        "00014",
+        "00015",
+        "00016",
+        "00017",
+        "00018",
+        "00019",
+        "00021",
+        "00022",
+        "00023",
+        "00026",
+        "00027",
+        "00028",
+        "00030",
+        "00031",
+        "00032",
+        "00034",
+        "00035",
+        "00036",
+        "00037",
+        "00039",
+        "03001",
+        "03002",
+        "03003",
+        "03004",
+        "03005",
+        "03006",
+        "03007",
+        "03008",
+        "03009",
+        "04001",
+        "04002",
+        "04003",
+        "04007",
+        "04010",
+        "04012",
+        "04013",
+        "04014",
+        "04015",
+        "06002",
+        "06003",
+        "06004",
+        "06005"
+      ]
+    },
+    {
+      "md5": "9a94c80a5993",
+      "med_rgb": [
+        62,
+        158,
+        181
+      ],
+      "skins": [
+        "default-01"
+      ]
+    }
+  ]
+}
