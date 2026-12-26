@@ -73,7 +73,7 @@ keytool -genkeypair -v -keystore maarhythm-release.keystore -alias maarhythm -ke
 
 ### 多曲目、多难度谱库
 
-仓库提供的日服快照包 **`HolodoriCharts-jpn-2026-11-27.zip`**（可在 [GitHub Releases v0.4.15](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.15) 下载）包含 245 首歌的 972 份可用谱面、曲目目录、未收录清单和来源数据。在 APK 内 AutoLive「曲目 ID」右侧文件夹按钮中选择该 ZIP 即可一键导入。最新无障碍签名包为 **`MaaRhythm-0.4.15-accessibility-arm64.apk`**（同在 GitHub Releases），无障碍模式实测成绩与限制见 [无障碍说明](ANDROID_ACCESSIBILITY.md)。
+仓库提供的日服快照包 **`HolodoriCharts-jpn-2026-12-26.zip`**（可在 [GitHub Releases v0.4.16](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.16) 下载）包含 261 首歌的 1042 份可用谱面、曲目目录、未收录清单和来源数据（仅 2 份上游异常：`m0382` Expert 空谱、`m0382` Easy 上游坐标越界）。最新无障碍签名包 **`MaaRhythm-0.4.16-accessibility-arm64.apk`**（同在 GitHub Releases）已直接内置上述 1042 份谱面与 4 篇新手指南；如后续有新谱面 ZIP，仍可在 APK 内 AutoLive「曲目 ID」右侧文件夹按钮中选择一键导入（ZIP 上限已提升至 5000 份）。无障碍模式实测成绩与限制见 [无障碍说明](ANDROID_ACCESSIBILITY.md)。
 
 ---
 

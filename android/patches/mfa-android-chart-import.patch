@@ -262,7 +262,7 @@ index 0000000..b46106f
 +
 +internal static class HolodoriChartArchiveImport
 +{
-+    private const int MaxChartCount = 1000;
++    private const int MaxChartCount = 5000;
 +    private const long MaxChartBytes = 8L * 1024 * 1024;
 +    private const long MaxArchiveBytes = 512L * 1024 * 1024;
 +

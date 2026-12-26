@@ -2,11 +2,11 @@
   "interface_version": 2,
   "name": "MaaRhythm",
   "label": "MaaRhythm 音游全自动助手",
-  "version": "0.4.15",
+  "version": "0.4.16",
   "license": "MIT",
   "github": "https://github.com/HikigayaHachiman0211/MaaRhythm",
   "contact": "使用问题反馈、连线排错与新歌谱面适配，请在 GitHub 提交 Issue：https://github.com/HikigayaHachiman0211/MaaRhythm/issues",
-  "description": "基于 **MaaFramework** 的开源音游自动化套件（当前版本 **v0.4.15**）。\n\n- **主力已实测**：`hololive Dreams`（日服/英文界面）Windows USB ADB 模式已实测通关 **28 首 EX28–30 纯 AP**，内置 245 首歌 / 972 份可用谱面目录与局中实时 `FAST/SLOW` 闭环纠偏；Android 单 APK 无障碍模式（免电脑/免 Shizuku）已实测 **8 首纯 AP**（实验通道，物理限制见内置说明）。\n- **框架已就绪（待补实机模板/验收）**：Steam Win32 电脑版、`BanG Dream!` 与 `Our Notes` 已搭建协议与离线测试，尚未完成开箱即用实机模板与曲库。\n- **新手怎么看教程**：点击下方 **「显示公告」** 可随时重新打开全部 4 篇内置新手使用指南。",
+  "description": "基于 **MaaFramework** 的开源音游自动化套件（当前版本 **v0.4.16**）。\n\n- **主力已实测**：`hololive Dreams`（日服/英文界面）Windows USB ADB 模式已实测通关 **28 首 EX28–30 纯 AP**，内置 261 首歌 / 1042 份可用谱面目录与局中实时 `FAST/SLOW` 闭环纠偏；Android 单 APK 无障碍模式（免电脑/免 Shizuku）已实测 **8 首纯 AP**（实验通道，物理限制见内置说明）。\n- **框架已就绪（待补实机模板/验收）**：Steam Win32 电脑版、`BanG Dream!` 与 `Our Notes` 已搭建协议与离线测试，尚未完成开箱即用实机模板与曲库。\n- **新手怎么看教程**：点击下方 **「显示公告」** 可随时重新打开全部 4 篇内置新手使用指南。",
   "welcome": [
     "resource/announcement/01_新手必看与快速上手.md",
     "resource/announcement/02_自动打歌与延迟校准教程.md",

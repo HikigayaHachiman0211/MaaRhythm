@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maarhythm"
-version = "0.4.15"
+version = "0.4.16"
 description = "Unified MaaFramework automation suite for BanG Dream!, Our Notes, and hololive Dreams."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,6 +30,13 @@ dev = [
     "jsonschema>=4.18.0",
     "httpx>=0.25.0",
 ]
+
+[tool.setuptools]
+package-dir = {"" = "agent"}
+
+[tool.setuptools.packages.find]
+where = ["agent"]
+include = ["maarhythm*"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "agent"]

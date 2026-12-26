@@ -1,6 +1,6 @@
 # MaaRhythm
 
-[![Version](https://img.shields.io/badge/version-0.4.15-blue.svg)](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.15)
+[![Version](https://img.shields.io/badge/version-0.4.16-blue.svg)](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.16)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![Android](https://img.shields.io/badge/android-8.0%2B%20(arm64)-3DDC84.svg)](docs/ANDROID_APK_GUIDE.md)
@@ -18,13 +18,13 @@
 
 ## 一、先看能力边界：当前能做什么、不能做什么？
 
-为了避免新手浪费时间踩坑，这里如实列出 **`v0.4.15`** 各游戏与平台的真实状态（不夸大、不隐瞒限制）：
+为了避免新手浪费时间踩坑，这里如实列出 **`v0.4.16`** 各游戏与平台的真实状态（不夸大、不隐瞒限制）：
 
 ### 1. 各游戏 × 平台能力矩阵
 
 | 游戏 / 运行通道 | 当前状态 | 真实能力边界说明 |
 | :--- | :---: | :--- |
-| **`hololive Dreams`（日服/英文界面）· Windows 电脑 + 手机 USB ADB** | **主力可用（深度实测）** | 真机已实测通过 **28 首 EX28–30 纯 AP**（Lv.30 全 2 首、已解锁 Lv.29 全 6 首、已解锁 Lv.28 全 20 首）；支持 245 首歌 / **972 份可用谱面**（日服 2026-11-27 快照；另有 8 份官方源空谱不可用）、中/英/日双语+歌手搜歌、纯 NumPy 曲绘视觉识曲、局中 `FAST/SLOW` 实时闭环纠偏、53 套角色轨道皮肤与 3 套音符皮肤兼容、破 AP / `No Life` 自动重试。 |
+| **`hololive Dreams`（日服/英文界面）· Windows 电脑 + 手机 USB ADB** | **主力可用（深度实测）** | 真机已实测通过 **28 首 EX28–30 纯 AP**（Lv.30 全 2 首、已解锁 Lv.29 全 6 首、已解锁 Lv.28 全 20 首）；支持 261 首歌 / **1042 份可用谱面**（日服 2026-12-26 快照，HolodoriDB `51d9af0` / archive `rev 134`；仅 2 份上游源异常不可用）、中/英/日双语+歌手搜歌、纯 NumPy 曲绘视觉识曲、局中 `FAST/SLOW` 实时闭环纠偏、53 套角色轨道皮肤与 3 套音符皮肤兼容、破 AP / `No Life` 自动重试。 |
 | **`hololive Dreams` · Android 单 APK 无障碍模式（免电脑/免 Shizuku）** | **实验可用** | 真机已实测通过 **8 首纯 AP**（EX30 2/2：`m0321`、`m0303`；已解锁 EX29 5/6：`m0106`、`m0168`、`m0302`、`m0349`、`m0385`；EX27 `m0530`）。**物理限制**：受 Android 无障碍接口限制，最多 **2 指并发**、`24ms` 分窗、`36ms` 最短滑键保护，且**无局中实时 `FAST/SLOW` 纠偏**；极端高密或开场单长条谱面（如 `m0350`）目前可完赛但暂未稳过纯 AP，稳定性弱于 PC USB ADB。 |
 | **`hololive Dreams` · Android 单 APK Shizuku 模式** | **已集成（待多机型实测）** | 已内置 Shizuku 多点触控桥与 720p 后台虚拟屏，并通过隔离运行时与 APK 签名校验；不同手机显示延迟与触控路径仍需真机实测校准。 |
 | **`hololive Dreams` · Steam 电脑版（Win32 + 6 轨键盘）** | **框架就绪（未全曲验收）** | 支持 `FramePool` 截图 + 6 轨键盘 `S D F J K L`（建议 1280×720 无边框窗口化并保持前台），并集成上游 **Holodori-Auto** 五项小游戏桌面辅助入口；暂未在 Steam PC 客户端做全曲库 AP 实机验收。 |
@@ -52,24 +52,24 @@
 | **开发与构建环境** | Windows 10/11 x64、Python 3.10 / 3.11、`maafw==5.16.1`、.NET 10 / Avalonia 11.3.13 |
 | **PC USB ADB 实机成绩** | **28 首 EX28–30 纯 AP**（Lv.30 全 2 首、已解锁 Lv.29 全 6 首、已解锁 Lv.28 全 20 首；另有 `m0064`、`m0121`、`m0300` 因测试账号未解锁暂未测） |
 | **Android 无障碍实机成绩** | **8 首纯 AP**（EX30 `m0321`/`m0303`、EX29 `m0106`/`m0168`/`m0302`/`m0349`/`m0385`、EX27 `m0530`；`m0350` 可完赛打穿全曲但因开场单长条拟合方差与无局中纠偏暂未 AP） |
-| **日服谱库快照** | 2026-11-27 快照：245 首歌 / **972 份可用谱面**（763 份通过独立时间线核验，209 份标 `timeline_verified: false`）；8 份官方源本身无音符数据（`m0365`/`m0366`/`m0368`/`m0408`/`m0409` Expert、`m0549` Expert & Hard、`m0550` Expert） |
+| **日服谱库快照** | 2026-12-26 快照（HolodoriDB `51d9af0` / archive `rev 134`）：261 首歌 / **1042 份可用谱面**（763 份通过独立时间线核验，279 份标 `timeline_verified: false`；全部 1042 份通过官方短版 MP3 时长审计 0 异常）；仅 2 份上游源异常不可用（`m0382` Expert 空谱、`m0382` Easy 上游坐标越界）；原 2026-11-27 快照缺失的 8 份谱面已全部补齐 |
 | **自动化回归验证** | **282 passed**（pytest 全量离线测试）、官方 `interface.schema.json` / `pipeline.schema.json` 校验通过、Android 零桌面依赖隔离运行时检查通过；无障碍通道通过 **4120** 项手势断言、**29** 项切屏/游戏切换断言、**6** 项移动端布局滚动检查 |
 
 ---
 
 ## 三、0 基础新手 5 分钟上手
 
-前往 **[GitHub Releases v0.4.15](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.15)** 下载对应文件：
+前往 **[GitHub Releases v0.4.16](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.16)** 下载对应文件：
 
 | 文件名 | 适用谁 | 说明 |
 | :--- | :--- | :--- |
-| **`MaaRhythm-0.4.15-win-x64.zip`** | **绝大多数新手（推荐）** | Windows 便携版，已自带 EXE、Agent、OCR 模型、972 份曲库、4 篇内置新手指南及上游 `Holodori-Auto` 小游戏辅助，解压即用，**无需安装 Python** |
-| **`MaaRhythm-0.4.15-accessibility-arm64.apk`** | 想脱离电脑纯手机运行 | Android 8.0+ 64 位单 APK（免电脑 / 免 Root 无障碍模式，亦含 Shizuku 支持） |
-| **`HolodoriCharts-jpn-2026-11-27.zip`** | Android APK 用户 | 日服 245 首 / 972 份可用谱面库快照，在 APK 内一键导入 |
+| **`MaaRhythm-0.4.16-win-x64.zip`** | **绝大多数新手（推荐）** | Windows 便携版，已自带 EXE、Agent、OCR 模型、1042 份曲库、4 篇内置新手指南及上游 `Holodori-Auto` 小游戏辅助，解压即用，**无需安装 Python** |
+| **`MaaRhythm-0.4.16-accessibility-arm64.apk`** | 想脱离电脑纯手机运行 | Android 8.0+ 64 位单 APK（免电脑 / 免 Root 无障碍模式，亦含 Shizuku 支持；**已内置 1042 份可用谱面与全部 4 篇内置指南**） |
+| **`HolodoriCharts-jpn-2026-12-26.zip`** | 独立谱库 / 旧版 APK 用户 | 日服 261 首 / 1042 份可用谱面库快照，支持在 APK 内一键导入（上限已提升至 5000 份） |
 
 ### 方案 A（最推荐 · 最稳）：Windows 电脑 + 手机 USB 数据线
 
-1. **解压** `MaaRhythm-0.4.15-win-x64.zip` 到普通目录（如 `D:\MaaRhythm`，**不要直接在压缩包内双击运行**）。
+1. **解压** `MaaRhythm-0.4.16-win-x64.zip` 到普通目录（如 `D:\MaaRhythm`，**不要直接在压缩包内双击运行**）。
 2. **手机开启调试与模拟触控权限**（**不开品牌开关将只能看画面不能点击**）：
    - 设置 → 关于手机 → 连点 **版本号 7 次** 打开开发者模式。
    - 设置 → 开发者选项 → 打开 **USB 调试**。
@@ -87,14 +87,14 @@
 
 ### 方案 B（免电脑 · 免 Root）：Android 独立单 APK（无障碍模式）
 
-1. 下载并安装 **`MaaRhythm-0.4.15-accessibility-arm64.apk`**。
+1. 下载并安装 **`MaaRhythm-0.4.16-accessibility-arm64.apk`**。
 2. **Android 13+ 解除受限设置**：长按桌面 MaaRhythm 图标 → **应用信息** → 右上角 `⋮` → **允许受限设置**。
 3. 打开软件，顶部运行模式切换为 **「当前屏 · 无障碍（实验）」**（如弹出 Shizuku 引导，直接关闭即可）。
 4. **点两次「准备无障碍/录屏权限」**：第 1 次在系统无障碍中开启 **「MaaRhythm 游戏操作」** 后返回；第 2 次自动切横屏并同意屏幕录制授权。
-5. **导入谱库**：在 AutoLive 的「曲目 ID」右侧文件夹按钮中选择 `HolodoriCharts-jpn-2026-11-27.zip`，一次性导入 972 份可用谱面（覆盖升级 APK 时保留）。
+5. **（可选）导入新谱库**：`v0.4.16` APK 已直接内置 261 首歌的 1042 份可用谱面；后续如有新谱面压缩包，可在 AutoLive 的「曲目 ID」右侧文件夹按钮中选择 `HolodoriCharts-jpn-2026-12-26.zip` 等 ZIP 一键导入（覆盖升级 APK 时保留）。
 6. 确认已授权录屏后点击底部 **开始**，程序会自动切回游戏并在画面稳定后运行。
 
-> **小提示**：2026-12-19 发布的 Windows 便携包已内置新版 4 篇弹窗指南；本次 Release 中的 Android APK 为已通过实机 8 首 AP 验收的原签名 `v0.4.15` 安装包（暂不含新增的 4 篇内置公告 MD），后续通过 GitHub Actions 重新构建的 APK 会自动包含全部内置指南。
+> **版本说明**：`v0.4.16` 的 Windows 便携包与 Android 无障碍签名 APK 均已同步内置 **1042 份可用谱面**、`holodori-archive` rev 134 派生识别索引与全部 4 篇新版弹窗指南。
 
 ### 方案 C：Android Shizuku / 模拟器 / Steam 电脑版
 
@@ -106,7 +106,7 @@
 
 ## 四、软件内置使用指南
 
-`v0.4.15` 起在源码与 Windows 便携包中内置了 4 篇面向零基础用户的 Markdown 使用指南（`assets/resource/announcement/`）：
+`v0.4.16` 已在源码、Windows 便携包与 Android 无障碍 APK 中内置了 4 篇面向零基础用户的 Markdown 使用指南（`assets/resource/announcement/`）：
 
 1. **`01_新手必看与快速上手.md`** — 选型、5 步启动、游戏内推荐设置、紧急停止
 2. **`02_自动打歌与延迟校准教程.md`** — 必做校准、28 首专打、搜歌识曲、批量推 AP 与新歌同步
@@ -123,10 +123,10 @@
 | :--- | :--- |
 | **[保姆级完整使用手册](docs/USER_GUIDE.md)** | 逐项介绍全部 6 套预设、所有任务与设置项、批量推 AP 策略、排错流程与 FAQ |
 | **[设备连接与故障排查指南](docs/CONNECTION_GUIDE.md)** | USB/无线 ADB 连接、各品牌模拟触控开关、常见报错表、模拟器与 Win32 注意事项 |
-| **[桌面版选曲、识曲与谱库说明](docs/DESKTOP_SONG_SELECTION.md)** | 972 份曲库搜歌、28 首纯 AP 专打、曲绘+OCR 识曲与新歌同步 |
+| **[桌面版选曲、识曲与谱库说明](docs/DESKTOP_SONG_SELECTION.md)** | 1042 份曲库搜歌、28 首纯 AP 专打、曲绘+OCR 识曲与新歌同步 |
 | **[安卓单 APK 构建与 Shizuku 指南](docs/ANDROID_APK_GUIDE.md)** | GitHub Actions 一键构建 APK、签名配置、Shizuku 配对与防杀后台 |
 | **[安卓无障碍通道说明与限制](docs/ANDROID_ACCESSIBILITY.md)** | 免 Shizuku 无障碍 + MediaProjection 实机战绩、物理边界与离线验证说明 |
-| **[Holodori 谱库构建与来源说明](docs/HOLODORI_CHART_LIBRARY.md)** | 2026-11-27 日服快照结构、8 份官方空谱清单、来源与授权说明 |
+| **[Holodori 谱库构建与来源说明](docs/HOLODORI_CHART_LIBRARY.md)** | 2026-12-26 日服快照结构（1042 份可用）、2 份上游异常清单、来源与授权说明 |
 
 ---
 

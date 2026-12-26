@@ -80,7 +80,7 @@ def test_picker_contains_only_installed_non_demo_charts_and_resets_selection(tmp
 
 def test_source_interface_exposes_dedicated_verified_ap_task_with_28_charts() -> None:
     iface = json.loads((ROOT_DIR / "assets" / "interface.json").read_text(encoding="utf-8"))
-    assert iface["version"] == "0.4.15"
+    assert iface["version"] == "0.4.16"
     task = next(t for t in iface["task"] if t["name"] == "AutoLiveVerified")
     assert task["entry"] == "AutoLiveEntry"
     assert task["resource"] == ["holodori_cn", "holodori_jp"]
@@ -116,6 +116,23 @@ def test_source_interface_exposes_dedicated_verified_ap_task_with_28_charts() ->
     batch_task = next(t for t in iface["task"] if t["name"] == "AutoLiveBatch")
     assert batch_task["entry"] == "AutoLiveBatchEntry"
     assert {"BatchDifficulties", "BatchLevelRange", "BatchMaxSongs", "BatchSongIds"}.issubset(batch_task["option"])
+
+
+def test_windows_bundle_accepts_over_1000_valid_charts(tmp_path) -> None:
+    payload = {
+        "laneCount": 12, "expected_combo": 1, "source_sha256": "a" * 64,
+        "notes": [{"id": "note", "type": "tap", "timeMs": 100, "lane": 2}],
+    }
+    raw = json.dumps(payload).encode("utf-8")
+    archive = tmp_path / "charts_1005.zip"
+    with ZipFile(archive, "w") as zf:
+        for idx in range(1, 1006):
+            zf.writestr(f"m{idx:04d}_expert.json", raw)
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+
+    assert _install_holodori_chart_library(archive, bundle) == 1005
+    assert (bundle / "data" / "charts" / "holodori" / "m1005_expert.json").is_file()
 
 
 def test_build_refuses_nonempty_output_without_changing_user_files(tmp_path, monkeypatch):

@@ -240,8 +240,8 @@ def _install_holodori_chart_library(archive_path: Path, output_dir: Path) -> int
     total_bytes = 0
     with ZipFile(archive_path) as archive:
         entries = [entry for entry in archive.infolist() if entry.filename.endswith(".json")]
-        if not entries or len(entries) > 1000:
-            raise ValueError("Chart ZIP must contain 1–1000 root-level charts")
+        if not entries or len(entries) > 5000:
+            raise ValueError("Chart ZIP must contain 1–5000 root-level charts")
         for entry in entries:
             name = Path(entry.filename).name
             if entry.filename != name or name in seen or len(name) > 120 or entry.file_size <= 0 or entry.file_size > 8 * 1024 * 1024:

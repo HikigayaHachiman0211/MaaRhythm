@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "archive_revision": 121,
-  "game_version": "1.3.1",
-  "song_count": 246,
+  "archive_revision": 134,
+  "game_version": "1.3.100",
+  "song_count": 261,
   "songs": {
     "m0001": {
       "song_id": "m0001",
@@ -4355,6 +4355,89 @@
       "audio_duration_s": 122.66,
       "jacket_sha256": "1a98d6d0c2ee0708be42d0cf0d61c25958c4fd3e4521c35d2aa1b7ae4ef53e81"
     },
+    "m0379": {
+      "song_id": "m0379",
+      "title_ja": "花言葉",
+      "title_en": "m0379",
+      "aliases": [
+        "花言葉",
+        "m0379"
+      ],
+      "artist": "時乃空 / AZKi +1",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら",
+        "AZKi",
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "0期生",
+        "holoX"
+      ],
+      "audio_duration_s": 118.39,
+      "jacket_sha256": "76e0df00190bbe6f7565027a79da15091478f4fa78a9197d022b72ba8c34e27a"
+    },
+    "m0380": {
+      "song_id": "m0380",
+      "title_ja": "Dancing Reed",
+      "title_en": "m0380",
+      "aliases": [
+        "Dancing Reed",
+        "m0380"
+      ],
+      "artist": "時乃空",
+      "artists": [
+        "時乃空",
+        "Tokino Sora",
+        "ときのそら"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 134.5,
+      "jacket_sha256": "57d2bd9860ee285c04b46f1ea5d11e273e3a9f430efb7edbffd6da54378d8c0f"
+    },
+    "m0381": {
+      "song_id": "m0381",
+      "title_ja": "フェリシア",
+      "title_en": "m0381",
+      "aliases": [
+        "フェリシア",
+        "m0381"
+      ],
+      "artist": "AZKi",
+      "artists": [
+        "AZKi"
+      ],
+      "generations": [
+        "0期生"
+      ],
+      "audio_duration_s": 125.3,
+      "jacket_sha256": "d073a0797afd2d06b5dfd4b0262b891fa6c3fa26a0231d39bf605c788877c8b1"
+    },
+    "m0382": {
+      "song_id": "m0382",
+      "title_ja": "魔法少女まじかる☆ござる",
+      "title_en": "m0382",
+      "aliases": [
+        "魔法少女まじかる☆ござる",
+        "m0382"
+      ],
+      "artist": "風真伊呂波",
+      "artists": [
+        "風真伊呂波",
+        "Kazama Iroha",
+        "風真いろは"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 105.7,
+      "jacket_sha256": "c3c39176612ff83428bb28c2760e889961fb779e1d87edbc2fe69f576116f81b"
+    },
     "m0383": {
       "song_id": "m0383",
       "title_ja": "微熱",
@@ -4652,6 +4735,67 @@
       "audio_duration_s": 125.06,
       "jacket_sha256": "c85aed388edd983f63d1c71f3216198d2a8ee610132b28cc07785a11ac9dafd0"
     },
+    "m0410": {
+      "song_id": "m0410",
+      "title_ja": "Oh! Asmara",
+      "title_en": "Oh! Asmara",
+      "aliases": [
+        "Oh! Asmara"
+      ],
+      "artist": "Kobo Kanaeru",
+      "artists": [
+        "Kobo Kanaeru",
+        "こぼ・かなえる"
+      ],
+      "generations": [
+        "ID3期生"
+      ],
+      "audio_duration_s": 133.2,
+      "jacket_sha256": "5176f1b8956997e5268c0d9de021d2bdbc6962a967dbfbf517cac94c33df4b41"
+    },
+    "m0411": {
+      "song_id": "m0411",
+      "title_ja": "かわ世",
+      "title_en": "Kawayo",
+      "aliases": [
+        "かわ世",
+        "Kawayo"
+      ],
+      "artist": "百鬼綾目",
+      "artists": [
+        "百鬼綾目",
+        "Nakiri Ayame",
+        "百鬼あやめ"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 144.79,
+      "jacket_sha256": "c111fb5c12fc3fae686227e8956bd8bca7bca1781e85a3e3f8c7e98f1b220f46"
+    },
+    "m0412": {
+      "song_id": "m0412",
+      "title_ja": "Holy Hurry Merry Go Round!!",
+      "title_en": "Holy Hurry Merry Go Round!!",
+      "aliases": [
+        "Holy Hurry Merry Go Round!!"
+      ],
+      "artist": "雪花菈米 / 博衣小夜璃",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ",
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "5期生",
+        "holoX"
+      ],
+      "audio_duration_s": 106.8,
+      "jacket_sha256": "1e0fb382620f635d3b7cdfb72aa9c9d2bb84f50a05f6ead2c86e37371ac753e7"
+    },
     "m0413": {
       "song_id": "m0413",
       "title_ja": "爆ラブ+ケミストリー",
@@ -4671,6 +4815,82 @@
       ],
       "audio_duration_s": 125.86,
       "jacket_sha256": "5293988b024b63da533dd2c806840ad467988d60c501ce327e024f6e8421a6b6"
+    },
+    "m0415": {
+      "song_id": "m0415",
+      "title_ja": "Bloomin'",
+      "title_en": "Bloomin'",
+      "aliases": [
+        "Bloomin'"
+      ],
+      "artist": "大空昴",
+      "artists": [
+        "大空昴",
+        "Oozora Subaru",
+        "大空スバル"
+      ],
+      "generations": [
+        "2期生"
+      ],
+      "audio_duration_s": 102.24,
+      "jacket_sha256": "245a22f35d3e15d4c309d0d44e1cfe943728801e2865dbc64dd5575dcc02cf75"
+    },
+    "m0416": {
+      "song_id": "m0416",
+      "title_ja": "ウィンターマジック",
+      "title_en": "Winter Magic",
+      "aliases": [
+        "ウィンターマジック",
+        "Winter Magic"
+      ],
+      "artist": "尾丸波爾卡",
+      "artists": [
+        "尾丸波爾卡",
+        "Omaru Polka",
+        "尾丸ポルカ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 143.47,
+      "jacket_sha256": "45bc99220dc3cba4e21d1cda23941bb0b218543808c7f759202924538530cea1"
+    },
+    "m0417": {
+      "song_id": "m0417",
+      "title_ja": "Bloom Again",
+      "title_en": "Bloom Again",
+      "aliases": [
+        "Bloom Again"
+      ],
+      "artist": "一條莉莉華",
+      "artists": [
+        "一條莉莉華",
+        "Ichijou Ririka",
+        "一条莉々華"
+      ],
+      "generations": [
+        "ReGLOSS"
+      ],
+      "audio_duration_s": 133.13,
+      "jacket_sha256": "71934811b73a852c0b016d68041401147ede61697250bfdbe9dc20c1d55b40cf"
+    },
+    "m0418": {
+      "song_id": "m0418",
+      "title_ja": "NEVERLAND",
+      "title_en": "NEVERLAND",
+      "aliases": [
+        "NEVERLAND"
+      ],
+      "artist": "Hakos Baelz",
+      "artists": [
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
+      "audio_duration_s": 118.56,
+      "jacket_sha256": "5556cd887e5652f032f5d8bfcc629009b0b75e565baef5cdbd4777b715d99a81"
     },
     "m0459": {
       "song_id": "m0459",
@@ -4770,6 +4990,26 @@
       "audio_duration_s": 122.93,
       "jacket_sha256": "cc7a03820ffa394ab17de2a15ed1648a95a21132fd9df72bac65b5a87f49031d"
     },
+    "m0526": {
+      "song_id": "m0526",
+      "title_ja": "無敵☆本気だサバイバー！",
+      "title_en": "Muteki☆Honki da Survivor!",
+      "aliases": [
+        "無敵☆本気だサバイバー！",
+        "Muteki☆Honki da Survivor!"
+      ],
+      "artist": "雪花菈米",
+      "artists": [
+        "雪花菈米",
+        "Yukihana Lamy",
+        "雪花ラミィ"
+      ],
+      "generations": [
+        "5期生"
+      ],
+      "audio_duration_s": 134.33,
+      "jacket_sha256": "bf2ed54fa3d522b9bf83f99471d63df841945e6b56aa656da0b56a1a98c57c84"
+    },
     "m0527": {
       "song_id": "m0527",
       "title_ja": "めくるめくランデヴー",
@@ -4808,6 +5048,26 @@
       ],
       "audio_duration_s": 136.18,
       "jacket_sha256": "856310ae908620eed45127b6e35ce7682da349fb371d8ee04e501e7ea26fc72b"
+    },
+    "m0530": {
+      "song_id": "m0530",
+      "title_ja": "乙女よ求めよQ.E.D. (2025 ver.)",
+      "title_en": "Girls seeks Q.E.D. (2025 ver.)",
+      "aliases": [
+        "乙女よ求めよQ.E.D. (2025 ver.)",
+        "Girls seeks Q.E.D. (2025 ver.)"
+      ],
+      "artist": "博衣小夜璃",
+      "artists": [
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 143.47,
+      "jacket_sha256": "8f332010e716707eb6ec4072579dd3ebcaafe334fdabdf75b3e7614be532d8d7"
     },
     "m0548": {
       "song_id": "m0548",
@@ -4903,18 +5163,62 @@
       "audio_duration_s": 123.6,
       "jacket_sha256": "b813673eb0938ce2b5242a71cea3072141ad47af7975367be1325e708ddc3aa6"
     },
+    "m0553": {
+      "song_id": "m0553",
+      "title_ja": "ハートにピース",
+      "title_en": "Heart＆Peace",
+      "aliases": [
+        "ハートにピース",
+        "Heart＆Peace"
+      ],
+      "artist": "鷹嶺琉依",
+      "artists": [
+        "鷹嶺琉依",
+        "Takane Lui",
+        "鷹嶺ルイ"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 129.58,
+      "jacket_sha256": "4fde39f376d8db90be12bf0d53f9547992655bd7dc9512bd942bc728262fcfc1"
+    },
     "m0726": {
       "song_id": "m0726",
-      "title_ja": "m0726",
-      "title_en": "m0726",
+      "title_ja": "HEADSHOT",
+      "title_en": "HEADSHOT",
       "aliases": [
-        "m0726"
+        "HEADSHOT"
       ],
-      "artist": "",
-      "artists": [],
-      "generations": [],
+      "artist": "Hakos Baelz",
+      "artists": [
+        "Hakos Baelz",
+        "ハコス・ベールズ"
+      ],
+      "generations": [
+        "Promise"
+      ],
       "audio_duration_s": 112.22,
       "jacket_sha256": "f83c86db6b18fff8e5dda614fea073f21e167c6051dac90fd5e704b49a24575c"
+    },
+    "m0727": {
+      "song_id": "m0727",
+      "title_ja": "VOICE",
+      "title_en": "VOICE",
+      "aliases": [
+        "VOICE"
+      ],
+      "artist": "博衣小夜璃",
+      "artists": [
+        "博衣小夜璃",
+        "Hakui Koyori",
+        "博衣こより"
+      ],
+      "generations": [
+        "holoX"
+      ],
+      "audio_duration_s": 126.5,
+      "jacket_sha256": "15cc96d92bc5f490ec759285a9460e378a4c17776531a288304ef2f9919c9264"
     },
     "m9999": {
       "song_id": "m9999",

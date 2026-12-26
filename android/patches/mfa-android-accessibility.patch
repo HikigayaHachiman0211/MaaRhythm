@@ -414,7 +414,7 @@ index 7ae2a55..da920a8 100644
  }
  
  public enum MobileRunResolution
-@@ -37,4 +39,11 @@ public static class MobileRunConfiguration
+@@ -37,4 +39,12 @@ public static class MobileRunConfiguration
      public static Func<MobileDisplayTarget>? ResolveFocusedDisplay { get; set; }
      public static Action? StopBackgroundGameKeepAlive { get; set; }
      public static Action? RequestCurrentScreenOverlayPermission { get; set; }
@@ -425,6 +425,7 @@ index 7ae2a55..da920a8 100644
 +    public static Func<CancellationToken, Task>? WaitForAccessibilityCapture { get; set; }
 +    public static Func<string?, CancellationToken, Task>? WaitForAccessibilityGame { get; set; }
 +    public static Action? StopAccessibilityInput { get; set; }
++    public static Action? ToggleTaskPaused { get; set; }
  }
 diff --git a/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml b/MFAAvalonia/Views/Mobile/MobileTaskQueueView.axaml
 index fa1dd14..cc876dc 100644

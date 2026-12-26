@@ -3,7 +3,7 @@
 APK 新增「当前屏 · 无障碍（实验）」模式。它使用无障碍服务执行触摸，使用系统 MediaProjection 获取画面，这一模式不要求 Shizuku、Root 或电脑。既有谱面、剧情、日常与结算流程会使用所选控制器；没有新增视觉识别算法，也没有把 Windows 版 Holodori-Auto 小游戏程序移植到 Android。
 
 > [!NOTE]
-> **当前版本与实机进度（v0.4.15）**：最新签名包为 `MaaRhythm-0.4.15-accessibility-arm64.apk`（可从 [GitHub Releases](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.15) 获取）。在测试真机（`realme RMX3357`，Android 13 / SDK 33，横屏 `2400×1080`）上，本模式已实测达成 **8 首纯 AP**：EX30 `2/2`（`m0321`、`m0303`）、已解锁 EX29 `5/6`（`m0106`、`m0168`、`m0302`、`m0349`、`m0385`）以及 EX27 `m0530`。
+> **当前版本与实机进度（v0.4.16）**：最新签名包为 `MaaRhythm-0.4.16-accessibility-arm64.apk`（可从 [GitHub Releases](https://github.com/HikigayaHachiman0211/MaaRhythm/releases/tag/v0.4.16) 获取，已内置 **261 首歌 / 1042 份可用谱面**与全部 4 篇新手指南）。在测试真机（`realme RMX3357`，Android 13 / SDK 33，横屏 `2400×1080`）上，本模式已实测达成 **8 首纯 AP**：EX30 `2/2`（`m0321`、`m0303`）、已解锁 EX29 `5/6`（`m0106`、`m0168`、`m0302`、`m0349`、`m0385`）以及 EX27 `m0530`。
 
 应用 ID 为 `io.github.maarhythm.app`。Android v2/v3 签名、完整资源/运行时及无障碍 DEX/XML/JNI 检查已通过。
 
