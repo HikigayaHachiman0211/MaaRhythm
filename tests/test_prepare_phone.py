@@ -87,9 +87,10 @@ def test_bind_mfa_instance_configs_creates_and_updates_configs(tmp_path: Path) -
     )
 
     # 1. Fresh bundle seeds preset instances and config.json.
+    adb_exe = bundle / "platform-tools" / "adb.exe"
     seeded = bind_mfa_instance_configs(
         bundle_dir=bundle,
-        adb_path=r"E:\MaaRhythm\platform-tools\adb.exe",
+        adb_path=str(adb_exe),
         serial="25bf97f",
         resource_name="holodori_jp",
     )
@@ -99,7 +100,7 @@ def test_bind_mfa_instance_configs_creates_and_updates_configs(tmp_path: Path) -
     assert first_data["CurrentControllerName"] == "AndroidAdb"
     assert first_data["AdbDevice"]["AdbSerial"] == "25bf97f"
     assert first_data["AdbDevice"]["AgentPath"] == "./libs/MaaAgentBinary"
-    assert first_data["AdbDevice"]["AdbPath"] == "E:/MaaRhythm/platform-tools/adb.exe"
+    assert first_data["AdbDevice"]["AdbPath"] == adb_exe.resolve().as_posix()
 
     global_cfg = json.loads((bundle / "config" / "config.json").read_text(encoding="utf-8"))
     assert "InstanceList" in global_cfg
@@ -110,7 +111,7 @@ def test_bind_mfa_instance_configs_creates_and_updates_configs(tmp_path: Path) -
     seeded[0].write_text(json.dumps(first_data, ensure_ascii=False), encoding="utf-8")
     updated = bind_mfa_instance_configs(
         bundle_dir=bundle,
-        adb_path=r"E:\MaaRhythm\platform-tools\adb.exe",
+        adb_path=str(adb_exe),
         serial="NEW999",
         resource_name="bandori_cn",
     )
