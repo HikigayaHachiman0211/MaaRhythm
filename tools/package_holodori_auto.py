@@ -10,12 +10,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import zipfile
 
 
 RELEASE_VERSION = "v1.3.1"
 RELEASE_SHA256 = "b90200593f5bf6c56e2b5265c723b4f1caeb19ea149e1b9c6864621f91fd692b"
 SOURCE_COMMIT = "9e64aced17ba4983cc07bae5f1328f20a1cf16dc"
 SOURCE_SHA256 = "6778787991a7c724826a0b20504bedd58e08adf6c63cf36dabe92dc4b548e0e1"
+SOURCE_TREE_SHA256 = "7127772597380a4d52638058b01be07edea66ed46b16cd57d939a913c286b8d2"
 
 
 def find_7zip(explicit: Path | None = None) -> Path:
@@ -40,6 +42,44 @@ def archive_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def source_archive_tree_sha256(path: Path) -> str:
+    """Compute a deterministic SHA-256 over all files inside a GitHub source ZIP.
+
+    GitHub codeload ZIP metadata/compression can change over time for the same
+    commit; hashing sorted relative POSIX paths, sizes, and file digests keeps
+    verification invariant to recompression while detecting any content change.
+    """
+    entries: list[tuple[str, int, str]] = []
+    seen: set[str] = set()
+    roots: set[str] = set()
+    with zipfile.ZipFile(path) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            raw_name = info.filename.replace("\\", "/")
+            if raw_name.startswith("/") or (len(raw_name) >= 2 and raw_name[1] == ":"):
+                raise ValueError("Unsafe path in Holodori-Auto source archive")
+            parts = raw_name.split("/")
+            if any(part in ("", ".", "..") for part in parts):
+                raise ValueError("Unsafe path in Holodori-Auto source archive")
+            if len(parts) < 2 or not parts[0].startswith("Holodori-Auto-"):
+                raise ValueError("Matching Holodori-Auto source archive has an unexpected layout")
+            roots.add(parts[0])
+            rel_posix = "/".join(parts[1:])
+            if rel_posix in seen:
+                raise ValueError(f"Duplicate entry in Holodori-Auto source archive: {rel_posix}")
+            seen.add(rel_posix)
+            raw = archive.read(info)
+            entries.append((rel_posix, len(raw), hashlib.sha256(raw).hexdigest()))
+    if len(roots) != 1 or not entries:
+        raise ValueError("Matching Holodori-Auto source archive has an unexpected layout")
+    entries.sort(key=lambda item: item[0])
+    digest = hashlib.sha256()
+    for rel_posix, size, file_sha in entries:
+        digest.update(f"{rel_posix}\0{size}\0{file_sha}\n".encode("utf-8"))
+    return digest.hexdigest()
+
+
 def stage_release(
     archive: Path,
     destination: Path,
@@ -53,8 +93,13 @@ def stage_release(
     if source_archive is None:
         raise ValueError(f"Provide the matching v1.3.1 source archive for commit {SOURCE_COMMIT}")
     source_archive = source_archive.resolve()
-    if archive_sha256(source_archive) != SOURCE_SHA256:
-        raise ValueError("Unexpected Holodori-Auto v1.3.1 source archive SHA-256")
+    try:
+        source_tree_digest = source_archive_tree_sha256(source_archive)
+    except zipfile.BadZipFile as exc:
+        raise ValueError("Invalid Holodori-Auto v1.3.1 source archive ZIP") from exc
+    if source_tree_digest != SOURCE_TREE_SHA256:
+        raise ValueError("Unexpected Holodori-Auto v1.3.1 source archive content SHA-256")
+    source_file_digest = archive_sha256(source_archive)
     destination = destination.resolve()
     marker = destination / ".maarhythm-upstream.json"
     managed_existing = False
@@ -66,8 +111,12 @@ def stage_release(
         ):
             managed_existing = True
             bundled_source = destination / "source-code-v1.3.1.zip"
-            if bundled_source.is_file() and archive_sha256(bundled_source) == SOURCE_SHA256:
-                return destination
+            if bundled_source.is_file():
+                try:
+                    if source_archive_tree_sha256(bundled_source) == SOURCE_TREE_SHA256:
+                        return destination
+                except (OSError, ValueError, zipfile.BadZipFile):
+                    pass
     if destination.exists() and not managed_existing:
         raise FileExistsError(f"Refusing to replace existing directory: {destination}")
 
@@ -117,14 +166,18 @@ def stage_release(
             (extracted / ".maarhythm-upstream.json").write_text(
                 json.dumps({
                     "version": RELEASE_VERSION, "binary_sha256": RELEASE_SHA256,
-                    "source_commit": SOURCE_COMMIT, "source_archive_sha256": SOURCE_SHA256,
+                    "source_commit": SOURCE_COMMIT,
+                    "source_tree_sha256": SOURCE_TREE_SHA256,
+                    "source_archive_sha256": source_file_digest,
                 }, indent=2) + "\n",
                 encoding="utf-8",
             )
             shutil.copytree(extracted, destination, copy_function=shutil.copy2)
         current = {
             "version": RELEASE_VERSION, "binary_sha256": RELEASE_SHA256,
-            "source_commit": SOURCE_COMMIT, "source_archive_sha256": SOURCE_SHA256,
+            "source_commit": SOURCE_COMMIT,
+            "source_tree_sha256": SOURCE_TREE_SHA256,
+            "source_archive_sha256": source_file_digest,
         }
         (destination / ".maarhythm-upstream.json").write_text(
             json.dumps(current, indent=2) + "\n", encoding="utf-8"

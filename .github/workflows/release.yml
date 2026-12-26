@@ -23,20 +23,65 @@ jobs:
           python -m tools.validate_assets
           pytest -v
 
-      - name: Stage MaaRhythm resource bundle
+      - name: Stage MaaRhythm resources and agent
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "dist/MaaRhythm" | Out-Null
           Copy-Item -Recurse -Force "assets/*" "dist/MaaRhythm/"
           Copy-Item -Recurse -Force "agent" "dist/MaaRhythm/agent"
           Copy-Item -Force "README.md" "dist/MaaRhythm/"
+          Copy-Item -Force "LICENSE" "dist/MaaRhythm/"
           Copy-Item -Force "THIRD_PARTY_NOTICES.md" "dist/MaaRhythm/"
-          choco install 7zip.install --no-progress --yes
+
+      - name: Ensure 7-Zip is installed
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files\7-Zip\7z.exe") -and -not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+            choco install 7zip.install --no-progress --yes
+          } else {
+            Write-Host "7-Zip is already available."
+          }
+
+      - name: Download pinned Holodori-Auto v1.3.1 release and source
+        shell: pwsh
+        run: |
+          function Download-WithRetry {
+            param(
+              [string]$Url,
+              [string]$OutFile,
+              [int]$MaxAttempts = 3
+            )
+            for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+              try {
+                Write-Host "Downloading $Url (attempt $attempt/$MaxAttempts)..."
+                Invoke-WebRequest -Uri $Url -OutFile $OutFile -TimeoutSec 180
+                if ((Get-Item $OutFile).Length -le 0) {
+                  throw "Downloaded file is empty: $OutFile"
+                }
+                return
+              } catch {
+                if ($attempt -eq $MaxAttempts) { throw }
+                $delay = 5 * $attempt
+                Write-Warning "Attempt $attempt failed: $($_.Exception.Message). Retrying in ${delay}s..."
+                Start-Sleep -Seconds $delay
+              }
+            }
+          }
           $archive = Join-Path $env:RUNNER_TEMP "Holodori-Auto-v1.3.1-windows.7z"
           $source = Join-Path $env:RUNNER_TEMP "Holodori-Auto-source-v1.3.1.zip"
-          Invoke-WebRequest "https://github.com/harrykuang-dev/Holodori-Auto/releases/download/v1.3.1/Holodori-Auto-v1.3.1-windows.7z" -OutFile $archive
-          Invoke-WebRequest "https://codeload.github.com/harrykuang-dev/Holodori-Auto/zip/v1.3.1" -OutFile $source
+          Download-WithRetry "https://github.com/harrykuang-dev/Holodori-Auto/releases/download/v1.3.1/Holodori-Auto-v1.3.1-windows.7z" $archive
+          Download-WithRetry "https://codeload.github.com/harrykuang-dev/Holodori-Auto/zip/9e64aced17ba4983cc07bae5f1328f20a1cf16dc" $source
+
+      - name: Verify and stage Holodori-Auto v1.3.1
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "Holodori-Auto-v1.3.1-windows.7z"
+          $source = Join-Path $env:RUNNER_TEMP "Holodori-Auto-source-v1.3.1.zip"
           python -m tools.package_holodori_auto $archive "dist/MaaRhythm/Holodori-Auto" --source-archive $source
+
+      - name: Compress MaaRhythm resource bundle
+        shell: pwsh
+        run: |
           Compress-Archive -Path "dist/MaaRhythm/*" -DestinationPath "dist/MaaRhythm-windows-x64.zip" -Force
 
       - uses: actions/upload-artifact@v4
